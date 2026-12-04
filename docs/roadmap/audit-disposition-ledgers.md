@@ -8,7 +8,7 @@ sidebar_position: 4
 # Unified Audit Disposition Ledgers (`41+` Tracked Findings)
 
 > **60-Second TL;DR:** This master ledger tracks **every single hostile-review and cross-stack audit finding** resolved in **Zenon Phase 1 (`ZNN-SPEC-PHASE1-v1`)**:
-> 1. **Part A (`PQ-01` – `PQ-10`):** All **10 Post-Quantum × Meta-DAG × Proof-First `Zeno` cross-stack findings** uncovered when unifying `zenon-post-quantum`, `Momentum-Mahi v5`, and `Zeno-L2`.
+> 1. **Part A (`PQ-01` – `PQ-10`):** All **10 Post-Quantum × Meta-DAG × Proof-First `Zeno` cross-stack findings** uncovered when unifying NIST Post-Quantum Cryptography, `Momentum-Mahi v5`, and `Zeno-L2`.
 > 2. **Part B (`C01` – `C12`, `H01` – `H17`, `M01` – `M02`, `HR-01` – `HR-12`):** All **31 findings** from `TminusZ`'s `ZDC-FRONTIER-MM4-HR-001` + all **12 adapter invariants** from `ZDC-MM-ER-01` (`Neon` Rounds 1–3).
 
 ---

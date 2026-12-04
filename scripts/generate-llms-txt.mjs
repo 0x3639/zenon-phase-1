@@ -33,7 +33,7 @@ const ORDERED_DOCS = [
     slug: 'docs/research/community-and-commons-synthesis',
     title: 'Community Roadmap, Frontier Vol. I–III, ZDC-MM-ER-01 & Zeno Synthesis',
     summary:
-      'Synthesis of roadmap.zenon.foo, TminusZ Frontier corpus (RFC-00–05, Vol. I–III, ZDC-MM-ER-01), Zeno-L2 ATTESTATION/ZK_VALIDITY, and zenon-post-quantum.',
+      'Synthesis of roadmap.zenon.foo, TminusZ Frontier corpus (RFC-00–05, Vol. I–III, ZDC-MM-ER-01), Zeno-L2 ATTESTATION/ZK_VALIDITY, and NIST Post-Quantum Cryptography.',
   },
   {
     relPath: 'research/quantum-threat-and-industry-survey.md',
@@ -173,7 +173,7 @@ const ORDERED_DOCS = [
     slug: 'docs/roadmap/audit-disposition-ledgers',
     title: 'Unified Audit Ledgers: All 31 Frontier IDs (MM4-HR-001) + HR-01–12 + All 10 PQ-01–10 Findings',
     summary:
-      'Complete 41-item engineering disposition matrix reconciling TminusZ Frontier Hostile Review, ZDC-MM-ER-01, Zeno-L2 ZK_VALIDITY R1–R9, and zenon-post-quantum.',
+      'Complete 41-item engineering disposition matrix reconciling TminusZ Frontier Hostile Review, ZDC-MM-ER-01, Zeno-L2 ZK_VALIDITY R1–R9, and Post-Quantum Cryptography.',
   },
   {
     relPath: 'roadmap/llm-hostile-review-and-references.md',
@@ -207,7 +207,7 @@ fs.mkdirSync(rawDocsOutDir, {recursive: true});
 const llmsLines = [
   '# Zenon Phase 1 (ZNN-SPEC-PHASE1-v1): Proof-First Architecture, Asynchronous PQ Meta-DAG Consensus, Post-Quantum Cryptography & Bitcoin L2',
   '',
-  '> Unified master specification and AI coding agent blueprint (`0x3639/go-zenon-v1`, `zenon-rs`, `syrius`, `zeno-stf`) uniting `Momentum-Mahi v5` (`Steelhead` + `Mahi-Mahi` asynchronous Meta-DAG), `Zeno` Proof-First execution (`smt-v1` + pure-hash `WHIR`/`Plonky3` STARKs with zero elliptic-curve pairings), `zenon-post-quantum` (`ML-DSA-44`, `FN-DSA-512`, `SLH-DSA-SHAKE-128s`, `AuthRegistry`, Day-1 `Ed25519-PoKoS`), Trust-Minimized Bitcoin L2 (`d_btc`), and Unbounded P2P Edge Channels.',
+  '> Unified master specification and AI coding agent blueprint (`0x3639/go-zenon-v1`, `zenon-rs`, `syrius`, `zeno-stf`) uniting `Momentum-Mahi v5` (`Steelhead` + `Mahi-Mahi` asynchronous Meta-DAG), `Zeno` Proof-First execution (`smt-v1` + pure-hash `WHIR`/`Plonky3` STARKs with zero elliptic-curve pairings), NIST Post-Quantum Cryptography (`ML-DSA-44`, `FN-DSA-512`, `SLH-DSA-SHAKE-128s`, `AuthRegistry`, Day-1 `Ed25519-PoKoS`), Trust-Minimized Bitcoin L2 (`d_btc`), and Unbounded P2P Edge Channels.',
   '',
   '## Single-File Complete Corpus (Recommended for LLMs & Hostile Audits)',
   '',
@@ -271,8 +271,6 @@ llmsLines.push(
   '- [0x3639/zenon-rs](https://github.com/0x3639/zenon-rs): Rust Network of Momentum node implementation.',
   '- [Zeno-L2](https://github.com/Zeno-L2): Off-chain verifiable domain execution & Settlement framework.',
   '- [TminusZ/zenon-developer-commons](https://github.com/TminusZ/zenon-developer-commons): Frontier consensus & dissemination research corpus.',
-  '- [0x3639/zenon-consensus-upgrade](https://github.com/0x3639/zenon-consensus-upgrade): Focused Momentum-Mahi v5 consensus deep-dive archive.',
-  '- [0x3639/zenon-post-quantum](https://github.com/0x3639/zenon-post-quantum): Focused NIST PQC & PoKoS deep-dive archive.',
   '',
 );
 

@@ -34,7 +34,7 @@ Alphanet (**Phase 0**, launched November 2021 on legacy [`zenon-network/go-zenon
 
 ## Why Unifying Consensus, `Zeno` Proof-First, and Post-Quantum Was Essential
 
-Designing consensus (`Momentum-Mahi`), programmable execution (`Zeno`), and post-quantum cryptography (`zenon-post-quantum`) in isolation previously produced **ten concrete cross-stack protocol collisions (`PQ-01` through `PQ-10`)**—three of which were existential security or hardware-budget failures:
+Designing consensus (`Momentum-Mahi`), programmable execution (`Zeno`), and post-quantum cryptography in isolation previously produced **ten concrete cross-stack protocol collisions (`PQ-01` through `PQ-10`)**—three of which were existential security or hardware-budget failures:
 
 | Cross-Stack Collision | Isolated Failure Mode | Unified `Zenon Phase 1` Architecture |
 |---|---|---|

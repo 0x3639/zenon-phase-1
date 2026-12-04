@@ -12,7 +12,7 @@ Built with **Docusaurus 3.10** in the **Syrius (`syrius.zenon.foo`)** design lan
 
 ## The Four Unified Pillars of Zenon Phase 1
 
-`zenon-phase-1` reconciles [`zenon-consensus-upgrade`](https://github.com/0x3639/zenon-consensus-upgrade) (`Momentum-Mahi v5`), [`zenon-post-quantum`](https://github.com/0x3639/zenon-post-quantum), [`Zeno-L2`](https://github.com/Zeno-L2), and [`TminusZ/zenon-developer-commons`](https://github.com/TminusZ/zenon-developer-commons) to upgrade Zenon from **Alphanet Phase 0** into **one collision-free, zero-elliptic-curve Phase 1 architecture**:
+`zenon-phase-1` reconciles `Momentum-Mahi v5` consensus, NIST Post-Quantum Cryptography, [`Zeno-L2`](https://github.com/Zeno-L2), and [`TminusZ/zenon-developer-commons`](https://github.com/TminusZ/zenon-developer-commons) to upgrade Zenon from **Alphanet Phase 0** into **one collision-free, zero-elliptic-curve Phase 1 architecture**:
 
 - **Phase 1.0 Launchpad — Upgrade `go-zenon` → [`0x3639/go-zenon-v1`](https://github.com/0x3639/go-zenon-v1):**
   - **Start of Implementation:** Migrates mainnet off legacy 2021 `go-zenon` (`goleveldb`, `RLPx`) onto `go-zenon-v1` (`Go 1.26`, `pebble/v2`, 4-stage lock-free parallel sync)—delivering an **immediate `10x+` speedup** and deploying **`DynamicPlasmaSpork`**, **`Libp2pSpork`** (with post-quantum `X25519MLKEM768`), a `25/100 Mbps` node shaper, and the `ConsensusSwitcher` seam (`uint64 SporkMask`).

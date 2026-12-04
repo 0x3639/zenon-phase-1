@@ -54,8 +54,7 @@ and minimal specification fixes.
 * **`[R25]` C. LeMahieu.** *"Nano: A Feeless Distributed Cryptocurrency Network (Block-Lattice)."* 2018.
 * **`[R26]`–`[R30]` TminusZ (with Neon reviews).** *Frontier Series (`Architectural Renaissance RFC-00–05`, `DAG Engineering Vol. I`, `Architectural Discrimination Vol. II`, `Architecture of Dissemination Vol. III`, `Hostile Review ZDC-FRONTIER-MM4-HR-001`, `Reconciliation ZDC-MM-ER-01`, `Impulse-Z`).* Dec 2026 — [`docs/research/frontier`](https://github.com/TminusZ/zenon-developer-commons/tree/main/docs/research/frontier)
 * **`[R36]`–`[R37]` DigitalSloth (`Zeno-L2`).** *`zeno-docs` (`ATTESTATION` & `ZK_VALIDITY` specs, `R1–R9`, `bridges.md`, `state-root.md`, `smt-v1-test-vectors.json`), `zeno-executor`, and `digitalSloth/go-zenon` (`2835c436`).* — [https://github.com/Zeno-L2](https://github.com/Zeno-L2)
-* **`[R41]` `0x3639/zenon-post-quantum`.** *Post-Quantum Cryptography Architecture & NIST Signature Specification for Zenon.* — [https://github.com/0x3639/zenon-post-quantum](https://github.com/0x3639/zenon-post-quantum)
-* **`[R42]` `0x3639/zenon-consensus-upgrade`.** *Momentum-Mahi v5 Consensus Upgrade Specification.* — [https://github.com/0x3639/zenon-consensus-upgrade](https://github.com/0x3639/zenon-consensus-upgrade)
+* **`[R41]`–`[R42]` `0x3639/zenon-phase-1`.** *Unified Zenon Phase 1 Master Specification (superseding earlier standalone Momentum-Mahi v5 and Post-Quantum drafts).* — [https://github.com/0x3639/zenon-phase-1](https://github.com/0x3639/zenon-phase-1)
 
 ### DAG-BFT Consensus & Coded Dissemination Literature
 * **`[R2]`–`[R6]`** **Danezis et al.** *Narwhal & Tusk* (`EuroSys '22`); **Spiegelman et al.** *Bullshark* (`CCS '22`); **Babel et al.** *Mysticeti* (`NDSS '25`, `arXiv:2310.14821`); **Jovanovic et al.** *Mahi-Mahi* (`ICDCS '25`, `arXiv:2410.08670v2`).

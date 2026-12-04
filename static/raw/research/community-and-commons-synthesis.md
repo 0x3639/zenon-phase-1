@@ -5,9 +5,9 @@ sidebar_label: Frontier, Zeno & PQ Synthesis
 sidebar_position: 2
 ---
 
-# Synthesis of `roadmap.zenon.foo`, `Frontier` (`TminusZ`), `Zeno-L2`, and `zenon-post-quantum`
+# Synthesis of `roadmap.zenon.foo`, `Frontier` (`TminusZ`), `Zeno-L2`, and Post-Quantum Research
 
-> **60-Second TL;DR:** **Zenon Phase 1** synthesizes and reconciles four independent streams of Zenon engineering: (1) [`roadmap.zenon.foo`](https://roadmap.zenon.foo/) `[R14]`, (2) `TminusZ`'s **Frontier** consensus & dissemination series (`RFC-00–05`, Vol. I–III, `ZDC-FRONTIER-MM4-HR-001`, `ZDC-MM-ER-01` `[R26–R30]`), (3) `DigitalSloth`'s [`Zeno-L2`](https://github.com/Zeno-L2) Proof-First domain architecture `[R36, R37]`, and (4) [`0x3639/zenon-post-quantum`](https://github.com/0x3639/zenon-post-quantum) `[R41–R50]`. Where those tracks previously diverged on Spork IDs, `Momentum` versions, validator signature sizes, and pairing-based SNARKs/coins, Phase 1 establishes one self-consistent specification.
+> **60-Second TL;DR:** **Zenon Phase 1** synthesizes and reconciles four independent streams of Zenon engineering: (1) [`roadmap.zenon.foo`](https://roadmap.zenon.foo/) `[R14]`, (2) `TminusZ`'s **Frontier** consensus & dissemination series (`RFC-00–05`, Vol. I–III, `ZDC-FRONTIER-MM4-HR-001`, `ZDC-MM-ER-01` `[R26–R30]`), (3) `DigitalSloth`'s [`Zeno-L2`](https://github.com/Zeno-L2) Proof-First domain architecture `[R36, R37]`, and (4) NIST Post-Quantum Cryptography & `Ed25519-PoKoS` `[R43–R50]`. Where those tracks previously diverged on Spork IDs, `Momentum` versions, validator signature sizes, and pairing-based SNARKs/coins, Phase 1 establishes one self-consistent specification.
 
 ---
 
