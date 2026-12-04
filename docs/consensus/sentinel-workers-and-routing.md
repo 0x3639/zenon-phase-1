@@ -1,38 +1,52 @@
 ---
 id: sentinel-workers-and-routing
-title: Sentinel D1 Ingress Sidecar, SHA3-256 2D AVID (R6/R5) & 25 Mbps Shaper
-sidebar_label: Sentinels, 2D AVID & Shaper
+title: Direct Validator Mesh, Sentinel D1 Sidecar, 2D AVID Economics & 25 Mbps Shaper
+sidebar_label: Direct Mesh, Sentinels & AVID
 sidebar_position: 2
 ---
 
-# Layer 1: Sentinel `D1` Sidecar, `SHA3-256` `2D AVID` Coded Custody & `25 Mbps` Shaper
+# Layer 1: Direct `1-Hop` Validator Mesh, Sentinel `D1` Sidecar, `2D AVID` Economics & `25 Mbps` Shaper
 
-> **60-Second TL;DR:** Preserves `Momentum-Mahi v5 §5` (`C09, C10, H06, H07, H12, M01`) and upgrades all dissemination signatures to post-quantum (`PQ-10`): **`2D AVID` (`R6`)** Reed-Solomon + `SHA3-256` row/column Merkle commitments are **already 100% post-quantum secure**; Sentinel `D1` `WorkerBatchProto` assembler signatures upgrade to **`ML-DSA-44` (`0x01`)** (`1` sig per `<= 256 KiB` batch = `< 1%` overhead); Pillar `CustodyCert` receipts use **`FN-DSA-512` (`0x02`, `666 B`)** over equal-slot indices (`rank >= k`); and `go-zenon-v1`'s root shaper strictly enforces **`25 Mbps` TX / `100 Mbps` RX** on Sovereign Raspberry Pi 5 nodes.
+> **60-Second TL;DR (`ZNN-SPEC-PHASE1-v2`):** Reconciles `ZDC-ZP1-HR-001` (`M01, H08, M08`):
+> 1. **Direct `1-Hop` Point-to-Point Validator Mesh (`M01` fix):** Active Pillars (`N <= 100`) exchange compact DAG vertices (`840 B`) and `1 Hz` `MomentumPQQC` votes directly over `N - 1` authenticated `X25519MLKEM768` streams with **zero multi-hop GossipSub vertex forwarding**—locking Pillar vertex TX/RX at **`3.83 Mbps` (`5 Hz` default) to `7.65 Mbps` (`10 Hz`)** instead of `47.55 Mbps`!
+> 2. **Native vs. Coded Possession Mode (`H08` fix):** Normal L1 `WorkerBatchProto` blocks (`<= 7.9 Mbps` max burst) use **`NATIVE_FULL` possession** (`0` `44.6 KiB` `CustodyCert` overhead), while `CustodyCertProto` (`M_slots = 100`, `FN-DSA-512`) is reserved strictly for `>= 1 MiB` `DA_BATCHED` `Zeno` rollup blobs and `60 s` `ManifestV1` cold archival segments!
+> 3. **Sentinel Custody Economics & Objective Slashing (`M08` fix):** `5,000 ZNN + 50,000 QSR` bond, protocol epoch custody rewards + `znnPerMiBDaBlob` DA fees, and `50%` objective slashing on conflicting `2D AVID` root signatures.
 
 ---
 
-## 1. Separating Transport (`T`), Availability (`A`), and Retention (`R`)
+## 1. Separating Transport (`T`), Native Possession (`A_L1`), and Coded DA / Retention (`R`) (`H08` Fix)
 
-| Plane | Role in `Zenon Phase 1` | Security & Post-Quantum Invariant |
+| Plane | Scope in `ZNN-SPEC-PHASE1-v2` | Wire & Security Invariant (`H08` Reconciled) |
 |---|---|---|
-| **`T` — `Q1` Sentinel Transport (`D1` + `10%` `D0` Bypass)** | Provisioned public-IP Sentinels (`~200 Mbps` VPS/bare-metal) assemble & relay PQ-verified `WorkerBatch`es over `X25519MLKEM768` streams so `25 Mbps` Pi 5 Pillars avoid duplicate payload fanout. | **Zero Consensus Trust (`SSEL-02`):** Sentinels cannot vote, finalize, or censor (`10%` Pillar `D0` direct client quota is always reserved). |
-| **`A` — Native Execution Possession (`H06` Fix)** | Before an honest Pillar strong-links a vertex referencing `BatchDigest`, it MUST hold & validate the full `WorkerBatch` bytes (or a verified `2D AVID` custody certificate). | Referencing a vertex never relies on unverified lazy pulls from child vertices (`H06` closed). |
-| **`R` — Coded Archival (`R6 2D AVID` / `R5 RedStuff`)** | Executed `ManifestV1` segments (`10–60 s`) are dispersed across independent storage slots with **2D codeword consistency (`C10`)** and **distinct-slot rank `>= k` (`C09`)**. | `SHA3-256` row/column Merkle roots + `GF(2^8)` / `GF(2^16)` Reed-Solomon = **100% Post-Quantum (`128-bit` Grover)**. |
+| **`T` — Direct `1-Hop` Validator Mesh + `D1` Sentinel Ingress** | Validators (`N <= 100`) unicast DAG vertices directly (`1-hop`, `0` re-gossip `M01`); Sentinels (`~200 Mbps`) pre-verify & push `WorkerBatchProto`s (`10%` `D0` direct Pillar quota reserved). | **Zero Consensus Trust (`SSEL-02`):** Sentinels cannot vote, finalize, or censor; Pillar control plane stays **`<= 8.9 Mbps` framed TX** (`5 Hz` DAG + `1 Hz` QC + `AVSS`). |
+| **`A_L1` — `NATIVE_FULL` L1 Execution Possession** | Every Pillar holds and Stage-2 verifies **100% of raw L1 `WorkerBatchProto` bytes** (`<= 5.8 Mbps` user + `2.1 Mbps` `ProofWitness`) before strong-linking. | **`0` `CustodyCert` Amplification on Small L1 Batches (`H08`):** Pillars never attach a `44.6 KiB` `CustodyCertProto` to a `10–64 KiB` L1 batch! |
+| **`R` — Coded `2D AVID` DA & `ManifestV1` Archival** | Used **only** for (a) `DA_BATCHED` `Zeno` rollup blobs (`>= 1 MiB`) and (b) `60 s` `ManifestV1` cold archival history segments (`>= 4 MiB`), certified by `CustodyCertProto` (`~44.6 KiB` = `< 1.1–4.4%` overhead). | `SHA3-256` row/column Merkle roots + `GF(2^16)` Reed-Solomon across `M_slots = 100` equal slots (`rank >= 67`, `100%` Post-Quantum). |
 
 ---
 
-## 2. Canonical `go-libp2p` Protocol Registry (`M01` Fix) & PQ `WorkerBatchProto`
+## 2. Canonical `go-libp2p` Protocol Registry & Direct Mesh Math (`M01` Fix)
 
-All streams run over **`X25519MLKEM768`** (`crypto/tls` / PQ-Noise) with `ML-DSA-44` `peer.ID` identities:
+All streams run over **`X25519MLKEM768`** (`Go 1.27+` `crypto/tls`) with `ML-DSA-44` (`crypto/mldsa` `[E1]`) `peer.ID` identities:
 
 ```text
-/znn/dag/vertex/v2       // Compact PQ Meta-DAG vertices (FN-DSA-512 + 50B parent bitmap)
-/znn/dag/map/v2          // Protected Class-0 unicast GET_MAP / MAP_REPLY parent recovery
-/znn/dag/batch/v2        // Authenticated WorkerBatch chunks (D1 Sentinel & D0 Pillar)
-/znn/archive/manifest/v2 // Content-addressed 2D AVID ManifestV1 historical segments
+/znn/dag/vertex/v2       // Direct 1-hop validator unicast ONLY (0 GossipSub forwarding! M01)
+/znn/dag/map/v2          // Equivocation-only unicast GET_MAP / MAP_REPLY (34B/entry, Class 0 H16)
+/znn/dag/qc/v2           // 1 Hz post-execution MomentumPQQC partial signature broadcast (0.65 Mbps H09)
+/znn/dag/avss/v2         // Background coin-free RBC replenishment for 256-wave AVSS banks (B03)
+/znn/dag/batch/v2        // Authenticated L1 WorkerBatchProto chunks (D1 Sentinel & D0 Pillar)
+/znn/archive/manifest/v2 // Content-addressed 2D AVID ManifestV1 cold segments & Zeno DA blobs
 ```
 
-### `WorkerBatchProto` With Summary Binding (`H06` + `PQ-10`)
+### Sovereign Raspberry Pi 5 Validator Uplink Budget (`N = 100`, `1.15x` QUIC/Yamux Framing `M01`)
+* **DAG Vertex Direct `1-Hop` Unicast (`99` peers × `840 B`):**
+  * Default **`5 Hz` round pace** (`~600 ms` `3 Delta` optimistic commit): `99 × 5 × 840 B × 8 × 1.15 = 3.825 Mbps` TX / `3.825 Mbps` RX.
+  * High-tempo **`10 Hz` round pace** (`~350 ms` `3 Delta` commit): `99 × 10 × 840 B × 8 × 1.15 = 7.651 Mbps` TX / `7.651 Mbps` RX.
+  * *(Under `Profile C-AS` coin reveal `1` round in `5`, `2,592 B` avg coin bundle adds `+2.361 Mbps` at `5 Hz` or `+4.722 Mbps` at `10 Hz`.)*
+* **`1 Hz` `MomentumPQQC` Partial Vote Broadcast (`99` peers × `710 B`):** **`0.647 Mbps` TX / `0.647 Mbps` RX**.
+* **L1 `WorkerBatchProto` Origin Share (`1/100`th of `7.9 Mbps` max burst across `99` peers):** **`~0.91 Mbps` TX / `7.90 Mbps` RX**.
+* **Total Sovereign Pi 5 Validator TX (`N = 100`, `5 Hz` `Profile C-AS`):** **`7.75 Mbps` steady (`6.19` DAG + `0.65` QC + `0.91` batch) / `8.95 Mbps` during background `AVSS` `RBC`**—leaving **`> 16.0 Mbps` (`64%`) headroom** below the `25 Mbps` residential uplink limit!
+
+### `WorkerBatchProto` With Summary Binding (`PQ-10`)
 
 ```protobuf
 syntax = "proto3";
@@ -48,37 +62,36 @@ message BlockSummaryProto {
 }
 
 message WorkerBatchProto {
-  uint32 version = 1;           // 2 (Zenon Phase 1 PQ)
+  uint32 version = 1;           // 2 (Zenon Phase 1 PQ v2)
   uint64 chain_identifier = 2;
   uint64 epoch = 3;
   bytes assembler_address = 4;  // 20B Sentinel or Pillar origin
-  uint64 reservation_nonce = 5; // Bound to §5 Canonical Credit Ticket
+  uint64 reservation_nonce = 5; // Bound to §4 Canonical Credit Ticket
   repeated bytes raw_blocks = 6;// Canonical AccountBlockProto v2 bytes (<= 256 KiB)
   bytes batch_digest = 7;       // SHA3-256("ZNN/batch/v2" || chain_id || epoch || assembler || nonce || blocks_root || summaries_root)
   bytes pq_signature_wire = 8;  // [algID] || RawSig (0x01 ML-DSA-44 = 2,421B or 0x02 FN-DSA-512 = 667B)
 }
 ```
 
-**Mandatory Derivation Rule:** Every Pillar receiving `WorkerBatchProto` MUST decode `raw_blocks`, recompute `summaries_root` deterministically, run parallel Stage-2 PQ signature / `Equi-X` / `WitnessPlasma` pre-verification, and verify `batch_digest` + `pq_signature_wire` (`ctx = "zenon-batch:v2"`) before marking the batch `Possessed`.
+---
+
+## 3. Verifiable Coded Custody & Sentinel Operator Economics (`C09, C10, M08` Fix)
+
+1. **Equal-Slot `2D AVID` Custody (`M_slots = 100`):**
+   * Large `DA_BATCHED` `Zeno` blobs (`>= 1 MiB`) and `60 s` `ManifestV1` cold archival segments (`>= 4 MiB`) are `GF(2^16)` Reed-Solomon encoded across `M_slots = 100` equal storage slots (`SHA3-256` row roots `R_1..R_{n_r}` and column roots `C_1..C_{n_c}`).
+   * Custodians re-encode their assigned row & column before signing `CustodyCertProto` (`FN-DSA-512` `666 B` × `>= 67` slots = `~44.6 KiB`, `ctx = "zenon-avid:v2"`).
+2. **Sentinel Incentives, Collateral & Objective Slashing (`M08` Fix):**
+   * **Collateral Bond (`SentinelContract`):** Operators lock `5,000 ZNN + 50,000 QSR` (`>= 30`-day unbonding delay aligned with `Joint-Epoch Freeze`) and register a dedicated `FN-DSA-512` (`0x02`) slot public key.
+   * **Dual Revenue Stream:**
+     1. **Epoch Archival Rewards:** Existing protocol `Sentinel` emission pool is distributed strictly pro-rata to verified slot signatures inside committed `ManifestV1` archival `CustodyCertProto`s (requiring `>= 80%` segment participation in Epoch `E` to qualify).
+     2. **`Zeno` `DA_BATCHED` Blob Custody Fees:** Sequencers submitting `DA_BATCHED` batches pay `znnPerMiBDaBlob` in `SettlementContract (#13)`: `30%` is burned and `70%` is credited directly to the signing `CustodyCertProto` slot operators!
+   * **Objective Slashing & Slot Eviction:**
+     * **Equivocation (`SlashCustodyEquivocation`):** Submitting two valid `FN-DSA-512` slot signatures by the same slot custodian over distinct `(row_root, col_root)` commitments for the same `(epoch, blob_id)` burns **`50%` (`2,500 ZNN`)** of the Sentinel bond, pays **`10%` (`500 ZNN`)** to the proof submitter, and immediately evicts the slot.
+     * **Retrieval / Liveness Audits:** Custodians failing `>= 20%` of `ManifestV1` certifications in an epoch forfeit 100% of epoch Sentinel rewards and rotate out of `M_slots` at `E + 1`.
 
 ---
 
-## 3. Verifiable Coded Custody (`C09` & `C10` Closed + `PQ-10`)
+## 4. Progressive Censorship-Free Routing (`H07`) & `25 Mbps` Root Shaper (`H12`)
 
-1. **Decoupled Equal-Slot Custody Assignment (`C09` Fix):**
-   * Shards are **never** weighted `1-per-Pillar` by consensus stake. Each blob is encoded across `M_slots = 100` fixed-index storage slots assigned to independent bonded Sentinel/Pillar operators.
-   * A `CustodyCertProto` (`4–13 B` slot bitmap + concatenated `FN-DSA-512` `666 B` slot signatures, `~44.6 KiB` for `67` slots) is valid **iff** the verified distinct slot indices have **reconstruction rank `>= k + f_slot_margin`** (`>= 67` slots for `k = 34`).
-2. **2D Reed-Solomon Codeword Consistency (`C10` Fix):**
-   * Encoders commit `SHA3-256` row roots `R_1..R_{n_r}` and column roots `C_1..C_{n_c}` (`2D AVID` `R6` `[R35]` / `RedStuff` `R5` `[R38]`). Custodians re-encode their assigned row & column locally before signing (`ctx = "zenon-avid:v2"`), making inconsistent codewords mathematically uncertifiable.
-
----
-
-## 4. Progressive Censorship-Free Routing (`H07` Fix) & `25 Mbps` Root Shaper (`H12` Fix)
-
-1. **Progressive Non-Exclusive Routing (`H07`):**
-   * `t = 0 ms`: `Syrius` / Sentinels route `(Address, Height)` to `Rank_1 = HomePillar(Address, E)` (integer `SHA3-256` prefix-sum stake selection).
-   * `t = 250 ms`: Expand to `Rank_2 .. Rank_5` (`4` independent Pillars).
-   * `t = 600 ms`: Direct **`D0` Bypass** to `>= f_max + 1` Pillars using the mandatory **`10%` reserved `D0` Pillar admission quota**, guaranteeing eventual inclusion whenever at least 1 honest Pillar is reachable.
-2. **Node-Wide Sliding-Window Shaper & Five-State Byte Credits (`H12`):**
-   * `internal/protocol/budget.go` enforces **`25 Mbps` TX / `100 Mbps` RX** node-wide (`<= 15 Mbps` control plane; `2–6 Mbps` protected `Class 0` recovery floor).
-   * Five-state byte accounting (`Reserved → Certified → Executed → Released | Expired`) enforces `B_reserved + B_certified <= W_avail` atomically, capping Sovereign Pi 5 RSS at `<= 6.5 GB` even under prolonged asynchronous attacks.
+1. **Progressive Non-Exclusive Routing:** `t = 0 ms` -> `HomePillar(Address, E)`; `t = 250 ms` -> `Rank_2..Rank_5`; `t = 600 ms` -> direct **`D0` Bypass** to `>= 34` Pillars inside the mandatory **`10%` `D0` admission quota**.
+2. **Node-Wide Sliding-Window Shaper:** `internal/protocol/budget.go` enforces **`25 Mbps` TX / `100 Mbps` RX** (`<= 15 Mbps` control plane; `2–6 Mbps` protected `Class 0` recovery floor) and five-state byte credits (`B_reserved + B_certified <= W_avail`), capping Sovereign Pi 5 RSS at **`<= 6.5 GB`**.

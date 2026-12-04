@@ -1,77 +1,94 @@
 ---
 id: system-model-and-pq-crypto
-title: System Model, Quantized M=2,048 Quorums, Joint-Epoch Freeze & PQ Consensus Crypto
-sidebar_label: System Model & PQ Consensus Crypto
+title: System Model, Quantized M=4,096 Quorums, Pipelined AVSS Coin & PQ Consensus Crypto
+sidebar_label: System Model & Pipelined AVSS
 sidebar_position: 1
 ---
 
-# System Model, Quantized `M=2,048` Quorums, `Joint-Epoch Freeze` & Post-Quantum Consensus Cryptography
+# System Model, Quantized `M=4,096` Quorums, Pipelined `GF(2^256)` `AVSS` Coin & PQ Consensus Crypto
 
-> **60-Second TL;DR:** Reconciling `ZDC-MM-ER-01 §2` (`C07, C08, H04, H05`) with Post-Quantum Audit Findings **`PQ-01`** and **`PQ-02`**, **Zenon Phase 1** eliminates `Ed25519` and `BLS12-381` from consensus completely:
-> 1. **Exact Quantized Virtual Shares (`M_shares = 2,048`):** Both consensus quorums (`zeta_E = floor(2*W/3) + 1`) and asynchronous coin thresholds (`T_coin = floor((W-1)/3) + 2`) operate over the **identical integer share vector `s_i`** (`C07` closed).
-> 2. **`FN-DSA-512` (`666 B`) + Epoch `XMSS-SHAKE` Validator Keys (`PQ-01`):** Keeps `1,000` DAG vertices/s (`N=100, 10 Hz`) at **`6.50 Mbps`** inside the Sovereign Raspberry Pi 5 `25 Mbps` cap.
-> 3. **Post-Quantum `HashRand` / Shamir `AVSS` Common Coin (`PQ-02`):** Replaces Shor-broken `BLS12-381` threshold coins with `SHA3-256` Merkle-committed `(T_coin, M_shares)` Shamir shares encrypted via Go 1.26 stdlib **`ML-KEM-768`** at **`Joint-Epoch Freeze (e-2)`** (`C08` closed)—unique (`1-bit`), unbiasable, and 100% post-quantum secure.
+> **60-Second TL;DR (`ZNN-SPEC-PHASE1-v2`):** Reconciling `ZDC-ZP1-HR-001` (`B01, B02, B03, B04, H05, M04`), **Zenon Phase 1 `v2`** locks a mathematically airtight post-quantum asynchronous system model:
+> 1. **Congruence-Exact Quantized Shares (`M_shares = 4,096 = 3 * 1,365 + 1`, `B04` fix):** `F_Q = 1,365`, `Q_vote = 2,731`, `T_coin = 1,366`, restoring **`2 * Q_vote - M_shares = 1,366 == T_coin`** with `0` zero-share active seats!
+> 2. **Pipelined `GF(2^256)` `HashRand` + Module-SIS `AVSS` Common Coin (`B01, B02, B03, H05` fix):** Replaces `32,768`-wave monolithic epoch banks (`2.15 GB` RAM) with continuous **`B_batch = 256`-wave (`32 MiB`)** banks replenished over **coin-free `SHA3-256` Reliable Broadcast (`RBC`)** (`0` circular coin dependency!) and opened online via a **constant-overhead `1,280 B` Fiat-Shamir `RLC` Module-SIS opening** (`2.53 KiB` avg / `14.06 KiB` 10% whale) at **`128-bit` Grover security (`GF(2^256)`)**.
+> 3. **Dual-Tree `XMSS-SHAKE_22_256` (`0x04`) Emergency Fallback (`M04` fix):** Disjoint `2^22`-leaf DAG and QC keys (`24+ days` capacity each), `fdatasync` WAL index lock, and `2 Hz` (`5.57 Mbps` base / `6.51 Mbps` w/ coin) degraded pace.
 
 ---
 
-## 1. Epoch Committee, Distinct-Subject Quorums & Asynchronous Fault Model
+## 1. Epoch Committee, `M_shares = 4,096` Quorums & Quantization Theorem (`B04` Fix)
 
-### 1.1 Deterministic Epoch Committee (`P_E`)
-Time is partitioned into sequential epochs `E in {0, 1, 2, ...}` (`EpochDuration = 86,400 s` = `86,400` `1.0 s` `Momentum v4` blocks). At the certified `EpochTerminalDescriptor(E - 1)`, every node deterministically derives `CommitteeManifest(E)`:
-* Active Pillars `P_E = {P_0, ..., P_{N-1}}` sorted canonically by 20-byte identity (`u16` index, zero floating-point math).
-* Quantized integer virtual shares `s_i` (`sum(s_i) = M_shares = 2,048`) derived via deterministic largest-remainder allocation from ZNN voting weights `w_i > 0`:
+### 1.1 Deterministic Epoch Committee (`P_E`) & Minimum Share Guard
+Time is partitioned into sequential epochs `E in {0, 1, 2, ...}` (`EpochDuration = 86,400` `1.0 s` `Momentum v4` blocks). At the certified `EpochTerminalDescriptor(E - 1)`, every node deterministically derives `CommitteeManifest(E)`:
+* **Minimum Active Eligibility (`0` Zero-Share Seats):** Only registered Pillars with weight `w_i >= ceil(W_total / 4,096)` (`~0.0244%` of active stake, capped at `N <= 100` active seats by stake rank) enter `P_E = {P_0, ..., P_{N-1}}`, guaranteeing **`s_i >= 1`** for every member of `P_E`.
+* **Congruence-Exact Quantized Share Vector (`M_shares = 4,096`):** Because `4,096 = 2^12` AND `4,096 = 3 * 1,365 + 1` (`4,096 mod 3 == 1`), deterministic largest-remainder allocation produces integer shares `s_i >= 1` (`sum_{i=0}^{N-1} s_i = 4,096`) satisfying the exact classical BFT quorum intersection identity:
   ```text
-  F_E    = floor((M_shares - 1) / 3)       // = 682 max Byzantine shares (< 1/3)
-  zeta_E = M_shares - F_E                  // = 1,366 supermajority quorum shares (>= 2/3 + 1)
-  T_coin = F_E + 1                         // = 683 coin reconstruction threshold
+  M_shares = 4,096
+  F_Q      = (M_shares - 1) / 3      = 1,365   // Max quantized Byzantine shares (< 1/3)
+  Q_vote   = M_shares - F_Q          = 2,731   // Supermajority consensus quorum (>= 2*F_Q + 1)
+  T_coin   = F_Q + 1                 = 1,366   // Asynchronous common-coin threshold
+
+  Quorum Intersection Identity:
+    2 * Q_vote - M_shares = 2 * 2,731 - 4,096 = 1,366 == F_Q + 1 == T_coin!
   ```
-* **Subject-Binding Rule (`HR-02`):** Each Pillar `P_i`'s shares `s_i` MUST be counted **at most once** per `(subject, context)`, never unioning support across conflicting equivocation digests.
-* **Strict Separation of Authorities (`C07, C09`):** Consensus voting (`zeta_E`), PQ `AVSS` coin shares (`T_coin` out of `2,048`), and `2D AVID` erasure-coded custody rank (`distinct verified slot indices >= k`) are tracked independently and never conflated.
+* **Raw-Stake Rounding Margin (`B04`):** Largest-remainder rounding across `k` Byzantine Pillars can increase their quantized sum above raw stake by strictly less than `k` shares (`sum_{i in Byz} s_i < (W_byz / W_E) * 4,096 + k`). Consensus safety and asynchronous liveness hold **unconditionally** whenever `sum_{i in Byz} s_i <= 1,365`, which is guaranteed for all raw Byzantine stake fractions **`W_byz / W_E <= (1,365 - k + 1) / 4,096`** (e.g., `<= 32.54%` raw stake at `k = 33` Pillars).
+* **Subject-Binding Rule (`HR-02`):** Each Pillar `P_i`'s shares `s_i` MUST be counted **at most once** per `(subject, context)`, never unioning support across conflicting equivocations.
 
 ### 1.2 Mandatory Asynchronous Liveness
 * **Safety:** Holds **unconditionally under full asynchrony (`Delta` unbounded)**, independent of local wall clocks.
 * **Liveness:**
-  * **Healthy Interval (`Steelhead` `LEDGER` `k_j > 1`):** Commits in **`3 Delta` (`~350 ms` WAN)** with `FN-DSA-512` vertex signatures only (`0` coin-reveal bytes).
-  * **Adversarial Asynchronous Regime (`Delta` unbounded, targeted leader DDoS / BGP delay):** Terminates with **probability `1` in `O(1)` expected waves (`5 Delta` per wave)** via `Steelhead`'s `CONTROL(scan_id)` pivot to `k = 1` (or pure `Mahi-Mahi` `Profile C-AS`) powered by the PQ `HashRand` / Shamir `AVSS` Common Coin.
+  * **Healthy Interval:** Commits in **`3 Delta`** (`~600 ms` at `5 Hz` default pace, `~350 ms` at `10 Hz`) with `FN-DSA-512` vertex signatures only (`0` coin-reveal bytes).
+  * **Adversarial Asynchronous Regime (`Delta` unbounded, targeted DDoS / BGP delay):** Terminates with **probability `1` in `O(1)` expected 5-round waves** (`Mahi-Mahi` `Profile C-AS` shipping default until `ZP-Q11` formal refinement closes `Profile B` `H10`).
 
 ---
 
-## 2. Normative Post-Quantum Consensus Cryptographic Suite (`H05`, `PQ-01`, `PQ-02`)
+## 2. Normative Post-Quantum Consensus Cryptographic Suite (`B01, H05, M04, M12`)
 
-| Consensus Role | Standard & Audited Implementation | Wire Footprint | Why Selected |
+| Consensus Role | Standard & Pinned Implementation | Wire Footprint | Why Selected & `v2` Hardening |
 |---|---|---|---|
-| **DAG Vertex & `MomentumQC` Auth (`0x02`)** | **`FN-DSA-512`** (NIST FIPS 206; audited Thomas Pornin integer-NTT verifier in Go & Rust `fn-dsa`) | `897 B` PK *(in manifest)* / **`666 B` Sig** | `3.6x` smaller than `ML-DSA-44`; `100%` integer NTT (`mod 12289`) verify in `~35 µs`; fits Pi 5 `25 Mbps` cap (`PQ-01`). |
-| **Zero-Lattice Emergency Consensus (`0x04`)** | **Epoch-Bound `XMSS-SHAKE_20_256`** (NIST SP 800-208 over `internal/crypto/keccak.go`) | `64 B` Root *(in manifest)* / `2,820 B` Sig | `2^20 = 1,048,576` one-time round leaves per 24h epoch (`1` leaf per monotonic round `r`); **100% pure Keccak (`0` lattice assumptions)**. |
-| **PQ Asynchronous Common Coin** | **`HashRand` + `ML-KEM-768` Shamir `AVSS`** (FIPS 202 `SHA3-256` + Go 1.26 stdlib `crypto/mlkem`) | `32 B` share + `~256 B` Merkle path *(coin rounds only)* | Unique (`1-bit`) Lagrange reconstruction over `GF(2^128)`; replaces Shor-broken `BLS12-381` (`PQ-02`). |
-| **Validator & Sentinel P2P Transport** | **Hybrid `X25519MLKEM768` + `ML-DSA-44` `peer.ID`** (Go 1.26 stdlib `crypto/tls` + `crypto/mldsa`) | `~1.1 KiB` per TCP/QUIC handshake | Closes Harvest-Now-Decrypt-Later (`HNDL`) and `secp256k1` MITM peer spoofing; retires `RLPx`. |
+| **DAG Vertex & `MomentumQC` Auth (`0x02`)** | **`FN-DSA-512`** (`draft-FIPS-206`, pinned `fn-dsa v0.3` KAT vectors `M12`) | `897 B` PK / **`666 B` Sig** | `3.6x` smaller than `ML-DSA-44`; integer NTT (`mod 12289`) verify in `~35 µs`; `3.83 Mbps` direct mesh at `5 Hz` (`M01`). |
+| **Zero-Lattice Emergency Consensus (`0x04`)** | **Dual-Key `XMSS-SHAKE_22_256`** (NIST SP 800-208, `h = 22` -> `4,194,304` leaves) | `64 B` Root × 2 / **`2,884 B` Sig** | Separate `xmss_dag_root` & `xmss_qc_root` (`24.2 days` each at `2 Hz` = `5.57 Mbps` base), `fdatasync` WAL index lock (`M04`); `0` lattice assumptions. |
+| **PQ Asynchronous Common Coin** | **Pipelined `GF(2^256)` `HashRand` + FIPS-204 Module-SIS `AVSS`** | `32 B × s_i` + **`1,280 B` `RLC` opening** | `128-bit` Grover secret (`H05`), `32 MiB` streamed batch (`B02`), coin-free `RBC` replenishment (`B03`), `14.06 KiB` 10%-whale cap (`B01`). |
+| **Validator & Sentinel P2P Transport** | **Hybrid `X25519MLKEM768` + `ML-DSA-44` `peer.ID`** (`Go 1.27+` stdlib `crypto/tls` + `crypto/mldsa` `[E1]`) | `~1.1 KiB` per handshake | Closes `HNDL` and `secp256k1` MITM peer spoofing; retires legacy `RLPx`. |
 
 ---
 
-## 3. Post-Quantum Asynchronous Common Coin: `HashRand` / Shamir `AVSS` (`PQ-02` + `C07` + `C08` Fix)
+## 3. Continuous Pipelined `GF(2^256)` `HashRand` + Module-SIS `AVSS` Coin (`B01–B03, H05` Fix)
 
-### 3.1 Why Concatenated PQ Multi-Signatures Cannot Serve as a Common Coin
-Unlike `BLS12-381` (which is unique per message, though broken by Shor), lattice and hash multi-signatures (`FN-DSA`, `ML-DSA`) depend on *which* `2f + 1` subset of signers is aggregated—giving an adversary `binom(100, 67) > 2^88` subset combinations to grind and bias wave leader election!
+`ZDC-ZP1-HR-001` (`B01–B03, H05`) demonstrated that a single `32,768`-wave `GF(2^128)` epoch table requires `2.15 GB` raw dealer state (`B02`), `~280 KiB` whale Merkle openings (`B01`), `64-bit` Grover secret strength (`H05`), and risks circular deadlock if coin exhaustion blocks epoch close (`B03`). **`ZNN-SPEC-PHASE1-v2` eliminates all four failure modes:**
 
-### 3.2 Construction: Pre-Committed `SHA3-256` Merkle + `ML-KEM-768` Shamir `AVSS`
-During Epoch `E - 2` (finalized prior to the **`Joint-Epoch Freeze`** cutoff for Epoch `E`), the committee executes a batched Asynchronous Verifiable Secret Sharing (`AVSS` / `HashRand` `[R51]`) ceremony preparing `B_waves = 32,768` wave beacons for Epoch `E`:
+### 3.1 Secret Field & Bounded Streamed Batch Size (`B02, H05` Fix)
+* **Field:** `GF(2^256)` (`X^256 + X^10 + X^5 + X^2 + 1`, `32 bytes` per evaluation -> **`128-bit` sequential Grover security `H05`**).
+* **Sub-Epoch Bank Size:** `B_batch = 256` waves per bank (`1,280` DAG rounds = `~4.2 minutes` of continuous `100%` async attack per bank).
+* **Peak Dealer Memory:** `256 waves × 4,096 shares × 32 B = 33,554,432 B` (**`32.0 MiB`** raw evaluation matrix per dealer, computed and encrypted row-by-row in **`< 64 MB` peak RSS** on an `8 GB` Raspberry Pi 5 `B02`!).
 
-1. **Dealer Phase (Epoch `E - 2`):**
-   * Each Pillar `P_d` samples random degree-`(T_coin - 1)` polynomials `f_{d, w}(X)` over `GF(2^128)` for wave batch `w in [0 .. B_waves)`, evaluates virtual-share points `y_{d, w, m} = f_{d, w}(alpha_m)` for `m in [1 .. 2048]`, commits to the `SHA3-256` Merkle root `Root_d` over all `(w, m, SHA3-256(salt || y_{d, w, m}))` leaves, and encrypts each recipient Pillar `P_j`'s bundle of shares using **`ML-KEM-768` (`crypto/mlkem`) + `AES-256-GCM`**.
-   * **Non-Interactive Reed-Solomon Degree Check (`2D` Ligero/FRI Row Check):** `P_d` attaches a `~18 KiB` `SHA3-256` proximity proof attesting that all `B_waves` committed rows have degree `<= T_coin - 1`—guaranteeing **unique Lagrange interpolation** with zero elliptic curves!
-   * Once `>= zeta_E` weight of dealer commitments `D_agreed` are finalized on the DAG before Epoch `E - 1`'s cutoff, `CoinManifest(E) = D_agreed` is frozen.
-2. **Online Reveal & `1-Bit` Unique Reconstruction (Epoch `E`, Coin Reveal Round `r_reveal`):**
-   * On scheduled coin reveal rounds (and **only** when `Steelhead` `CONTROL` or `k = 1` requires a coin), Pillar `P_j` includes its summed share `Y_{w, m} = sum_{d in D_agreed} y_{d, w, m}` (`16 B` per virtual share + Merkle opening against `CoinManifest(E)`).
-   * Any node observing `>= T_coin = 683` valid virtual shares interpolates the **unique** constant term `S_w = sum_{d in D_agreed} f_{d, w}(0)` in `< 0.15 ms` and derives:
-     ```text
-     Coin_w     = FIPS202_SHA3_256("ZNN/pq-coin/v1" || be_u64(ChainId) || be_u64(E) || be_u64(w) || S_w)
-     Leader(w)  = ShareOwner(be_u64(Coin_w[0:8]) mod 2048)
-     ```
-3. **Security Proof Sketch:**
-   * **Unpredictability:** `< 1/3` Byzantine stake holds `<= F_E = 682 < T_coin` shares; because at least one dealer `d* in D_agreed` is honest (since `|D_agreed| >= 1,366 > 682`), `f_{d*, w}(0)` is information-theoretically uniform in `GF(2^128)` (up to `ML-KEM-768` IND-CCA2 + `SHA3-256` preimage security) until the first honest validator enters `r_reveal`!
-   * **Uniqueness (`0` Grinding):** The `SHA3-256` Reed-Solomon degree proof binds every share to a unique degree-`<= 682` polynomial; **every** valid `683`-share subset reconstructs the **exact same `S_w` and `Coin_w`**!
+### 3.2 Coin-Free `SHA3-256` `RBC` Pipeline & Verifiable Encryption (`B03` Fix)
+Validators maintain a rolling 2-bank ring buffer (`Active Bank b`, `Pre-Staged Bank b+1`) at all times:
+1. **Watermark Trigger:** The instant wave `64` (`25%`) of `Active Bank b` is consumed, every Pillar initiates background `AVSS(Bank b + 2)` on dedicated low-rate stream `/znn/dag/avss/v2` (`<= 1.2 Mbps` background).
+2. **Coin-Free Reliable Broadcast (`0` Circularity):** Each dealer `P_d` disseminates its `Bank b + 2` commitment and `ML-KEM-768` (`crypto/mlkem`) encrypted share bundles via **deterministic coin-free Bracha / Cachin-Tessaro `SHA3-256` erasure-coded Reliable Broadcast (`RBC`)**—termination of each dealer's `RBC` depends **solely on `Q_vote = 2,731` echoes/readies, NEVER on any common coin**!
+3. **Deterministic Complaint Resolution:** Share bundle `Enc(pk_j, r_{d,j}; shares_{d,j})` derives `ML-KEM-768` randomness deterministically from an ephemeral seed committed in `RBC`. If `P_j`'s decrypted shares fail the dealer's homomorphic Module-SIS commitment check, `P_j` broadcasts the `32 B` seed proof; all honest nodes deterministically verify the mismatch and exclude `P_d` without revealing honest shares.
+4. **Agreement on `D_agreed(b + 2)`:** Once a DAG anchor commits `>= Q_vote = 2,731` share-weight of valid `RBC` dealer certificates (guaranteed within the remaining `192` waves = `960` rounds of `Bank b` + `256` waves of `Bank b + 1`!), `D_agreed(b + 2)` is locked. If an extreme partition ever drains `Bank b + 1` down to its final `16` waves before `b + 2` locks, those `16` waves are reserved exclusively to order the already-terminated `RBC` certificates on the DAG (`0` deadlock `B03`!).
+
+### 3.3 Additively Homomorphic Module-SIS Commitment & `1,280 B` `RLC` Opening (`B01` Fix)
+Instead of `|D_agreed|` separate `SHA3-256` Merkle trees:
+1. Each dealer commits row `w` (`f_{d,w}(X)` of degree `<= T_coin - 1 = 1,365` over `GF(2^256)`) via an **additively homomorphic Module-SIS vector commitment `C_{d,w}` over the FIPS 204 ring `R_q = Z_q[X]/(X^256 + 1)`** (`q = 8,380,417`) accompanied by a deterministic Reed-Solomon degree-`<= 1,365` check.
+2. Once `D_agreed(b)` is fixed, every validator locally sums **`C_sum(w) = sum_{d in D_agreed(b)} C_{d, w}`** once per wave (`0` wire bytes!).
+3. **Online Reveal (`r_reveal` of wave `w`):** Pillar `P_j` owning `s_j` virtual shares publishes:
+   * Its summed `GF(2^256)` evaluations `{Y_{w, m} = sum_{d in D_agreed} y_{d, w, m}}_{m in Owned(P_j)}` (**`32 B × s_j`**), AND
+   * **One constant-size `1,280-byte` Fiat-Shamir Random Linear Combination (`RLC`) Module-SIS opening** proving all `s_j` evaluations satisfy `C_sum(w)` simultaneously!
+   * **Exact Wire Footprint (`B01` Closed):**
+     * Average Pillar (`s_j = 41`): `41 × 32 B + 1,280 B = 2,592 B` (**`2.53 KiB`**).
+     * `10%` Stake Whale (`s_j = 410`): `410 × 32 B + 1,280 B = 14,400 B` (**`14.06 KiB`** — `20x` smaller than `280 KiB`!).
+4. **Unique `1-Bit` Reconstruction:** Any node observing `>= T_coin = 1,366` verified virtual shares interpolates the **unique** `S_w in GF(2^256)` (`0` subset grinding!) and derives:
+   ```text
+   Coin_w    = FIPS202_SHA3_256("ZNN/pq-coin/v2" || be_u64(ChainId) || be_u64(E) || be_u64(w) || S_w[32])
+   Leader(w) = ShareOwner(be_u128(Coin_w[0:16]) mod 4096) // 2^-116 modulo bias (< 2^-100)
+   ```
 
 ---
 
-## 4. Certified `EPOCH_CLOSED` Cutoff & `Joint-Epoch Freeze` (`C08` & `HR-09` Fix)
+## 4. `Joint-Epoch Freeze` & Dual-Key `XMSS-SHAKE_22_256` (`0x04`) Emergency Mode (`M04` Fix)
 
-If `AVSS(E + 1)` fails to finalize before the scheduled cutoff of Epoch `E` (e.g., severe multi-hour internet partition exhausting `B_waves` margin), committee `P_E`, quantized shares `s_i`, reserve beacon bank `B_reserve`, **and all `Pillar` / `Stake` unbonding withdrawals remain frozen in `Joint-Epoch Extension`**—forbidding collateral exit until `CoinManifest(E + 1)` is certified so no unbonded validator ever holds active consensus or coin shares (`C08` closed).
+1. **`Joint-Epoch Freeze` (`C08`):** If epoch boundary transition is delayed during an extended partition, `P_E`, `s_i` (`4,096` shares), **and all `Pillar`/`Stake` unbonding exits remain frozen** until `EpochTerminalDescriptor(E)` commits (`AVSS` banks continue replenishing seamlessly across the extension via §3.2!).
+2. **Emergency `XMSS-SHAKE_22_256` (`0x04`, `M04` Fix):**
+   * Each validator registers **two independent `h = 22` (`4,194,304`-leaf) `XMSS-SHAKE_256` roots** in `CommitteeManifest`: `xmss_dag_root` (indexed strictly by `round mod 2^22`) and `xmss_qc_root` (indexed strictly by `height mod 2^22`).
+   * Before emitting any `0x04` signature (`2,884 B` = `4B idx + 32B r + 2,144B WOTS+ + 704B auth22`), `xmss_wal.go` persists `high_water_idx` via **`fdatasync()`** so power loss can never reuse a one-time WOTS+ leaf.
+   * Activating `0x04` automatically steps DAG round cadence to **`2 Hz`** (`99 × 2 × 3,058 B × 8 × 1.15 = 5.57 Mbps` base / `6.51 Mbps` w/ coin framed TX on Sovereign Pi 5, `24.2 days` uninterrupted runtime per `2^22` tree!).

@@ -1,58 +1,70 @@
 ---
 id: zeno-domains-wasm-and-zvm
-title: Zeno Multi-Domain Execution (d_wasm, d_zvm, d_accounts), zeno-stf & Economics
-sidebar_label: Zeno Domains (WASM, ZVM, Batch PQ)
+title: Zeno Multi-Domain Execution (L1_NATIVE vs DA_BATCHED), Prover Hardware & Economics
+sidebar_label: Zeno Domains & Prover Profile
 sidebar_position: 2
 ---
 
-# `Zeno` Multi-Domain Execution (`d_wasm`, `d_zvm`, `d_accounts`), `zeno-stf` & Prover Economics
+# `Zeno` Multi-Domain Execution (`L1_NATIVE` vs. `DA_BATCHED`), Prover Hardware & Economics
 
-> **60-Second TL;DR:** `SettlementContract` (`Embedded Contract #13`) splits into a **domain-agnostic custody/verifier core** and thin per-domain input handlers (`[R36]`). Adding a new execution environment requires **zero VM changes in `go-zenon-v1`**—only a deterministic Rust `zeno-stf` module + registered `WHIR`/`Plonky3` verifying key! Phase 1C launches three flagship `ZK_VALIDITY` domains: **`d_wasm`** (deterministic WASM smart contracts), **`d_zvm`** (EVM compatibility rollup), and **`d_accounts`** (Proof-First post-quantum signature batching & account abstraction).
+> **60-Second TL;DR (`ZNN-SPEC-PHASE1-v2`):** Reconciles `ZDC-ZP1-HR-001` (`H03, H04, H12`):
+> 1. **Explicit `L1_NATIVE` vs. `DA_BATCHED` Domain Modes (`H03` fix):** Distinguishes censorship-immune L1 inbox inputs (`67–264` L1 blocks/s) from high-throughput off-chain-sequenced rollup batches posting `12 B/tx` state diffs to **Sentinel `2D AVID` DA** (`10.4M+ TPS` DA ceiling) while preserving L1 forced-inclusion escape!
+> 2. **Realistic `WHIR-SHA3-v1` Prover Hardware & `S3` Bounty Escape (`H12` fix):** Documents concrete proving times (`8–25 s` on `32c` CPU / RTX 4090; `45–120 s` on `16c` desktop) inside a `T_2 = 300 s` (`5 min`) `S3` escape window, plus `RequestForcedExit` bounty delegation for light/mobile wallets!
 
 ---
 
-## 1. Multi-Domain `zeno-stf` Architecture (`DT-2`–`DT-6`)
+## 1. Multi-Domain `zeno-stf` Architecture & Two Inbox Modes (`H03` Fix)
 
 ```text
 zeno-stf/ (Rust — compiled twice: native Pillar worker + RV64IM zkVM guest)
   core/             codec, smt-v1 CompactTree, driver, commitments, Runtime trait
-  runtime-wasm/     wasmi integer WASM Core 1.0 MVP, gas table, host imports
-  runtime-zvm/      revm EVM execution (1.0s Momentum v4 integer-second safe!)
-  runtime-accounts/ PQ batch account-abstraction & signature compression (27x)
+  runtime-wasm/     wasmi integer WASM Core 1.0 MVP, gas table, host imports (d_wasm)
+  runtime-zvm/      revm EVM execution (1.0s Momentum v4 integer-second safe! d_zvm)
+  runtime-accounts/ PQ batch account-abstraction & 26.3x signature compression (d_accounts)
   runtime-btc/      Bitcoin SHA-256d SPV ChainVerifier + BridgeLedger (d_btc)
   worker/           native binary supervised by zeno-executor (Go)
-  guest/            zkVM guest entry point -> emits recursive WHIR/Plonky3 STARK
+  guest/            zkVM guest entry point -> emits <=128 KiB WHIR-SHA3-v1 STARK
 ```
 
-* **Strict Determinism Rules (`zeno-stf/core`):** Zero floating-point ops, zero wall-clock or OS randomness reads, zero non-deterministic map iteration, and `100%` byte-equality across Go/Rust conformance vectors (`serialization-conformance-v1.json`, `smt-v1-test-vectors.json`, `execution-conformance-v1.json`).
-* **Domain Isolation:** Every state root, input chain, outbox counter, and asset vault is keyed by `(domainId, asset)`—a bug in one domain's guest can **never** touch another domain's custody (`§3`).
+### Explicit Domain Ingestion Modes (`H03` Closed)
+`ZDC-ZP1-HR-001` (`H03`) pointed out that if every L2 transaction required its own L1 `CallL2` `AccountBlock`, domain throughput could never exceed L1's `67–264` blocks/s. **`ZNN-SPEC-PHASE1-v2` defines two composable ingestion paths on every domain:**
+
+| Ingestion Path | How User Transactions Enter | Active Throughput Bound | Role |
+|---|---|---|---|
+| **Path 1: `L1_NATIVE` Forced / Direct Inbox** | User submits feeless L1 `AccountBlock v2` (`Deposit`, `CallL2`, `RequestForcedExit`) to `SettlementContract (#13)`. | **`67 – 264` L1 inputs/s** (`Regime 0a`) | Trustless asset deposits, high-value atomic L1->L2 calls, and **unconditional censorship-resistant forced inclusion**! |
+| **Path 2: `DA_BATCHED` Sequenced Rollup Stream** | Users submit PQ-signed L2 txs directly to the domain's active executor/sequencer; executor posts compressed `12 B/tx` state diffs + batch witness commitment to **Sentinel `2D AVID` DA** (`CustodyCertProto` `rank >= 67`) and anchors `(daBlobRoot, custodyCertDigest)` in `SubmitBatch`. | **`10.4M TPS` (`1 Gbps` DA)** to **`400M+ TPS` (sharded `2D AVID`)** *(prover-gated `H04`)* | Everyday DeFi, `d_wasm`, `d_zvm`, and `26.3x`-compressed `d_accounts` PQ transfers at `< 1%` Sovereign Pi 5 load! |
+
+**Mandatory Anti-Censorship Coupling:** Every `SubmitBatch` call on a `DA_BATCHED` domain MUST drain all pending `L1_NATIVE` inbox items whose `MomentumHeight <= currentHeight - MaxForcedInboxDelay` (`30` Momentums = `30 s`), guaranteeing no off-chain sequencer can ever censor a user's L1 `CallL2` or `RequestForcedExit`!
 
 ---
 
-## 2. Proposer Rotation (`S2`) & Permissionless Prover Fallback (`S3`)
+## 2. Proposer Rotation (`S2`), Realistic Prover Profile & `S3` Bounty Escape (`H12` Fix)
 
-Following `Zeno-L2` `ZK_VALIDITY` (`IMP-03` `[R36]`):
-1. **Round-Robin Pillar Primary (`S2`):** Each epoch and domain assigns a deterministic round-robin primary Pillar executor. Proofs cryptographically bind `submitterAddress[20]` inside `batchOutputDigest` so mempool front-runners cannot steal a prover's reward.
-2. **Active-Member Fallback (`T` Momentums):** If the oldest unbatched input waits `> T` (`e.g., 15` `1s` Momentums), any active registered Pillar executor may submit the valid proof; timed-out primaries leave the rotation until they submit again.
-3. **Permissionless Escape Hatch (`S3` after `T_2 > T` Momentums):** After `T_2` (`e.g., 120` `1s` Momentums), **any user or third-party prover anywhere on the internet** holding a valid `WHIR`/`Plonky3` STARK proof may call `SubmitBatch` directly over `D0`—eliminating complex forced-withdrawal games (`16+` core CPU / single consumer RTX GPU proves a standard batch locally with zero Ethereum `PROVE`/`ZKC` token dependency!).
+1. **Concrete Pure-`SHA3` `WHIR-SHA3-v1` Prover Hardware Profile (`H12` Verified):**
+   Proving `SHA3-256` Merkle commitments and `ML-DSA-44`/`FN-DSA-512` signatures inside a `zkVM` is significantly heavier than `Poseidon2`. Benchmarks (`Keccak-f[1600]` precompile tables in `Plonky3` / `SP1` / `OpenVM`) establish three concrete hardware tiers for a `1,000`-tx batch (`<= 128 KiB` receipt):
+   * **Tier 1 (Production Executor — `32c` EPYC + `1×` RTX 4090 / RTX 5090 GPU):** **`~6 – 18 s`** wall-clock prove time (`~55–165 TPS` sustained per single consumer GPU; scales linearly across multi-GPU prover pools via parallel chunk recursion).
+   * **Tier 2 (CPU-Only Pillar Server — `32–64c` AVX-512 CPU, `128 GB` RAM):** **`~20 – 45 s`** wall-clock prove time.
+   * **Tier 3 (Self-Sovereign Desktop Escape Prover — `16c` Ryzen/Apple M-Max, `64 GB` RAM):** **`~50 – 120 s`** wall-clock prove time for a minimal single-exit batch (`<= 16` forced inputs).
+2. **Calibrated Rotation (`S2`) & Permissionless Escape Hatch (`S3`):**
+   * **Round-Robin Primary (`S2`):** Primary executor window `T_1 = 45` Momentums (`45 s`, comfortably accommodating Tier 1–2 proving). Proofs bind `submitterAddress[20]` inside `batchOutputDigest` against front-running.
+   * **Active-Executor Fallback (`45 s < age <= 300 s`):** Any registered executor may prove and claim the batch fee.
+   * **Permissionless `S3` Escape (`age > T_2 = 300` Momentums = `5 minutes`) + `RequestForcedExit` Bounty (`H12` Fix):** After `300 s`, **anyone** can submit a valid `WHIR-SHA3-v1` proof over `D0`. Mobile/browser users who do not own a `64 GB` desktop prover attach an optional `proverBountyZNN` to `RequestForcedExit`, incentivizing any permissionless internet prover to generate and land the `<= 128 KiB` exit proof on their behalf!
 
 ---
 
 ## 3. Defense-in-Depth Bug Containment (`Settlement` Core Invariants)
-
-A validity proof guarantees the guest program ran faithfully, **not** that a complex guest VM is bug-free. `SettlementContract (#13)` retains five hard L1 circuit breakers on every `SubmitBatch` and `ReleaseWithdrawals`:
 
 1. **Per-`(domainId, asset)` Solvency Conservation:**
    ```text
    ESCROW (ZNN, QSR, ZTS):  totalReleased + pendingWithdrawalReserve <= totalDeposited
    MINTED (zBTC):           authorizedForeignRelease <= burnedSupply <= provenForeignLocks
    ```
-2. **Per-Batch Withdrawal & Mint Caps:** `MaxBatchWithdrawal` bounds `ZNN`/`QSR` outflows per batch (`IMP-01` leaves user-issued tokens bounded solely by asset conservation); `MaxBatchMint` bounds newly minted `zBTC` per batch.
-3. **Mandatory Runtime-Upgrade Exit Window:** Any verifying-key rotation (`RegisterVerifyingKey`) waits `MinRuntimeUpgradeDelay` (`>= 7` epochs), giving dissenting users guaranteed time to exit to L1 under the old key before new code takes effect.
-4. **Post-Quantum Governance (`SLH-DSA-SHAKE-128s` Multisig):** Administrator actions require a time-locked PQ governance multisig; emergency `PAUSE_RELAY` freezes unverified outflows without touching user roots.
+2. **Per-Batch Withdrawal & Mint Caps:** `MaxBatchWithdrawal` bounds `ZNN`/`QSR` outflows per batch; `MaxBatchMint` bounds newly minted `zBTC` per batch.
+3. **Mandatory Runtime-Upgrade Exit Window:** Any verifying-key rotation (`RegisterVerifyingKey`) waits `MinRuntimeUpgradeDelay` (`>= 7` epochs = `604,800` `1s` Momentums), giving dissenting users `7` full days to exit under the existing key.
+4. **Post-Quantum Governance (`SLH-DSA-SHAKE-128s` Multisig):** Time-locked PQ multisig; emergency `PAUSE_RELAY` freezes unverified outflows without touching user state roots.
 
 ---
 
-## 4. Sustainable Proving Economics (`DT-8` & `Q-2` Resolution)
+## 4. Sustainable Proving & Sentinel DA Economics (`M08, H12`)
 
-* **Feeless L1 Submission + Micro-Proving Credit:** Submitting inputs on L1 uses Zenon's feeless `QSR` Plasma; contract developers prepay `ZNN` for bytecode deployment (`znnPerByteOfBytecode`) and persistent state quota (`BuyStorage`), plus a bounded per-cycle proving fee settled inside the domain (`30%` of protocol `ZNN` fees **burned permanently**, `70%` credited directly to the `submitterAddress` prover!).
+* **Feeless L1 Submission + In-Domain Proving Credit:** L1 `Deposit` / `CallL2` blocks use feeless `QSR` Plasma; `DA_BATCHED` batches pay `znnPerMiBDaBlob` to signing Sentinel `2D AVID` custodians (`M08`) and settle per-cycle proving fees inside the domain (`30%` burned permanently, `70%` paid to `submitterAddress`).

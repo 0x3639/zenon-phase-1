@@ -23,21 +23,21 @@ const CARDS: DocCard[] = [
   {
     index: '02 · QUANTUM-SAFE WALLETS',
     title: 'Post-Quantum Accounts & Same-Seed Rescue',
-    desc: 'Keep your existing 24-word Syrius phrase, rotate staked & Pillar keys in place, and protect untouched wallets from quantum computers on Day 1.',
+    desc: 'Keep your existing 24-word Syrius phrase, rotate staked & Pillar keys in place (H_inc+1), and protect untouched wallets from quantum computers on Day 1.',
     to: '/docs/post-quantum/addresses-and-key-derivation',
     cta: 'How wallet upgrades work →',
   },
   {
     index: '03 · 1-SECOND CONSENSUS',
-    title: 'Sub-Second Meta-DAG on a Raspberry Pi 5',
-    desc: 'All Pillars build blocks together (~0.35s fast commits, 1s final Momentums, 0 rollbacks) with guaranteed progress even under internet attacks.',
+    title: '1-Second Meta-DAG on a Raspberry Pi 5',
+    desc: 'All Pillars build DAG waves together (1.0s final Momentums, 0 rollbacks, M=4,096 shares) with guaranteed progress even under internet attacks.',
     to: '/docs/consensus/uncertified-meta-dag',
     cta: 'Explore the new consensus →',
   },
   {
     index: '04 · PROOF-FIRST APPS',
     title: 'Zeno Smart Contracts & 2 ms Math Proofs',
-    desc: 'Run rich WASM and EVM apps off-chain while Zenon L1 stays fast and lightweight by checking a 2-millisecond quantum-safe STARK proof.',
+    desc: 'Run rich WASM and EVM apps off-chain while Zenon L1 stays fast and lightweight by checking a <= 2.5 ms pure-SHA3 STARK proof.',
     to: '/docs/proof-first-and-btc/proof-first-architecture',
     cta: 'How Proof-First apps work →',
   },
@@ -49,11 +49,11 @@ const CARDS: DocCard[] = [
     cta: 'Read the visual BTC guide →',
   },
   {
-    index: '06 · FOR ENGINEERS & AI',
-    title: 'Go 1.26 Blueprint & 41-Item Security Audit',
-    desc: 'Complete L0–L9 go-zenon-v1 code map, Bend + Lean formal proofs, and point-by-point resolutions for all 41 consensus & quantum audit findings.',
-    to: '/docs/roadmap/audit-disposition-ledgers',
-    cta: 'Inspect blueprint & audit →',
+    index: '06 · HOSTILE REVIEWS & CHANGELOG',
+    title: 'Iterative Hostile Reviews (v0 → v2 · 78 Fixes)',
+    desc: 'Track every adversarial review iteration (MM4-HR-001, PQ-01–10, and ZDC-ZP1-HR-001 37/37 disposition ledger) and see exactly what changed.',
+    to: '/docs/reviews/iteration-changelog',
+    cta: 'Inspect reviews & changelog →',
   },
 ];
 
@@ -62,21 +62,21 @@ export default function Home(): ReactNode {
 
   return (
     <Layout
-      title="Zenon Phase 1 · From Alphanet (Phase 0) to a Quantum-Safe, Proof-First Network"
-      description="Plain-English visual guide and complete technical blueprint for upgrading Zenon from Phase 0 Alphanet to Phase 1: starting with go-zenon-v1 (10x speed, Dynamic Plasma, libp2p), Quantum-Safe Wallets, 1-Second Meta-DAG Consensus, Proof-First Zeno Apps, Feeless Bitcoin (zBTC), and Unbounded Edge Channels.">
+      title="Zenon Phase 1 (v2) · From Alphanet (Phase 0) to a Quantum-Safe, Proof-First Network"
+      description="Plain-English visual guide and complete v2 technical blueprint for upgrading Zenon from Phase 0 Alphanet to Phase 1: starting with go-zenon-v1 (10x speed, Dynamic Plasma, libp2p), Quantum-Safe Wallets, 1-Second Meta-DAG Consensus, Proof-First Zeno Apps, Feeless Bitcoin (zBTC), and Unbounded Edge Channels.">
       <main className={styles.page}>
         {/* Hero Card (Written for Humans) */}
         <section className={styles.heroCard}>
           <div className={styles.heroTop}>
             <span className="znn-chip znn-chip-ok">
               <span className="znn-dot" />
-              ZENON PHASE 1 · THE ROAD FROM PHASE 0
+              ZENON PHASE 1 (V2) · THE ROAD FROM PHASE 0
             </span>
             <span className="znn-chip znn-chip-wait">
               STARTS WITH GO-ZENON-V1 (10× SPEED)
             </span>
             <span className="znn-chip znn-chip-pink">
-              QUANTUM-SAFE · PROOF-FIRST · BITCOIN L2
+              78 AUDIT FINDINGS RESOLVED &amp; TRACKED
             </span>
           </div>
 
@@ -109,8 +109,8 @@ export default function Home(): ReactNode {
                 </Link>
                 <Link
                   className={styles.btnSecondary}
-                  to="/docs/proof-first-and-btc/trust-minimized-btc-bridge">
-                  Visual Bitcoin Guide
+                  to="/docs/reviews/iteration-changelog">
+                  Hostile Reviews &amp; Changelog (v2)
                 </Link>
                 <Link
                   className={styles.btnSecondary}
@@ -173,7 +173,7 @@ export default function Home(): ReactNode {
                     <span className={styles.barName}>
                       Steps 3 &amp; 4 — 1s Meta-DAG + Proof-First Zeno
                     </span>
-                    <span className={styles.barVal}>~0.35s DAG · 2 ms Proofs</span>
+                    <span className={styles.barVal}>1.0s Final · ~2 ms Proofs</span>
                   </div>
                   <div className={styles.barTrack}>
                     <div
@@ -258,7 +258,7 @@ export default function Home(): ReactNode {
           </div>
           <div className={styles.stat}>
             <span className={styles.statLabel}>Quantum Protection</span>
-            <span className={styles.statValue}>100% NIST + STARK</span>
+            <span className={styles.statValue}>NIST + Pure-SHA3</span>
           </div>
           <div className={styles.stat}>
             <span className={styles.statLabel}>Home Validator</span>
@@ -308,12 +308,12 @@ export default function Home(): ReactNode {
                     <code>QSR</code> Plasma)
                   </td>
                   <td className={styles.mono}>
-                    200–1,200 quantum-safe txs/s (Pi 5) · up to 250k/s on 1 Gbps
-                    servers
+                    67–264 feeless PQ L1 txs/s (Pi 5) · up to 250k/s server
+                    engine ceiling
                   </td>
                   <td>
                     <span className="znn-chip znn-chip-ok">
-                      Home Pi 5 → 250k/s
+                      67–264/s (Pi 5 L1)
                     </span>
                   </td>
                 </tr>
@@ -321,11 +321,11 @@ export default function Home(): ReactNode {
                   <td>1. Proof-First Zeno Rollups</td>
                   <td>
                     Smart contracts run off-chain; Zenon checks one{' '}
-                    <code>~90 KB</code> math proof covering 1,000+ txs (
-                    <code>27×</code> smaller!)
+                    <code>90 KiB</code> math proof covering 1,000+ txs (
+                    <code>26.3×</code> smaller!)
                   </td>
                   <td className={styles.mono}>
-                    1 Gbps data stream ÷ 12 bytes per compressed balance update
+                    1 Gbps Sentinel data stream ÷ 12 bytes per compressed update
                   </td>
                   <td>
                     <span className="znn-chip znn-chip-wait">
@@ -353,15 +353,15 @@ export default function Home(): ReactNode {
                   <td>3. Pure Proof Anchoring</td>
                   <td>
                     App chains keep their own data and anchor only a{' '}
-                    <code>~2 ms</code> quantum-safe validity proof on Zenon
+                    <code>~2 ms</code> pure-SHA3 validity proof on Zenon
                   </td>
                   <td className={styles.mono}>
-                    Parallel proof checks × (10,000–100,000 txs per bundled
-                    proof)
+                    2 proofs/s L1 lane (200k/s) → 100 Mbps RX (13.6M/s) → 4-core
+                    CPU ideal (200M/s)
                   </td>
                   <td>
                     <span className="znn-chip znn-chip-pink">
-                      800M – 8B+ TPS
+                      200k – 200M TPS
                     </span>
                   </td>
                 </tr>
@@ -373,8 +373,8 @@ export default function Home(): ReactNode {
                     <code>0</code> Pillar bytes!)
                   </td>
                   <td className={styles.mono}>
-                    Zero global bottleneck — scales infinitely with active user
-                    &amp; AI pairs
+                    20–6,400 updates/s per pair × unlimited active user &amp; AI
+                    pairs
                   </td>
                   <td>
                     <span className="znn-chip znn-chip-ok">Unlimited Edge</span>

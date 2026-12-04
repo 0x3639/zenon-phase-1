@@ -1,34 +1,23 @@
-# `zenon-phase-1` (`ZNN-SPEC-PHASE1-v1`)
+# `zenon-phase-1` (`ZNN-SPEC-PHASE1-v2`)
 
-**Unified Master Specification, Cryptographic Audit & Go 1.26 Implementation Blueprint for Zenon Phase 1.**
+**Unified Master Specification, Iterative Hostile Review Portal & `Go 1.27+` Implementation Blueprint for Zenon Phase 1.**
 
-Built with **Docusaurus 3.10** in the **Syrius (`syrius.zenon.foo`)** design language for both **human protocol engineers and AI coding agents (`llms.txt` / `llms-full.txt`)**.
+Built with **Docusaurus 3.10** in the **Syrius (`syrius.zenon.foo`)** design language for **human readers, protocol engineers, and AI coding/auditing agents (`llms.txt` / `llms-full.txt`)**.
 
 - **Live Master Portal:** [https://0x3639.com/zenon-phase-1/](https://0x3639.com/zenon-phase-1/)
-- **Single-File Full LLM Corpus (`24` chapters):** [`https://0x3639.com/zenon-phase-1/llms-full.txt`](https://0x3639.com/zenon-phase-1/llms-full.txt)
+- **Iterative Hostile Reviews & Changelog (`v0 → v2`):** [https://0x3639.com/zenon-phase-1/docs/reviews/iteration-changelog](https://0x3639.com/zenon-phase-1/docs/reviews/iteration-changelog)
+- **Single-File Full LLM Corpus (`27` normative `v2` chapters):** [`https://0x3639.com/zenon-phase-1/llms-full.txt`](https://0x3639.com/zenon-phase-1/llms-full.txt)
 - **Structured Agent Index:** [`https://0x3639.com/zenon-phase-1/llms.txt`](https://0x3639.com/zenon-phase-1/llms.txt)
 
 ---
 
-## The Four Unified Pillars of Zenon Phase 1
+## Iterative Hostile Review Tracking (`78` Findings Tracked Across `v0 → v2`)
 
-`zenon-phase-1` reconciles `Momentum-Mahi v5` consensus, NIST Post-Quantum Cryptography, [`Zeno-L2`](https://github.com/Zeno-L2), and [`TminusZ/zenon-developer-commons`](https://github.com/TminusZ/zenon-developer-commons) to upgrade Zenon from **Alphanet Phase 0** into **one collision-free, zero-elliptic-curve Phase 1 architecture**:
-
-- **Phase 1.0 Launchpad — Upgrade `go-zenon` → [`0x3639/go-zenon-v1`](https://github.com/0x3639/go-zenon-v1):**
-  - **Start of Implementation:** Migrates mainnet off legacy 2021 `go-zenon` (`goleveldb`, `RLPx`) onto `go-zenon-v1` (`Go 1.26`, `pebble/v2`, 4-stage lock-free parallel sync)—delivering an **immediate `10x+` speedup** and deploying **`DynamicPlasmaSpork`**, **`Libp2pSpork`** (with post-quantum `X25519MLKEM768`), a `25/100 Mbps` node shaper, and the `ConsensusSwitcher` seam (`uint64 SporkMask`).
-
-1. **Proof-First State & Execution (`smt-v1` + `Zeno` + Pure-Hash `WHIR`/`Plonky3` STARKs):**
-   - `Momentum v3` commits a canonical `SHA3-256` Sparse Merkle Tree (`smt-v1`) `StateRoot` for `1.2 KB` stateless client verification.
-   - `SettlementContract` (`Embedded #13`) verifies **pure-hash `WHIR` / `Plonky3` FRI-STARK proofs (`SHA3-256` / `Keccak-f[1600]`, `<= 256 KiB` prunable `ProofWitness`, `~2 ms` in pure Go, zero `BN254` pairings, zero trusted setup)**—closing the `BN254` quantum forgery blindspot while compressing **1,000+ PQ signatures (`2.42 MB`) into one `~90 KiB` batch proof (`27x`)**.
-2. **Asynchronous Post-Quantum Meta-DAG Consensus (`Momentum-Mahi` PQ Edition):**
-   - Source-Native **`Steelhead` (`Profile B`, `~350 ms` `3Δ`)** on the healthy path backed by Source-Native **`Mahi-Mahi` (`Profile C-AS`, `5Δ`)** for **mandatory asynchronous liveness**, projected into `1.0 s` `Momentum v4` headers (`0` reorgs) behind `ZDC-MM-ER-01`'s 3-horizon adapter.
-   - **`FN-DSA-512` (`666 B`)** (and epoch-bound `XMSS-SHAKE`) validator signatures + **`50 B` ordered parent bitmaps** + **PQ `HashRand`/`AVSS` Common Coin (`SHA3-256` + `ML-KEM-768`)** keep DAG control wire at **`1.95–6.50 Mbps` (`N=30..100`)**, preserving the **Sovereign Raspberry Pi 5 (`<= 25 Mbps`)** envelope.
-3. **Post-Quantum Accounts, Identity & Dynamic Plasma (`AccountBlock v2` + Day-1 `PoKoS`):**
-   - Algorithm-agile NIST stack: **`0x01` `ML-DSA-44`** (Go 1.26 stdlib `crypto/mldsa`), **`0x02` `FN-DSA-512`** (integer NTT), and **`0x03` `SLH-DSA-SHAKE-128s`** (pure Keccak), plus `X25519MLKEM768` (`crypto/mlkem`) P2P transport.
-   - Preserves 20-byte `types.Address` (`0x02` PQ class byte), caches public keys in `AccountStore[0x09]`, prices witnesses statlessly (`17` plasma/excess byte), and deploys **`AuthRegistryContract` (`Embedded #14`)** with `H+1` lock-free parallel rotation and **Day-1 `Ed25519-PoKoS` STARK rescue**.
-4. **Trust-Minimized Bitcoin L2 (`d_btc`) & Unbounded Edge Channels (`Regime 4`):**
-   - Feeless `zBTC` backed by `SHA-256d` SPV proven inside `Zeno` `d_btc` PQ-STARKs, instant `SHA-256` `HTLC` / Lightning exits, and `BitVM2` vaults upgrading to keyless **Bitcoin `BIP-360 P2MR` + `OP_CAT` STARK covenants**.
-   - **Unbounded P2P Edge TPS (`O(Active Channel Pairs)`)** via off-chain `FN-DSA-512` / `ML-DSA-44` Commit Channels, PQ `PTLC` types `3–4`, and Lightning `HTLC` routing with `0` L1/DA bytes per hop.
+| Iteration | Spec Version | Hostile Review Round | Summary of Changes |
+|:---:|---|---|---|
+| **0 → 1** | `Momentum-Mahi v4 → v5` | `ZDC-FRONTIER-MM4-HR-001` (`31` IDs) + `ZDC-MM-ER-01` (`HR-01–12`) | Replaced custom hybrid DAG with `Mahi-Mahi` / `Steelhead`, 3-horizon crash-safe adapter, `2D AVID` custody, and Pi 5 `25 Mbps` shaper. |
+| **1 → 2** | `ZNN-SPEC-PHASE1-v1` (`4f8e3c7`) | Cross-Stack `PQ-01 – PQ-10` (`10` IDs) | Unified `Momentum-Mahi`, NIST Post-Quantum Cryptography (`FIPS 203/204/205/206` + `PoKoS`), `Zeno` pure-hash STARKs, `d_btc`, and Unbounded Edge Channels. |
+| **2 → 3** | **`ZNN-SPEC-PHASE1-v2` *(Current)*** | **`ZDC-ZP1-HR-001` (`37` IDs: `10` Blocking, `18` High, `9` Medium)** | Congruence-exact `M=4,096` shares (`B04`), pipelined `256`-wave `GF(2^256)` `RLC` `AVSS` (`B01–B03, H05`), direct `1-hop` validator mesh (`M01`), `qc_wal` `MomentumPQQC` protocol (`H09`), strict `H_inc+1` `AuthRegistry` + `115B` PoP (`B05`), Two-Lane Dynamic Plasma + `<= 128 KiB` pure-`SHA3` `WHIR-SHA3-v1` (`H01, H02, M10`), `Go 1.27+` `crypto/mldsa` (`M12`), `<= 450 GB` rolling Pi 5 NVMe (`B08`), `ChannelContract (#15)` 7-method state machine (`B06, B07, B09`), and gates `ZP-Q11–Q22`. |
 
 ---
 
@@ -36,6 +25,7 @@ Built with **Docusaurus 3.10** in the **Syrius (`syrius.zenon.foo`)** design lan
 
 ```bash
 npm ci
+npm run llms
 npm run typecheck
 npm run build
 ```

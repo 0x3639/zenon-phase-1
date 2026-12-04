@@ -1,20 +1,20 @@
 ---
 id: trust-minimized-btc-bridge
-title: "Trust-Minimized Bitcoin L2 (d_btc): Plain-English Guide, SPV STARKs, BitVM2 & BIP-360 Covenants"
+title: "Trust-Minimized Bitcoin L2 (d_btc): Plain-English Guide, SPV STARKs, BitVM2 & Contingent BIP-360"
 sidebar_label: Bitcoin L2 (d_btc) & Covenants
 sidebar_position: 3
 ---
 
 # Trust-Minimized Bitcoin L2 Interoperability (`BTC` ↔ `zBTC`)
 
-:::tip TL;DR — How Zenon Scales Bitcoin (In Plain English)
-* **The Core Idea:** Bitcoin is the world's safest digital vault (~10-minute blocks, ~7 transactions/sec, on-chain miner fees), while **Zenon Phase 1** is a **feeless**, post-quantum, asynchronously live express highway (`~350 ms` internal BFT commits, `1.0 s` Momentums, unbounded edge TPS). Together, **`zBTC`** lets you move, trade, and program real Bitcoin instantly with **zero Zenon L1 transaction fees** (powered by regenerating `QSR` Plasma or lightweight `Equi-X` client PoW)—**without handing custody to a centralized company or exchange**. *(Standard Bitcoin L1 miner fees apply only when locking or withdrawing directly on the Bitcoin blockchain.)*
-* **Bringing Bitcoin In (`BTC → zBTC`):** You lock BTC in a Bitcoin deposit output. Zenon verifies Bitcoin's `SHA-256d` Proof-of-Work math directly inside `Zeno`'s `d_btc` pure-hash STARK (`SPV`) and mints `1:1 zBTC` to your Zenon wallet. No middleman has to "approve" your deposit.
-* **Getting Real Bitcoin Back (`zBTC → BTC`):** Zenon gives users **three exit lanes** matched to transaction size and quantum horizon:
-  1. **Express Atomic Swaps (`HTLC` / `PTLC` + Lightning):** Instant wallet-to-wallet trades (`1–10 s`) with **zero bridge vault custody** (`SHA-256` `HTLC`s are already **100% post-quantum secure**!).
-  2. **Threshold Validator Vault (Capped Retail Reserve):** Fast direct L1 BTC withdrawals co-signed by `>67%` of staked Zenon Pillars.
-  3. **Institutional Fortress Vault (`BitVM2` Today → `BIP-360 P2MR + OP_CAT` STARK Covenants Post-CRQC):** Backed by `d_btc` validity proofs where **even if 100% of Zenon Pillars colluded, just 1 honest watcher blocks a theft on Bitcoin (`C12` closed)**—upgrading to **0-operator keyless post-quantum covenants** as Bitcoin activates `BIP-360` + `OP_CAT` (`PQ-08`)!
-* **Bitcoin Protects Zenon (`Checkpoints`):** Every ~15 minutes, Zenon embeds a **full 256-bit cryptographic seal** of its `MomentumHash` and `smt-v1` `StateRoot` into Bitcoin (`H14` closed). Once buried under `6+` Bitcoin blocks, rewriting Zenon's history would require out-mining Bitcoin itself.
+:::tip TL;DR — How Zenon Scales Bitcoin (In Plain English, `ZNN-SPEC-PHASE1-v2`)
+* **The Core Idea:** Bitcoin is the world's safest digital vault (~10-minute blocks, ~7 transactions/sec, on-chain miner fees), while **Zenon Phase 1** is a **feeless**, post-quantum, asynchronously live express highway (`1.0 s` `Momentum v4` blocks, unbounded edge TPS). Together, **`zBTC`** lets you move, trade, and program real Bitcoin instantly with **zero Zenon L1 transaction fees** (powered by regenerating `QSR` Plasma or lightweight `Equi-X` client PoW)—**without handing custody to a centralized company or exchange**. *(Standard Bitcoin L1 miner fees apply only when locking or withdrawing directly on the Bitcoin blockchain.)*
+* **Bringing Bitcoin In (`BTC → zBTC`):** You lock BTC in a Bitcoin deposit output. Zenon verifies Bitcoin's `SHA-256d` Proof-of-Work math directly inside `Zeno`'s `d_btc` pure-`SHA3` `WHIR-SHA3-v1` STARK (`SPV`) and mints `1:1 zBTC` to your Zenon wallet (**100% post-quantum on Zenon today**).
+* **Getting Real Bitcoin Back (`zBTC → BTC`) — Honest Cryptographic Horizon (`H11` Fix):**
+  1. **Lane A · Express Atomic Swaps (`SHA-256 HTLC` + Lightning):** Instant wallet-to-wallet trades (`1–10 s`) with **zero bridge vault custody**—**100% post-quantum unconditionally today** (`SHA-256` 32B preimage = `128-bit` Grover security)!
+  2. **Lane B · Threshold Pillar Vault (Capped Pre-CRQC Retail Reserve):** Fast direct L1 BTC withdrawals co-signed by `> 2/3` staked Pillars (`FROST` Taproot—explicitly **pre-CRQC transitional**, wound down ahead of CRQC/`BIP-361`).
+  3. **Lane C · Fortress Vault (`BitVM2` Pre-CRQC Today → Contingent `BIP-360 P2MR + OP_CAT` Post-CRQC):** Today's `BitVM2` (`[E3]`) enforces **`1-of-N` honest watcher security** (even `100%` corrupt Pillars cannot steal BTC!), explicitly classified as **pre-CRQC transitional** because Bitcoin L1 currently requires Taproot (`secp256k1`) + `BN254` Groth16 (`H11`). Full post-quantum vault custody upgrades to keyless **`BIP-360` (`P2MR` `[E4]`) + `OP_CAT`** STARK covenants **contingent on upstream Bitcoin consensus soft-fork activation**!
+* **Bitcoin Protects Zenon (`99-Byte` Checkpoints, `M11` Fix):** Every `900` `Momentum v4` blocks (`15 minutes`), Zenon anchors its exact **`99-byte` canonical checkpoint preimage** (`MomentumHash` + `smt-v1` `StateRoot`) onto Bitcoin.
 :::
 
 ---
@@ -34,39 +34,50 @@ Most crypto bridges in the past failed because **they worked like an unregulated
 ![Step 1: Bringing Bitcoin In (BTC to zBTC Deposit Flow)](/img/btc-bridge/02-deposit-peg-in.svg)
 
 1. **You lock BTC on Bitcoin:** Send BTC to a deposit script tagged with your Zenon address (`z1...`).
-2. **Bitcoin miners seal it:** Wait `K_conf` confirmations (`6` blocks retail; `12–36` blocks institutional `H13`).
+2. **Bitcoin miners seal it:** Wait `K_conf` confirmations (`6` blocks retail; `12–36` blocks institutional).
 3. **Any courier relays the public receipt:** Any Sentinel or `Syrius` wallet submits the public `80-byte` Bitcoin headers + Merkle branch to Zenon. Bitcoin's `SHA-256d` PoW + Merkle hashes are **already 100% post-quantum secure**!
-4. **Proven `1:1 zBTC` Mint:** `Zeno`'s `d_btc` STF verifies PoW chainwork, `K_conf`, and replay non-membership inside a **pure-hash `WHIR`/`Plonky3` STARK**, minting `1:1 zBTC`.
+4. **Proven `1:1 zBTC` Mint:** `Zeno`'s `d_btc` STF verifies PoW chainwork, `K_conf`, and replay non-membership inside a **pure-`SHA3` `WHIR-SHA3-v1` STARK**, minting `1:1 zBTC`.
 
 ---
 
-### Flow 2: Getting Real Bitcoin Back (`zBTC → BTC`) — Three Exit Lanes
+### Flow 2: Getting Real Bitcoin Back (`zBTC → BTC`) — Three Exit Lanes (`H11` Reconciled)
 
 ![Step 2: Getting Real Bitcoin Back (Three Exit Lanes)](/img/btc-bridge/03-withdraw-three-lanes.svg)
 
-| Exit Lane | Latency | Best For | Trust & Quantum Model |
+| Exit Lane | Latency | Best For | Trust Model & Explicit Quantum Horizon (`H11` Fix) |
 |---|---|---|---|
-| **Lane A · Atomic Swaps (`SHA-256 HTLC` / Lightning)** | `1–10 s` | Everyday exits & Lightning payments | **Zero vault custody & 100% Post-Quantum today** (`SHA-256` 32B preimage = `128-bit` Grover security). |
-| **Lane B · Capped Pillar Vault** | `~10 min` | Medium direct BTC withdrawals | Honest `> 2/3` staked Pillars (`FROST` Taproot pre-CRQC; sunset/migrated before `BIP-361`). |
-| **Lane C · Fortress Vault (`BitVM2` → `BIP-360 P2MR` Covenant)** | Instant front / PoW settle | Large institutional & treasury reserves | **`1-of-N` honest watcher (`BitVM2`)** today (`C12` closed) → **0-operator post-quantum STARK covenant (`PQ-08`)**. |
+| **Lane A · Atomic Swaps (`SHA-256 HTLC` / Lightning)** | `1–10 s` | Everyday exits & Lightning payments | **Zero vault custody & 100% Post-Quantum Unconditionally Today** (`SHA-256` 32B preimage; requires bounded partition `Delta < T_htlc / 2` `B06`). |
+| **Lane B · Capped Pillar Vault** | `~10 min` | Medium direct BTC withdrawals | Honest `> 2/3` staked Pillars (`FROST` Taproot — **Pre-CRQC Transitional Only**; scheduled wind-down prior to CRQC). |
+| **Lane C · Fortress Vault (`BitVM2` `[E3]` → `BIP-360` `[E4]`)** | Instant front / PoW settle | Large institutional & treasury reserves | **Today (Pre-CRQC):** `1-of-N` honest watcher (`BitVM2` over `BN254` + Taproot, `Delta_watcher < T_challenge / 2` `B06`). **Post-CRQC:** Keyless `P2MR` + `OP_CAT` STARK covenant (**Contingent on Bitcoin L1 activating `BIP-360` + `OP_CAT` `H11`**). |
 
 ---
 
-### Flow 3: Carving Zenon's History into Bitcoin Stone (Checkpoints)
+### Flow 3: Carving Zenon's History into Bitcoin Stone (`99-Byte` Checkpoints, `M11` Fix)
 
 ![Step 3: Locking Zenon's History into Bitcoin Stone (Checkpoints)](/img/btc-bridge/04-bitcoin-checkpoints.svg)
 
-Every `900` `Momentum v4` blocks (`15 minutes`), Zenon anchors the full untruncated `95-byte` tuple `("ZNN_CKPT_P1" || ChainId || Epoch || Height || MomentumHash[32] || StateRoot[32])` (`H14` closed) onto Bitcoin—requiring both `>= 6` Bitcoin PoW blocks and a valid post-quantum `MomentumPQQC` (`FN-DSA-512`) so fake third-party tweaks are deterministically ignored.
+Every `900` `Momentum v4` blocks (`15 minutes`), Zenon constructs the exact **`99-byte` canonical checkpoint preimage (`M11` fix)**:
+
+```text
+Bytes  0..11 : "ZNN_CKPT_P1"            // 11 ASCII bytes
+Bytes 11..19 : be_u64(ChainIdentifier)  //  8 bytes (1 on Alphanet)
+Bytes 19..27 : be_u64(Epoch)            //  8 bytes
+Bytes 27..35 : be_u64(Height)           //  8 bytes
+Bytes 35..67 : MomentumHash[32]         // 32 bytes
+Bytes 67..99 : StateRoot[32]            // 32 bytes (exact total = 99 bytes!)
+```
+
+The full `99-byte` payload is committed inside a Bitcoin witness commitment / `OP_RETURN` `SHA-256` digest backed by Sentinel DA—requiring **both** `>= 6` Bitcoin PoW blocks **and** a valid post-quantum `MomentumPQQC` (`FN-DSA-512` `>= 2,731 / 4,096` shares) so fake third-party Bitcoin transactions are deterministically ignored.
 
 ---
 
-## Technical Specification: `C11`, `C12`, `H13`, `H14` & Post-Quantum Covenant Endgame (`PQ-08`)
+## Technical Specification: Bounded-Partition Assumption (`B06`) & Contingent Bitcoin Soft-Fork Contingency (`H11`)
 
-1. **No Throwaway `Phase A` (`C11` Closed):** Bridge vaults activate strictly atop Phase 1B's proven asynchronous `Momentum v4` (`MaxReorgDepth = 0`), ensuring time-locked challenges can never be censored past deadlines.
-2. **Tiered Confirmation & Reorg Quarantine (`H13` Closed):** `K_conf = 6 / 12 / 36` BTC blocks by amount; `ProveBitcoinReorg` triggers `Settlement` `PAUSE_RELAY` automatically if a heavier BTC branch ever orphans a credited UTXO.
-3. **Closing the `100%` Corrupt Pillar Attack (`C12` Closed):** Lane C (`BitVM2` Clementine vault `[R10]`) verifies **both** Zenon's `MomentumPQQC` **and** `d_btc`'s recursive execution validity proof showing `authorizedForeignRelease <= burnedSupply <= provenForeignLocks` against real `SHA-256d` Bitcoin PoW headers—so even `100%` colluding Pillars cannot mint unbacked `zBTC` to drain BTC!
-4. **Post-Quantum Bitcoin Vault Migration (`PQ-08` — `BIP-360 P2MR` + `OP_CAT` STARK Covenants):**
-   * Taproot (`P2TR`) exposes a `secp256k1` Schnorr key on-chain (`BIP-360` long-exposure risk).
-   * As Bitcoin activates **`BIP-360` (`Pay-to-Merkle-Root`, SegWit v2)** + **`OP_CAT` (`BIP-347`)**:
-     * `d_btc` vaults migrate from `P2TR` to **keyless `P2MR` (`OP_2 <32B-MAST-root>`)** outputs—eliminating all elliptic curves on Bitcoin!
-     * Tapscript verifies Zenon's **`WHIR`/`FRI` pure-hash STARK + `FN-DSA-512`/`XMSS` `MomentumPQQC` Merkle queries directly via `OP_CAT`** (`Wildlife / Circle STARK-in-Tapscript`), deleting bonded `BitVM2` operators completely for **0-trust, 100% post-quantum Bitcoin L2 finality**!
+1. **Explicit Bounded-Partition Assumption for Time-Locked Disputes (`B06` Fix):**
+   * Zenon L1 consensus (`Mahi-Mahi`) preserves safety under unbounded asynchrony (`Delta = infinity`) and resumes committing the instant messages arrive.
+   * However, **any finite block/time-locked challenge protocol** (`BitVM2` operator challenges on Bitcoin `T_btc >= 1,008` BTC blocks = `~7 days`, `HTLC` timeouts, and `d_channels`) inherently requires **bounded partition `Delta_watcher < T_challenge / 2`** so at least 1 honest watcher/counterparty can land its dispute transaction before the timelock expires!
+2. **Tiered Confirmation & Reorg Quarantine (`H13`):** `K_conf = 6 / 12 / 36` BTC blocks by amount; `ProveBitcoinReorg` triggers `Settlement` `PAUSE_RELAY` automatically if a heavier BTC branch ever orphans a credited UTXO.
+3. **Closing the `100%` Corrupt Pillar Attack (`C12`):** Lane C (`BitVM2` Clementine vault `[E3]`) verifies **both** Zenon's `MomentumPQQC` **and** `d_btc`'s execution validity proof showing `authorizedForeignRelease <= burnedSupply <= provenForeignLocks` against real `SHA-256d` Bitcoin PoW headers.
+4. **Contingency If CRQC Arrives Before Bitcoin Activates `BIP-360` + `OP_CAT` (`H11` Fix):**
+   * Because Zenon does not control Bitcoin Core consensus, `ZNN-SPEC-PHASE1-v2` never assumes `BIP-360` (`[E4]`) or `OP_CAT` (`BIP-347`) is already active on Bitcoin mainnet.
+   * If a credible CRQC milestone triggers `LegacyCryptoSunsetSpork` (`Spork #14`) **before** Bitcoin activates `BIP-360` + `OP_CAT`, `SettlementContract (#13)` executes **`OrderedVaultRedemptionMode`**, returning custodied BTC from Taproot/`BitVM2` vaults to `zBTC` holders while **Lane A (`SHA-256` `HTLC` atomic swaps)** continues operating with 100% unconditional post-quantum safety!

@@ -6,9 +6,9 @@ const siteUrl = process.env.DOCUSAURUS_URL ?? 'https://0x3639.com';
 const baseUrl = process.env.DOCUSAURUS_BASE_URL ?? '/zenon-phase-1/';
 
 const config: Config = {
-  title: 'Zenon Phase 1 · ZNN-SPEC-PHASE1-v1',
+  title: 'Zenon Phase 1 · ZNN-SPEC-PHASE1-v2',
   tagline:
-    'Unified Master Specification for Zenon Network of Momentum: Proof-First Architecture (Zeno + Pure-Hash STARKs), Asynchronous PQ Meta-DAG Consensus (Momentum-Mahi), Post-Quantum Cryptography (FIPS 204/205/206 + PoKoS), Bitcoin L2 (d_btc), and Unbounded Edge Channels.',
+    'Unified Master Specification for Zenon Network of Momentum (v2): Proof-First Architecture (Zeno + Pure-SHA3 WHIR STARKs), Asynchronous PQ Meta-DAG Consensus (Mahi-Mahi M=4,096 + Pipelined AVSS), Post-Quantum Cryptography (Go 1.27+ FIPS 204/205/206 + PoKoS), Bitcoin L2 (d_btc), and Unbounded Edge Channels (d_channels).',
   favicon: 'img/favicon.svg',
 
   url: siteUrl,
@@ -66,7 +66,7 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'zenon-phase-1',
+      title: 'zenon-phase-1 (v2)',
       logo: {
         alt: 'zenon-phase-1 mark',
         src: 'img/logo.svg',
@@ -97,12 +97,12 @@ const config: Config = {
         },
         {
           to: '/docs/roadmap/master-five-stage-roadmap',
-          label: '5-Stage Roadmap',
+          label: 'Phase 1 Roadmap',
           position: 'left',
         },
         {
-          to: '/docs/roadmap/audit-disposition-ledgers',
-          label: '41-Item Audit',
+          to: '/docs/reviews/iteration-changelog',
+          label: 'Hostile Reviews (v0→v2)',
           position: 'left',
         },
         {
@@ -123,9 +123,9 @@ const config: Config = {
         {
           title: 'Foundations & Post-Quantum',
           items: [
-            {label: 'Executive Overview', to: '/docs/intro'},
+            {label: 'Executive Overview (v2)', to: '/docs/intro'},
             {label: 'Quantum Threat & Industry Survey', to: '/docs/research/quantum-threat-and-industry-survey'},
-            {label: 'NIST PQ Signatures & Pure-Hash STARKs', to: '/docs/research/pq-signatures-and-pure-hash-starks'},
+            {label: 'NIST PQ Signatures & Pure-SHA3 STARKs', to: '/docs/research/pq-signatures-and-pure-hash-starks'},
             {label: '0x02 Addresses & AuthRegistry (#14)', to: '/docs/post-quantum/addresses-and-key-derivation'},
             {label: 'Day-1 Ed25519-PoKoS Seed Rescue', to: '/docs/post-quantum/ed25519-pokos-seed-rescue'},
           ],
@@ -133,21 +133,21 @@ const config: Config = {
         {
           title: 'PQ Meta-DAG & Proof-First',
           items: [
-            {label: 'Steelhead + Mahi-Mahi Meta-DAG', to: '/docs/consensus/uncertified-meta-dag'},
+            {label: 'Mahi-Mahi + Steelhead Meta-DAG', to: '/docs/consensus/uncertified-meta-dag'},
             {label: '3-Horizon Adapter & 1s Momentum v4', to: '/docs/consensus/virtual-momentum-projection'},
-            {label: 'Proof-First Zeno + WHIR/Plonky3 STARKs', to: '/docs/proof-first-and-btc/proof-first-architecture'},
+            {label: 'Proof-First Zeno + WHIR-SHA3-v1', to: '/docs/proof-first-and-btc/proof-first-architecture'},
             {label: 'Trust-Minimized Bitcoin L2 (d_btc)', to: '/docs/proof-first-and-btc/trust-minimized-btc-bridge'},
-            {label: 'Unbounded P2P Edge Channels', to: '/docs/proof-first-and-btc/unbounded-edge-channels'},
+            {label: 'Unbounded Edge d_channels (#15)', to: '/docs/proof-first-and-btc/unbounded-edge-channels'},
           ],
         },
         {
-          title: 'Master Roadmap & LLM Corpus',
+          title: 'Iterative Hostile Reviews & LLM',
           items: [
-            {label: '5-Stage Master Spork Roadmap', to: '/docs/roadmap/master-five-stage-roadmap'},
-            {label: 'go-zenon-v1 Go 1.26 Blueprint', to: '/docs/roadmap/go-zenon-v1-master-blueprint'},
-            {label: '41-Item Audit Ledgers (MM + PQ)', to: '/docs/roadmap/audit-disposition-ledgers'},
+            {label: 'Iteration Changelog (v0 → v2)', to: '/docs/reviews/iteration-changelog'},
+            {label: 'Round 1 Ledger (MM4 + PQ-01–10)', to: '/docs/reviews/round-1-mm4-hr-001'},
+            {label: 'Round 2 Response (ZDC-ZP1-HR-001 37/37)', to: '/docs/reviews/round-2-zp1-hr-001-maintainer-response'},
             {label: 'llms.txt (Agent Index)', href: 'pathname:///llms.txt'},
-            {label: 'llms-full.txt (Complete Spec)', href: 'pathname:///llms-full.txt'},
+            {label: 'llms-full.txt (Complete v2 Spec)', href: 'pathname:///llms-full.txt'},
           ],
         },
         {
@@ -162,12 +162,12 @@ const config: Config = {
         },
       ],
       copyright:
-        'zenon-phase-1 · ZNN-SPEC-PHASE1-v1 · Unified Proof-First, Asynchronous PQ Meta-DAG & Bitcoin L2 Architecture for the Zenon Network of Momentum',
+        'zenon-phase-1 · ZNN-SPEC-PHASE1-v2 · Unified Proof-First, Asynchronous PQ Meta-DAG & Bitcoin L2 Architecture for the Zenon Network of Momentum',
     },
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.vsDark,
-      additionalLanguages: ['go', 'rust', 'bash', 'json', 'yaml', 'protobuf'],
+      additionalLanguages: ['go', 'rust', 'bash', 'json', 'yaml', 'protobuf', 'python'],
     },
     mermaid: {
       theme: {light: 'neutral', dark: 'dark'},

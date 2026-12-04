@@ -51,7 +51,7 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
-      label: '05 · Master Roadmap, Blueprint & Audit',
+      label: '05 · Master Roadmap, Blueprint & Gates',
       collapsed: false,
       items: [
         'roadmap/master-five-stage-roadmap',
@@ -59,6 +59,17 @@ const sidebars: SidebarsConfig = {
         'roadmap/formal-verification-and-fuzzing',
         'roadmap/audit-disposition-ledgers',
         'roadmap/llm-hostile-review-and-references',
+      ],
+    },
+    {
+      type: 'category',
+      label: '06 · Iterative Hostile Reviews',
+      collapsed: false,
+      items: [
+        'reviews/iteration-changelog',
+        'reviews/round-1-mm4-hr-001',
+        'reviews/round-2-zp1-hr-001-maintainer-response',
+        'reviews/archive-zdc-zp1-hr-001-verbatim',
       ],
     },
   ],

@@ -34,7 +34,7 @@ To eliminate that bottleneck, the whitepaper specified four foundational mechani
 
 ## 2. What Alphanet Phase 0 Shipped (`go-zenon`) vs. Why `go-zenon-v1` Starts Phase 1
 
-Alphanet (**Phase 0**, launched November 2021) runs on legacy [`zenon-network/go-zenon`](https://github.com/zenon-network/go-zenon) (`goleveldb`, single-threaded sync, legacy DevP2P `RLPx`, static Plasma limits, and `10s` single-leader `LegacyDposV1`). Therefore, **the very start of Zenon Phase 1 (`Phase 1.0`) is upgrading mainnet nodes from `go-zenon` to [`0x3639/go-zenon-v1`](https://github.com/0x3639/go-zenon-v1)**—immediately delivering a **`10x+` execution, sync, and storage speedup** while activating **`DynamicPlasmaSpork`** and **`Libp2pSpork`**.
+Alphanet (**Phase 0**, launched November 2021) runs on legacy [`zenon-network/go-zenon`](https://github.com/zenon-network/go-zenon) (`goleveldb`, single-threaded sync, legacy DevP2P `RLPx`, static Plasma limits, and `10s` single-leader `LegacyDposV1`). Therefore, **the very start of Zenon Phase 1 (`Phase 1.0`) is upgrading mainnet nodes from `go-zenon` to [`0x3639/go-zenon-v1`](https://github.com/0x3639/go-zenon-v1)**—replacing `goleveldb` with multi-core `pebble/v2` and a 4-stage parallel sync pipeline (independently benchmarked under `ZP-Q22`) while activating **`DynamicPlasmaSpork`** and **`Libp2pSpork`**.
 
 ### 2.1 Structural Strengths Ready Today in `0x3639/go-zenon-v1` (`Phase 1.0` Launchpad)
 
@@ -46,14 +46,14 @@ Alphanet (**Phase 0**, launched November 2021) runs on legacy [`zenon-network/go
    * `AccountBlock.ComputeHash()` (`internal/nom/account_block.go:124-166`) and `Momentum.ComputeHash()` (`internal/nom/momentum.go:132`) **already exclude `PublicKey` and `Signature`**, allowing Zenon Phase 1 to introduce multi-kilobyte post-quantum signatures and prunable STARK validity witnesses with **zero hash-chain breaks**.
 3. **Zero-Re-Execution Momentum Commit & FIFO Contract Mailboxes:**
    * `MomentumVM` iterates `Momentum.Content` (`60-byte` `AccountHeader`s: `Address[20] || Height[8] || Hash[32]`) and merges pre-computed `Patch`es into `MomentumStore`, while embedded contracts process deterministic FIFO `Mailbox` queues (`internal/chain/mailbox.go`).
-4. **Modern Multi-Core Go 1.26 Engine Seams:**
-   * `0x3639/go-zenon-v1` runs on **Go 1.26.0** (`crypto/mldsa` + `crypto/mlkem` in stdlib!), **CockroachDB `pebble/v2`**, lock-free MVCC `*pebble.Snapshot` readers, zero-allocation `FlatOverlay` arenas, `HotStateCache`, and a spork-gated **`ConsensusSwitcher`** (`internal/consensus/engine/switcher.go`).
+4. **Modern Multi-Core Go Engine Seams (`Go 1.26` Base → `Go 1.27+` for `crypto/mldsa` `[E1]`):**
+   * `0x3639/go-zenon-v1` currently builds on `Go 1.26.0` (`crypto/mlkem` in stdlib) and bumps `go.mod` to **`Go 1.27+`** for Phase 1A (`crypto/mldsa` public stdlib package introduced in Go 1.27 `#77626` `[E1]`, closing `M12`), paired with **CockroachDB `pebble/v2`**, lock-free MVCC `*pebble.Snapshot` readers, zero-allocation `FlatOverlay` arenas, `HotStateCache`, and a spork-gated **`ConsensusSwitcher`** (`internal/consensus/engine/switcher.go`).
 
 ### 2.2 Eight Phase 0 Limitations Resolved by Zenon Phase 1
 
 | Phase 0 Limitation | Location in `go-zenon` / `go-zenon-v1` | Consequence Today | Zenon Phase 1 Resolution |
 |---|---|---|---|
-| **1. Sequential 10s Single-Leader Slots** | `internal/consensus/engine/legacy_dpos.go` | `BlockTime = 10s`; 1 Pillar works while ~99% of validator bandwidth sits idle. | **Uncertified PQ Meta-DAG (`Steelhead` + `Mahi-Mahi`)** where all active Pillars propose concurrently every round (`~350 ms` `3Δ` commit). |
+| **1. Sequential 10s Single-Leader Slots** | `internal/consensus/engine/legacy_dpos.go` | `BlockTime = 10s`; 1 Pillar works while ~99% of validator bandwidth sits idle. | **Uncertified PQ Meta-DAG (`Mahi-Mahi` `C-AS` default + `ZP-Q11`-gated `Steelhead`)** where all active Pillars propose concurrently every round (`1.0s` final Momentums). |
 | **2. Predictable PRNG Leader Schedule** | `election_algorithm.go:58` | Slot producers are 100% predictable minutes ahead, enabling targeted BGP/DDoS stalls. | Retrospective **PQ `HashRand` / Shamir `AVSS` Common Coin** reveals wave leaders *after* causal edges lock. |
 | **3. Single-Signer Momentums (No QC)** | `internal/nom/momentum.go` | Single `Ed25519` signature per Momentum; no `2f + 1` stake Quorum Certificate. | `Momentum v4` carries a `2f + 1` stake **`FN-DSA-512` `MomentumQC`** (`0` reorgs). |
 | **4. 30-Momentum Reorg Window** | `LegacyMaxReorgDepth = 30` | 5-minute rollback window; `> 30` slot partitions cause permanent chain splits `[R14]`. | Deterministic BFT finality (`FinalityRollbackWindow = 0` post-QC). |

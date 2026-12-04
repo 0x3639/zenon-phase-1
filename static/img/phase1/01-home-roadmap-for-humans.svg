@@ -90,7 +90,7 @@
   <text x="136" y="421" text-anchor="middle" fill="#4dd4ff" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">STEP 3 · PHASE 1B</text>
   <text x="54" y="454" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="18" font-weight="700">1-Second Meta-DAG</text>
   <text x="54" y="480" fill="#c8d9ec" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• All Pillars produce DAG blocks together</text>
-  <text x="54" y="503" fill="#c8d9ec" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• ~0.35s fast commits · 1.0s final Momentums</text>
+  <text x="54" y="503" fill="#c8d9ec" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Sub-second DAG waves · 1.0s final Momentums</text>
   <text x="54" y="526" fill="#c8d9ec" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Never stalls under internet / DDoS attacks</text>
   <text x="54" y="549" fill="#c8d9ec" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Light enough for a home Raspberry Pi 5</text>
   <rect x="54" y="570" width="300" height="30" rx="7" fill="#0c141e" stroke="#24445e"/>
@@ -107,7 +107,7 @@
   <text x="430" y="480" fill="#dcd0f2" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Heavy app logic runs off-chain via Zeno</text>
   <text x="430" y="503" fill="#dcd0f2" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Zenon L1 checks a 2 ms pure-hash proof</text>
   <text x="430" y="526" fill="#dcd0f2" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Unlocks WASM &amp; EVM apps without L1 bloat</text>
-  <text x="430" y="549" fill="#dcd0f2" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Compresses 1,000+ quantum sigs by 27×</text>
+  <text x="430" y="549" fill="#dcd0f2" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Compresses 1,000+ quantum sigs by 26×</text>
   <rect x="430" y="570" width="300" height="30" rx="7" fill="#110e1d" stroke="#3d2e63"/>
   <text x="580" y="589" text-anchor="middle" fill="#b983ff" font-family="JetBrains Mono, monospace" font-size="10.5">Instant Proof Finality · Zero Elliptic Curves</text>
 

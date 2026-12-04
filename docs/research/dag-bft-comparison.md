@@ -1,59 +1,43 @@
 ---
 id: dag-bft-comparison
-title: "DAG-BFT Evaluation: Steelhead, Mahi-Mahi, Mysticeti, Starfish & Bluestreak"
-sidebar_label: DAG-BFT & Bluestreak Evaluation
+title: "DAG-BFT Evaluation: Steelhead, Mahi-Mahi, Mysticeti, Starfish & Bluestreak (v2)"
+sidebar_label: DAG-BFT & Bluestreak (v2)
 sidebar_position: 5
 ---
 
-# Comparative Evaluation: Narwhal/Tusk, Mysticeti, Starfish, Bluestreak, Mahi-Mahi & Steelhead (Post-Quantum Edition)
+# Comparative Evaluation: Narwhal/Tusk, Mysticeti, Starfish, Bluestreak, Mahi-Mahi & Steelhead (`v2`)
 
-> **60-Second TL;DR:** Zenon Phase 1 enforces three simultaneous consensus requirements: **(1) Mandatory Asynchronous Liveness (`Whitepaper §IV-B`)**, **(2) Sovereign Raspberry Pi 5 Validation (`<= 25 Mbps` up, `<= 15 Mbps` control wire)**, and **(3) 100% Post-Quantum Security (`0` `BLS12-381` signatures or threshold coins)**. Evaluating all modern DAG-BFT families selects **Source-Native `Steelhead` (`Profile B`, `3Δ` `~350 ms` fast path)** backed by **Source-Native `Mahi-Mahi` (`Profile C-AS`, `5Δ` asynchronous progress)** using **`FN-DSA-512` (`666 B`)** vertex signatures, **`50 B` ordered parent bitmaps**, and a **Post-Quantum `HashRand` / Shamir `AVSS` Common Coin**.
+> **60-Second TL;DR:** Zenon Phase 1 (`v2`) enforces three simultaneous consensus requirements: **(1) Mandatory Asynchronous Liveness (`Whitepaper §IV-B`)**, **(2) Sovereign Raspberry Pi 5 Validation (`<= 25 Mbps` physical TX, `<= 15 Mbps` total control wire)**, and **(3) 100% Post-Quantum Security (`0` `BLS12-381` signatures or coins)**. Closing `ZDC-ZP1-HR-001` Findings **`M01`** and **`B01–B04`**, Phase 1 pairs **Source-Native `Steelhead` (`Profile B`, `3Δ` healthy commits)** + **Source-Native `Mahi-Mahi` (`Profile C-AS`, `5Δ` async progress)** over a **direct 1-hop validator mesh (`3.83–7.65 Mbps` framed TX)** with **Continuous Pipelined `HashRand` + RLC Module-SIS `AVSS` over `GF(2^256)`**.
 
 ---
 
-## 1. Dense vs. Compact-Dense vs. Sparse DAG Topologies Under Post-Quantum Signatures
+## 1. Exact Control-Plane RX & TX Accounting on a Direct 1-Hop Validator Mesh (`M01` Closed)
 
 ![DAG Ancestry Topologies: Raw Dense vs. Compact-Dense vs. Bluestreak Sparse](/img/dag/dense-vs-compact-vs-sparse.svg)
 
-Separating **logical causal ancestry** from **wire serialization** (`Frontier` Paper 02 `[R27]` + IOTA **Bluestreak** `ePrint 2026/898` `[R32]`) becomes even more decisive once post-quantum validator signatures replace `64 B` `Ed25519` (`PQ-01`):
+Addressing `ZDC-ZP1-HR-001 (M01)`: in a naive 6-peer GossipSub mesh where every Pillar re-forwards all `990` received vertices/s (`990 * 840 B * 6 * 8`), egress hits **`39.92 Mbps`**, overflowing a Pi 5's `25 Mbps` uplink!
 
-| DAG Serialization & PQ Signature Pairing (`10 Hz` rounds) | Vertex Wire Size | Ingress at `N = 30` Pillars | Ingress at `N = 100` Pillars | Ingress at `N = 400` (`4 Hz`) | Fits Pi 5 (`100 RX / 25 TX Mbps`)? |
+**Normative `v2` Topology (`N <= 100` Pillars) — Direct 1-Hop Point-to-Point Validator Mesh:**
+* Just like `Mysticeti` and `Starfish` validator meshes, each active Pillar sends **only its own authored vertex** directly (`1-hop` over persistent `X25519MLKEM768` streams) to the `N - 1` active Pillars (**zero multi-hop GossipSub vertex re-forwarding!**).
+* Using exact `840-byte` non-coin vertices (`96B` header + `13B` bitmap + `64B` roots + `667B` `FN-DSA-512` sig) and `1.15x` transport framing (`1` Mbps = `10^6` bits/s):
+
+| Topology & Round Pace (`FN-DSA-512` + `50B` Bitmap) | Vertex Size | Raw RX (`N-1` peers) | Framed RX (`1.15x`) | Framed 1-Hop TX (`N-1` peers) | Fits Pi 5 (`100 RX / 25 TX / 15 Control Mbps`)? |
 |---|---:|---:|---:|---:|:---:|
-| Raw Explicit Parents + `ML-DSA-44` (`2,420 B`) | `4.6 – 11.4 KiB` | `11.0 Mbps` | `37.1 Mbps` | `146+ Mbps` | **FAILS (`PQ-01`)** |
-| Compact `50B` Bitmap + `ML-DSA-44` (`2,420 B`) | `2,566 B` | `6.16 Mbps` | `20.53 Mbps` | `32.8 Mbps` | **Marginal / Fails TX Fanout** |
-| **Compact `50B` Bitmap + `FN-DSA-512` (`666 B`)** *(Adopted)* | **`812 B`** | **`1.95 Mbps`** | **`6.50 Mbps`** | **`10.4 Mbps`** | **PASSES (`N = 30..400`)** |
-| **Sparse `Bluestreak` (`<= 2` refs) + `FN-DSA-512` (`666 B`)** | **`~800 B` ord.** | `1.92 Mbps` | `6.40 Mbps` | **`~10.2 Mbps`** *(constant `O(1)` ord.)* | **PASSES (`N = 500–1,000+`)** |
+| `N = 30`, `10 Hz` (`1-hop` direct mesh) | `831 B` | `1.928 Mbps` | `2.217 Mbps` | **`2.217 Mbps`** | **PASSES (`12.8 Mbps` control headroom)** |
+| **`N = 100`, `5 Hz` Default WAN Pace (`1-hop` mesh)** | **`840 B`** | `3.326 Mbps` | `3.825 Mbps` | **`3.825 Mbps`** | **PASSES (`11.1 Mbps` control headroom)** |
+| **`N = 100`, `10 Hz` Max Pace (`1-hop` mesh)** | **`840 B`** | `6.653 Mbps` | `7.651 Mbps` | **`7.651 Mbps`** | **PASSES (`7.3 Mbps` headroom for QC/AVSS/recovery)** |
+| *Rejected:* `N = 100, 10 Hz` 6-Peer GossipSub Relay | `840 B` | `39.92 Mbps` | `45.90 Mbps` | **`47.55 Mbps`** | **FAILS (`M01` countermodel — forbidden!)** |
+| **Emergency `XMSS-SHAKE_22` (`0x04`) at `2 Hz` (`M04`)** | **`3,058 B`** | `4.844 Mbps` | `5.570 Mbps` | **`5.570 Mbps`** | **PASSES (`2 Hz` degraded emergency pace)** |
+
+*(For `N = 200–400+` future committees, validators either use `Q1` Sentinel fanout trees or **`Bluestreak` Sparse DAG (`Profile P3`)** once qualified with a weighted PQ async coin under `ZP-Q14`.)*
 
 ---
 
-## 2. Protocol-by-Protocol Evaluation
+## 2. Protocol Evaluation & Renewable Post-Quantum Common Coin (`B01–B04`, `H10` Addressed)
 
-### 2.1 Certified Asynchronous DAGs (`Narwhal + Tusk` `[R2]`, `Bullshark` `[R3]`)
-* Requires `2f + 1` Quorum Certificate signatures on *every* vertex in *every* round (`6–9Δ ≈ 3,000 ms` commit latency). Under `FN-DSA-512`, attaching a `67-of-100` QC (`44.6 KiB`) to every vertex at `1,000` vertices/s would consume **`357 Mbps`**!
-* **Verdict:** Retain the **Sentinel/Worker payload dispersal split**, reject per-vertex certification (`MomentumQC` is attached **only once per second** on the projected `Momentum v4` header = `0.36 Mbps`!).
-
-### 2.2 Partially Synchronous Uncertified DAGs (`Mysticeti-C` `[R4]`, `Starfish-Speed` `[R33]`, `Bluestreak` `[R32]`)
-* **`Mysticeti-C`** (`3Δ`), **`Starfish-Speed`** (push pacemaker + inline Reed-Solomon shards cutting missing-parent pulls by `86%` on IOTA), and **`Bluestreak`** (`O(1)` ordinary parent refs for `N = 500–1,000+`) achieve ultra-low latency when the network is synchronous.
-* **Why Insufficient Standalone (`ZDC-MM-ER-01 §9.1`):** All three rely on pre-known deterministic round leaders with **no asynchronous common coin**—an adaptive BGP/DDoS adversary delaying each round's leader stalls commits indefinitely until GST. `Bluestreak` remains our designated `N > 400` research horizon once paired with a weighted PQ async coin proof.
-
-### 2.3 Pure Asynchronous Uncertified DAG: `Mahi-Mahi` (`Profile C-AS` `[R6]`) + PQ `HashRand` Coin (`PQ-02`)
-* **Mahi-Mahi** (`IEEE ICDCS 2025`, `arXiv:2410.08670v2` `[R6]`) advances rounds clocklessly as soon as `>= zeta_E` stake arrives (`1Δ/round`) and overlaps 5-round waves (`Propose → Vote → Boost → Ack → Coin Reveal`).
-* **Post-Quantum Upgrade (`PQ-02`):** Classical Mahi-Mahi uses a `BLS12-381` threshold signature coin, which Shor's algorithm breaks. Phase 1 replaces `BLS12-381` with a **Post-Quantum `HashRand` / Shamir `AVSS` Common Coin (`SHA3-256` Merkle commitments + `ML-KEM-768` encrypted `(f+1, N)` Shamir shares over `GF(2^128)` locked at `Joint-Epoch Freeze e-2`)**:
-  * Nobody knows wave `w`'s coin value during rounds `Propose..Ack`.
-  * In the reveal round, `f + 1` honest Pillars reveal their pre-committed Shamir shares (`32 B` share + `~320 B` `SHA3-256` Merkle path), uniquely reconstructing `Coin_w = SHA3-256(Reconstruct(shares))` with **zero grinding/bias** and **100% post-quantum security**!
-
-### 2.4 Adaptive Shared-DAG Asynchronous Hybrid: `Steelhead` (`Profile B` `[R31]`)
-* Published by the Mysticeti & Mahi-Mahi authors (`arXiv:2609.30163v2` `[R31]` with Lean 4 mechanized proofs), **Steelhead** runs two disjoint reading domains over one uncertified DAG:
-  1. **`LEDGER` Domain:** Commits optimistically in **`3Δ` (`~350 ms`)** via `Mysticeti-C` rules during healthy intervals (`k_j > 1`), emitting **zero coin-reveal shares** on optimistic slots!
-  2. **`CONTROL(scan_id)` Domain:** Runs an asynchronous `Mahi-Mahi` control scan observing whether agreed `LEDGER` output advanced; if an attacker stalls optimistic leaders, `Steelhead` deterministically steps **`k_{j+1} = 1` (`100%` PQ `Mahi-Mahi` coin mode)** at the next interval boundary without wall-clock timeouts or view-change storms.
-
----
-
-## 3. Summary Decision Matrix (`Zenon Phase 1`)
-
-| Candidate Profile | Healthy Commit | Under Async / BGP Attack | PQ Control Wire (`N=30..100`, `FN-DSA-512` + `50B` Bitmap) | Phase 1 Disposition |
-|---|---|---|---|---|
-| **`Profile B`: PQ `Steelhead`** | **`3Δ` (`~350 ms`)** | **`5Δ` PQ `HashRand` Coin** (`k → 1`) | **`1.95 – 6.50 Mbps`** | **#1 Primary Phase 1B Engine** |
-| **`Profile C-AS`: PQ `Mahi-Mahi`** | `4–5Δ` (`~550–650 ms`) | **`5Δ` PQ `HashRand` Coin** | **`2.10 – 7.10 Mbps`** | **#2 Guaranteed Pure-Async Fallback** |
-| **`Profile C-PS`: `Mysticeti-C` / `Starfish`** | `3–4Δ` | Stalls until GST | `1.95 – 6.50 Mbps` | **Testbed Controls Only** *(ineligible standalone)* |
-| **`Profile P3`: PQ `Bluestreak` Sparse** | `4.5Δ` | Stalls until GST | `~1.9 – 6.4 Mbps` (`O(1)` ord.) | **`N > 400` Horizon** *(awaits weighted PQ async coin)* |
+1. **Certified DAGs (`Narwhal + Tusk` `[R2]`):** Rejected for per-vertex `MomentumPQQC` overhead (`44.6 KiB` on every vertex = `357 Mbps`); retained only at the `1 Hz` public `Momentum v4` certification boundary (`0.65 Mbps` framed `H09`).
+2. **Partial-Synchrony Uncertified DAGs (`Mysticeti-C`, `Starfish-Speed`, `Bluestreak`):** Retained as testbed controls and `N > 400` research tracks (`ZDC-MM-ER-01 §9.1`), ineligible standalone without an asynchronous coin.
+3. **Source-Native `Steelhead` (`Profile B` `[R31]`) + `Mahi-Mahi` (`Profile C-AS` `[R6]`) with Renewable PQ `AVSS` (`B01–B03` Fixed):**
+   * **Continuous In-Band Coin-Free `RBC` Replenishment (`B03`):** Instead of a finite `32,768`-wave bank, `AVSS` deals small **`B_batch = 256`-wave banks (`32 MiB`/dealer `B02`)** over `SHA3-256` Reliable Broadcast (`RBC`, requiring **zero coins**), automatically dealing bank `b + 2` as soon as bank `b` consumes its `64th` coin.
+   * **`O(1)` RLC Module-SIS Aggregate Authentication (`B01`):** Shares live in **`GF(2^256)` (`32 B`, `H05`)** committed under additively homomorphic FIPS-204-ring Module-SIS commitments; a Pillar reveals its `s_j` summed shares plus **one `1,280 B` Fiat-Shamir Random Linear Combination (`RLC`) opening** (`~2.53 KiB` average reveal, `~14.06 KiB` for a 10% whale).
+   * **Explicit Refinement Proof Obligation (`H10`):** Because quantized `M = 4,096` voting, compact `50B` bitmaps, and `GF(2^256)` `AVSS` extend upstream equal-weight `Steelhead`/`Mahi-Mahi`, mainnet activation is gated on formal refinement mapping and differential trace equivalence (`G3–G5`, `ZP-Q11–Q13`).

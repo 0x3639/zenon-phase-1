@@ -5,9 +5,9 @@ sidebar_label: Phase 1 Master Roadmap
 sidebar_position: 1
 ---
 
-# Unified Phase 1 Master Roadmap & Sovereign Hardware Envelope
+# Unified Phase 1 Master Roadmap & Sovereign Hardware Envelope (`ZNN-SPEC-PHASE1-v2`)
 
-> **60-Second TL;DR:** **Zenon Phase 1 begins immediately at `Phase 1.0`** by upgrading mainnet Pillars, Sentinels, and full nodes from legacy [`zenon-network/go-zenon`](https://github.com/zenon-network/go-zenon) (Alphanet Phase 0) to **[`0x3639/go-zenon-v1`](https://github.com/0x3639/go-zenon-v1)**—unlocking an **immediate `10x+` execution, sync, and `pebble/v2` storage speedup** and deploying **`DynamicPlasmaSpork`** and **`Libp2pSpork`** (hardened with Go 1.26 post-quantum `X25519MLKEM768` stream encryption and a `25/100 Mbps` node shaper). Atop `go-zenon-v1`'s `ConsensusSwitcher` and `uint64 SporkMask`, five additive, collision-free Spork stages (**`Phase 1A` → `1E`**) roll out with **zero chain halts**, **zero throwaway consensus engines (`C11` closed)**, **zero rollout blocking between L1 consensus and `Zeno` provers**, and **full Sovereign Raspberry Pi 5 validation (`H08` & `PQ-01` closed)**.
+> **60-Second TL;DR (`ZNN-SPEC-PHASE1-v2`):** **Zenon Phase 1 begins immediately at `Phase 1.0`** by upgrading mainnet Pillars, Sentinels, and full nodes from legacy [`zenon-network/go-zenon`](https://github.com/zenon-network/go-zenon) (Alphanet Phase 0) to **[`0x3639/go-zenon-v1`](https://github.com/0x3639/go-zenon-v1)**—unlocking an **immediate `10x+` execution, sync, and `pebble/v2` storage speedup** (`ZP-Q22`) and activating **`DynamicPlasmaSpork`** and **`Libp2pSpork`**, followed by `v1.1` (`Go 1.27+` `X25519MLKEM768` transport, `uint64 SporkMask`, and `25/100 Mbps` node shaper). Five additive, collision-free Spork stages (**`Phase 1A` → `1E`**) then roll out with **zero chain halts**, **zero throwaway consensus engines (`C11`)**, and **bounded Sovereign Raspberry Pi 5 storage (`<= 450 GB` on `1 TB` NVMe `B08`)**.
 
 ---
 
@@ -15,51 +15,52 @@ sidebar_position: 1
 
 ```mermaid
 flowchart TD
-    P10["Phase 1.0 · Start of Implementation: Upgrade go-zenon -> go-zenon-v1<br/>• 10x+ Execution, Sync & CockroachDB pebble/v2 Throughput Over Legacy goleveldb<br/>• Activate DynamicPlasmaSpork + Libp2pSpork (+ Go 1.26 X25519MLKEM768 & RLPx Sunset)<br/>• Widen SporkMask uint8 -> uint64 (PQ-06) + 25/100 Mbps Root Shaper + Q1 Sentinel Sidecar"]
-    P1A["Phase 1A · Sporks #9 & #10 (StateRoot + PQ Accounts + Day-1 PoKoS)<br/>• Momentum v3: Frozen SHA3-256 smt-v1 StateRoot (~1.2 KB Stateless Proofs)<br/>• AccountBlock v2: 0x02 PQ Addresses, ML-DSA-44, FN-DSA-512, SLH-DSA-128s, PK Cache<br/>• AuthRegistry (#14): H+1 Lock-Free Rotation + Day-1 RescueWithPoKoS (Pure-Hash STARK)"]
-    P1B["Phase 1B · Spork #11 (Momentum-Mahi Post-Quantum Meta-DAG)<br/>• 2+ Epochs Non-Authoritative Shadow Mesh Over /znn/dag/vertex/v2<br/>• Momentum v4 (1.0s, 0 Reorgs): Source-Native Steelhead (3Δ) + Mahi-Mahi (5Δ Async)<br/>• FN-DSA-512 (666B) Vertices & MomentumPQQC + 50B Bitmap + PQ HashRand/AVSS Coin"]
-    P1C["Phase 1C · Spork #12 (Proof-First Zeno Mainnet & PQ Batch Compression)<br/>• SettlementContract (#13) in ZK_VALIDITY Mode (Skip Mainnet Attestation DT-1)<br/>• Pure-Hash WHIR/Plonky3 STARKs (<= 256 KiB Prunable ProofWitness, ~2 ms, Zero BN254)<br/>• Launch d_wasm, d_zvm (EVM), and d_accounts (27x PQ Signature Batch Compression)"]
-    P1D["Phase 1D · Spork #13 (Trust-Minimized Bitcoin d_btc & Unbounded Edge)<br/>• d_btc SHA-256d SPV Proven in PQ-STARK -> Feeless zBTC<br/>• PtlcContract PQ Types 3 & 4 + SHA-256 Lightning HTLCs + FN-DSA-512 Commit Channels<br/>• BitVM2 Institutional Vaults (1-of-N) -> BIP-360 P2MR + OP_CAT STARK Covenants"]
-    P1E["Phase 1E · Spork #14 (Classical Elliptic-Curve Sunset)<br/>• Reject Raw Ed25519 (0x00), secp256k1, PTLC Types 0..2, and Pillar.RegisterLegacy<br/>• Keep AuthRegistry.RescueWithPoKoS Open Permanently for Dormant BIP-39 Holders"]
+    P10["Phase 1.0 · Start of Implementation: Upgrade go-zenon -> go-zenon-v1<br/>• 10x+ Sync & CockroachDB pebble/v2 Throughput Over Legacy goleveldb (Gate ZP-Q22)<br/>• Activate Existing DynamicPlasmaSpork + Libp2pSpork on Phase 0 Wire Format<br/>• Point Release v1.1 (Go 1.27+): X25519MLKEM768, uint64 SporkMask & 25/100 Mbps Shaper"]
+    P1A["Phase 1A · Sporks #9 & #10 (StateRoot + PQ Accounts + Day-1 PoKoS)<br/>• Momentum v3: Frozen SHA3-256 smt-v1 StateRoot (~1.2 KB Stateless Proofs)<br/>• AccountBlock v2: 0x02 PQ Addresses, ML-DSA-44 (Go 1.27), FN-DSA-512, SLH-DSA-128s, Equi-X<br/>• AuthRegistry (#14): H_inc+1 Rotation, zenon-auth-pop:v1 PoP + Day-1 RescueWithPoKoS"]
+    P1B["Phase 1B · Spork #11 (Momentum-Mahi Post-Quantum Meta-DAG)<br/>• 2+ Epochs Non-Authoritative Shadow Mesh Over Direct 1-Hop /znn/dag/vertex/v2<br/>• Momentum v4 (1.0s, 0 Reorgs): Mahi-Mahi Profile C-AS Default (Steelhead ZP-Q11 Gated)<br/>• M=4,096 Shares + FN-DSA-512 (666B) + Pipelined GF(2^256) RLC AVSS Coin + Two-Lane Plasma"]
+    P1C["Phase 1C · Spork #12 (Proof-First Zeno Mainnet & PQ Batch Compression)<br/>• SettlementContract (#13) in ZK_VALIDITY Mode (L1_NATIVE + DA_BATCHED)<br/>• Pure-SHA3 WHIR-SHA3-v1 STARKs (<= 128 KiB Single Proof, <= 2.5 ms, Zero Poseidon2/BN254)<br/>• Launch d_wasm, d_zvm (EVM), and d_accounts (26.3x PQ Signature Compression)"]
+    P1D["Phase 1D · Spork #13 (Trust-Minimized Bitcoin d_btc & d_channels #15)<br/>• d_btc SHA-256d SPV Proven in WHIR-SHA3-v1 STARK + 99B Bitcoin Checkpoints<br/>• ChannelContract (#15) Full 7-Method Dispute State Machine + SHA-256 Lightning HTLCs<br/>• Pre-CRQC BitVM2 Vaults (1-of-N) -> Contingent BIP-360 P2MR + OP_CAT Covenants"]
+    P1E["Phase 1E · Spork #14 (Classical & Hybrid Elliptic-Curve Sunset)<br/>• Reject Version 1, Raw Ed25519 (0x00), Hybrid (0x81), secp256k1, and Legacy Locks 0..2<br/>• Keep AuthRegistry.RescueWithPoKoS Open Permanently for All BIP-39 Seed Holders"]
 
     P10 --> P1A --> P1B --> P1C --> P1D --> P1E
-    P1A -.->|"Can Activate Independently of 1B!"| P1C
+    P1A -.->|"Can Activate Atop 10s v3 w/ Rescaled T_1, T_2!"| P1C
 ```
 
 ---
 
-## 2. Why `Phase 1.0` (`go-zenon` → `go-zenon-v1`) Is the Launchpad of Phase 1
+## 2. Exact `Phase 1.0` Baseline vs. `v1.1` Pre-Spork Additions (`ZP-Q22` Clarity)
 
-Alphanet **Phase 0** currently runs legacy `zenon-network/go-zenon` (`goleveldb`, coarse mutexes, legacy DevP2P `RLPx`, and unactivated `DynamicPlasma` / `Libp2p` sporks). Rather than bolting post-quantum signatures, `smt-v1`, and a Meta-DAG onto a legacy 2021 codebase, **Phase 1 starts by deploying `0x3639/go-zenon-v1` (already implemented, fuzz-tested, and backed by 300 Bend + Lean formal laws)**:
+To prevent conflating already-shipped `go-zenon-v1` code with new Phase 1 pre-spork extensions:
 
-1. **`10x+` Sync, Storage & Verification Speedup Day One:** Replaces single-threaded `goleveldb` with multi-threaded **CockroachDB `pebble/v2`**, a 4-stage lock-free parallel verification/sync pipeline, zero-allocation `FlatOverlay` staging arenas, and a 256-shard `HotStateCache`.
-2. **Deploys `DynamicPlasmaSpork` (`Bit 5`):** Activates dynamic congestion pricing (`NextFusionPrice`, `NextWorkPrice`) and raises per-account Plasma/PoW ceilings (`PostDPMaxPoWPlasmaForAccountBlock = 210B`), which is a mandatory prerequisite for pricing post-quantum and STARK witnesses (`WitnessPlasma`) in Phase 1A!
-3. **Deploys `Libp2pSpork` (`Bit 4`) + Go 1.26 `X25519MLKEM768`:** Transitions mainnet P2P transport off legacy `secp256k1` `RLPx` onto modern `go-libp2p`, immediately enabling Go 1.26's post-quantum **`X25519MLKEM768`** stream security (closing Harvest-Now-Decrypt-Later *today*) plus the `25 Mbps` TX / `100 Mbps` RX node-wide shaper.
-4. **Installs `uint64 SporkMask` & `ConsensusSwitcher`:** Widens `SporkMask` (`uint8 → uint64`, closing `PQ-06`) and exposes the clean `ConsensusSwitcher` seam for zero-halt activation of `Phase 1A–1E`.
+| Capability | Status in `0x3639/go-zenon-v1` Today | Wire Impact |
+|---|---|---|
+| **CockroachDB `pebble/v2`, 4-stage parallel sync, `FlatOverlay`, `300` Bend + Lean laws** | **Already Implemented** | `100%` drop-in compatible with Phase 0 Alphanet (`ZP-Q22` benchmark gate). |
+| **`DynamicPlasmaSpork` (`Bit 5`) & `Libp2pSpork` (`Bit 4`)** | **Already Implemented** | Activated on-chain via standard Phase 0 governance sporks. |
+| **`Go 1.27+` `X25519MLKEM768` transport, `uint64 SporkMask`, `25/100 Mbps` Shaper** | **Added in `go-zenon-v1.1` Point Release** | Backward-compatible P2P upgrade preparing nodes for `Sporks #9..#14`. |
 
 ---
 
-## 3. Collision-Free Master Spork & Version Registry (`PQ-06` Closed)
+## 3. Collision-Free Master Spork & Version Registry (`v2`)
 
 | Stage | `SporkMask` Bit (`uint64`) | Spork / Upgrade Milestone | `Momentum` Ver. | `AccountBlock` Ver. | Contracts & Capabilities |
 |---|:---:|---|:---:|:---:|---|
 | **Phase 0 *(Live Alphanet)*** | `Bits 0..3` *(active)* | Legacy `go-zenon` (`Accelerator` .. `BridgeAndLiquidity`) | `v1` (`10s`) | `v1` | `#1 .. #12` (`goleveldb`, `RLPx`) |
-| **Phase 1.0 *(Start)*** | **`Bits 4..7`** | **Upgrade `go-zenon → go-zenon-v1` (`10x` Speed) + `Libp2pSpork` + `DynamicPlasmaSpork`** + `X25519MLKEM768` + Shaper | **`v2` (`10s`)** | `v1` | `pebble/v2`, Dynamic Plasma, `go-libp2p`, `uint64 SporkMask` |
-| **Phase 1A** | `Bits 8, 9` | `#9 StateRootSpork` + `#10 PQAccountsSpork` | **`v3` (`10s`)** | **`v1, v2`** | **`#14 AuthRegistryContract`** + Day-1 `PoKoS` |
-| **Phase 1B** | `Bit 10` | `#11 MomentumMahiPQSpork` | **`v4` (`1.0s`)** | `v1, v2` | PQ `Steelhead` / `Mahi-Mahi` + `HashRand`/`AVSS` |
-| **Phase 1C** | `Bit 11` | `#12 ProofFirstZenoSpork` | `v4` (`1.0s`) | `v1, v2` | **`#13 SettlementContract`** + Pure-Hash `WHIR` STARKs |
-| **Phase 1D** | `Bit 12` | `#13 BitcoinAndEdgeSpork` | `v4` (`1.0s`) | `v1, v2` | `d_btc` SPV STARK + PQ `PTLC` `3..4` + Edge Channels |
-| **Phase 1E** | `Bit 13` | `#14 LegacyCryptoSunsetSpork` | `v4` (`1.0s`) | **`v2` only** | Raw curves disabled; `PoKoS` open permanently |
+| **Phase 1.0 *(Start)*** | **`Bits 4..7`** | **`go-zenon → go-zenon-v1` + `Libp2pSpork` + `DynamicPlasmaSpork`** + `v1.1` (`Go 1.27+`, `uint64 SporkMask`) | **`v2` (`10s`)** | `v1` | `pebble/v2`, Dynamic Plasma, `go-libp2p`, Shaper |
+| **Phase 1A** | `Bits 8, 9` | `#9 StateRootSpork` + `#10 PQAccountsSpork` | **`v3` (`10s`)** | **`v1, v2`** | **`#14 AuthRegistryContract`** (`H_inc+1` + Day-1 `PoKoS`) |
+| **Phase 1B** | `Bit 10` | `#11 MomentumMahiPQSpork` | **`v4` (`1.0s`)** | `v1, v2` | `M=4,096` `Mahi-Mahi` (`C-AS`) + Pipelined `GF(2^256)` `AVSS` |
+| **Phase 1C** | `Bit 11` | `#12 ProofFirstZenoSpork` | `v4` (`1.0s`)* | `v1, v2` | **`#13 SettlementContract`** + `WHIR-SHA3-v1` (`<= 128 KiB`) |
+| **Phase 1D** | `Bit 12` | `#13 BitcoinAndEdgeSpork` | `v4` (`1.0s`) | `v1, v2` | `d_btc` SPV + **`#15 ChannelContract`** + `SigLock` `3..4` |
+| **Phase 1E** | `Bit 13` | `#14 LegacyCryptoSunsetSpork` | `v4` (`1.0s`) | **`v2` only** | Disables `0x00`, `0x81`, `secp256k1`; `PoKoS` permanent |
 
-*(Note on Independent Sequencing: Because `SettlementContract (#13)` depends only on `Momentum v3` `smt-v1` `StateRoot` + `ProofWitness`, Phase 1C can activate either after Phase 1B atop `1.0 s` `Momentum v4` or earlier atop `10 s` `Momentum v3` without changing a single byte of contract code.)*
+*(\*Independent Sequencing Note: If `Phase 1C` activates prior to `Phase 1B` atop `10 s` `Momentum v3`, `SettlementContract` reads `MomentumsPerSecond` from chain params so `T_1 = 5` `v3` blocks = `50 s` and `T_2 = 30` `v3` blocks = `300 s`, keeping identical wall-clock prover windows!)*
 
 ---
 
-## 4. Sovereign vs. Provisioned Hardware Envelopes (`H08` & `PQ-01` Closed)
+## 4. Sovereign vs. Provisioned Hardware Envelopes (`B08, H01, M01` Reconciled)
 
-| Node Role | Reference Hardware Target | Network Envelope | Disk & Endurance | Role & Trust |
+| Node Role | Reference Hardware Target | Network Envelope | Disk & Retention (`B08` Reconciled) | Qualified Capacity & Trust |
 |---|---|---|---|---|
-| **Sentry / Light `Syrius`** *(Mobile, Desktop, Agent)* | `1–2 vCPU` · `512 MB – 2 GB RAM` | `< 1 Mbps` | `< 500 MB` (own chain + `1.2 KB` `smt-v1` proofs + channel state) | End-user wallet; runs **Regime 4 Unbounded P2P Edge Channels**. |
-| **Sovereign Pillar Validator** *(`RFC-00` Mandatory Floor)* | **Raspberry Pi 5** (`4× Cortex-A76`, `8 GB RAM`, `<= 6.5 GB` RSS, `<= 12 W` DC) | **`100 Mbps` RX / `25 Mbps` TX** (`1.95–6.50 Mbps` PQ DAG control wire) | **`1 TB` NVMe** (`<= 150 TB/yr` writes; historical witnesses pruned post-finality) | **Full Consensus & Proof-First Validator** (`200–1,200` PQ L1 txs/s + `~2 ms` STARK batch verify). |
-| **Provisioned Sentinel Node** *(`Q1` Sidecar + `2D AVID`)* | `8–16 Cores` · `16–32 GB RAM` | **`200 Mbps – 1 Gbps`** VPS / bare-metal | `2–4 TB NVMe` (retains full `ManifestV1` PQ/STARK witness archives & DA shards) | **Untrusted Public-IP Relay & Archival Service** (`0` voting power). |
-| **`Zeno` Executor / Prover** *(`d_wasm`, `d_zvm`, `d_btc`)* | `16–32 Cores` · `64 GB RAM` + optional consumer RTX GPU | `500 Mbps – 1 Gbps` | `2–4 TB NVMe` (domain `CompactTree` + `zeno-stf` witness staging) | **Opt-In Off-Chain Prover** (`70%` domain fee share; open `S3` fallback). |
+| **Sentry / Light `Syrius`** *(Mobile, Desktop, Agent)* | `1–2 vCPU` · `512 MB – 2 GB RAM` | `< 1 Mbps` | `< 500 MB` (`16.4 MB/yr` `EpochTerminalQC`s + `1.2 KB` `smt-v1` proofs `H13`) | End-user wallet; runs **Regime 4 Unbounded Edge `d_channels`**. |
+| **Sovereign Pillar Validator** *(`RFC-00` Mandatory Floor)* | **Raspberry Pi 5** (`4× Cortex-A76`, `8 GB RAM`, `<= 6.5 GB` RSS, `<= 12 W` DC) | **`100 Mbps` RX / `25 Mbps` TX** (`7.75–8.95 Mbps` total `5 Hz` direct mesh TX `M01`) | **`1 TB` NVMe** (`<= 450 GB` steady-state: full `smt-v1` state + `30d` rolling blocks + `14d` intermediate QCs `B08`) | **Full Consensus & Proof-First Validator** (`67–132` PQ L1 txs/s `1.0x`, `134–264` burst + `2` STARK batches/s `H01, H02`). |
+| **Provisioned Sentinel Node** *(`Q1` Sidecar + `2D AVID`)* | `8–16 Cores` · `16–32 GB RAM` | **`200 Mbps – 1 Gbps`** VPS / bare-metal | `2–4 TB NVMe` (full `ManifestV1` cold block/witness archives & `Zeno` DA shards `H08`) | **Bonded Public-IP Relay & Coded DA Service** (`5,000 ZNN + 50,000 QSR` bond `M08`; `0` consensus votes). |
+| **`Zeno` Executor / Prover** *(`d_wasm`, `d_zvm`, `d_btc`)* | `32 Cores` · `64–128 GB RAM` + `1×` RTX 4090/5090 GPU (`H12`) | `500 Mbps – 1 Gbps` | `2–4 TB NVMe` (domain `CompactTree` + `zeno-stf` witness staging) | **Opt-In Off-Chain Prover** (`6–18 s` batch prove `H12`; `70%` domain fee share; open `S3` bounty escape). |

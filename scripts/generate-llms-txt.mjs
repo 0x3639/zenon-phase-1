@@ -17,170 +17,191 @@ const ORDERED_DOCS = [
   {
     relPath: 'intro.md',
     slug: 'docs/intro',
-    title: 'Zenon Phase 1: Master Executive Overview (ZNN-SPEC-PHASE1-v1)',
+    title: 'Zenon Phase 1: Master Executive Overview (ZNN-SPEC-PHASE1-v2)',
     summary:
-      'Unified executive architecture across Proof-First State & Zeno Execution, Asynchronous PQ Meta-DAG Consensus (Momentum-Mahi), Post-Quantum Accounts & PoKoS, Bitcoin L2 (d_btc), and Unbounded Edge Channels.',
+      'Unified v2 executive architecture across Proof-First State & Zeno Execution (WHIR-SHA3-v1), Asynchronous PQ Meta-DAG Consensus (M=4,096 + Pipelined GF(2^256) AVSS), Post-Quantum Accounts (Go 1.27+ + H_inc+1 + PoKoS), Bitcoin L2 (d_btc), and Unbounded Edge d_channels (#15).',
   },
   {
     relPath: 'research/whitepaper-vs-mainnet.md',
     slug: 'docs/research/whitepaper-vs-mainnet',
     title: '2020 Whitepaper vs. Alphanet Phase 0 Forensics',
     summary:
-      'Forensic audit of the 2020 Network of Momentum whitepaper against live Alphanet (go-zenon, go-zenon-v1, zenon-rs) identifying every unrealized Phase 1 subsystem.',
+      'Forensic audit of the 2020 Network of Momentum whitepaper against live Alphanet Phase 0 (go-zenon) and clean-room go-zenon-v1 / zenon-rs.',
   },
   {
     relPath: 'research/community-and-commons-synthesis.md',
     slug: 'docs/research/community-and-commons-synthesis',
     title: 'Community Roadmap, Frontier Vol. I–III, ZDC-MM-ER-01 & Zeno Synthesis',
     summary:
-      'Synthesis of roadmap.zenon.foo, TminusZ Frontier corpus (RFC-00–05, Vol. I–III, ZDC-MM-ER-01), Zeno-L2 ATTESTATION/ZK_VALIDITY, and NIST Post-Quantum Cryptography.',
+      'Synthesis of roadmap.zenon.foo, TminusZ Frontier corpus (RFC-00–05, Vol. I–III, ZDC-MM-ER-01), Zeno-L2, and NIST Post-Quantum Cryptography.',
   },
   {
     relPath: 'research/quantum-threat-and-industry-survey.md',
     slug: 'docs/research/quantum-threat-and-industry-survey',
-    title: 'Quantum Threat Model (go-zenon-v1, Consensus & ZK) and Peer L1 Survey',
+    title: 'Quantum Threat Model (Grover/BHT/QROM Bounds) and Peer L1 Survey',
     summary:
-      'Shor vs. Grover audit across Ed25519, secp256k1, BLS12-381 async coins, BN254 Groth16/PLONK pairings, libp2p, and survey of Bitcoin BIP-360/361, Solana Quantumglow/PoKoS, Sui, and Aptos.',
+      'Shor vs. per-relation Grover/BHT/MAXDEPTH/QROM audit across Ed25519, secp256k1, BLS12-381, BN254, GF(2^256) coins, pre-sunset exposed keys, and contingent Bitcoin BIP-360.',
   },
   {
     relPath: 'research/pq-signatures-and-pure-hash-starks.md',
     slug: 'docs/research/pq-signatures-and-pure-hash-starks',
-    title: 'NIST Post-Quantum Signatures & Pure-Hash WHIR / Plonky3 STARKs',
+    title: 'NIST Post-Quantum Signatures (Go 1.27+) & Pure-SHA3 WHIR-SHA3-v1 STARKs',
     summary:
-      'Byte-exact evaluation of ML-DSA-44 (FIPS 204), FN-DSA-512 (FIPS 206), SLH-DSA-SHAKE-128s (FIPS 205), XMSS-SHAKE validator keys, and zero-setup pure-hash WHIR/Plonky3 STARKs replacing BN254 pairings.',
+      'Byte-exact evaluation of ML-DSA-44 (Go 1.27 crypto/mldsa), pinned draft-FIPS-206 FN-DSA-512, SLH-DSA-SHAKE-128s, dual-tree XMSS-SHAKE_22, and pure-SHA3 WHIR-SHA3-v1 STARKs (<= 128 KiB).',
   },
   {
     relPath: 'research/dag-bft-comparison.md',
     slug: 'docs/research/dag-bft-comparison',
-    title: 'DAG-BFT Evaluation: Steelhead, Mahi-Mahi, Mysticeti, Starfish & Bluestreak',
+    title: 'DAG-BFT Evaluation: Direct 1-Hop Mesh, Mahi-Mahi (C-AS Default) & Steelhead (ZP-Q11)',
     summary:
-      'Evaluation of certified vs. uncertified DAG-BFT under mandatory asynchronous liveness and PQ signature budgets (FN-DSA-512 + 50B parent bitmaps + HashRand/AVSS coin).',
+      'Direct 1-hop validator mesh math (3.83–7.65 Mbps vs 47.55 Mbps GossipSub), pipelined GF(2^256) RLC AVSS coin, 2 Hz XMSS emergency mode, and ZP-Q11 formal refinement gate.',
   },
   {
     relPath: 'research/throughput-and-scaling-math.md',
     slug: 'docs/research/throughput-and-scaling-math',
-    title: 'First-Principles Capacity & The 5 Concentric Scaling Regimes',
+    title: 'First-Principles Capacity & The 5 Concentric Scaling Regimes (v2 Reconciled)',
     summary:
-      'Hardware-grounded derivations from the 25 Mbps Sovereign Raspberry Pi 5 core through Zeno PQ-STARK rollups, Sentinel 2D AVID + DAS, and Unbounded P2P Edge Channels.',
+      'Reconciled capacity bounds from Sovereign Pi 5 L1 (67–264 PQ blocks/s + 2 STARKs/s, <= 450 GB NVMe) through DA_BATCHED Zeno rollups, 2D AVID, and Unbounded Edge d_channels.',
   },
   {
     relPath: 'post-quantum/addresses-and-key-derivation.md',
     slug: 'docs/post-quantum/addresses-and-key-derivation',
-    title: '0x02 PQ Addresses, AuthRegistryContract (#14), H+1 Activation & Wallet KDF',
+    title: '0x02 PQ Addresses, AuthRegistryContract (#14), H_inc+1 Activation & Wallet KDF',
     summary:
-      '20-byte types.Address ABI preservation, 0x02 PQ address derivation, AuthRegistryContract (#14) with H+1 lock-free rotation, and domain-separated BIP-39 SLIP-0010 KDF.',
+      '20-byte types.Address preservation, 0x02 derivation, two-slot AuthRegistry (#14) with 115B zenon-auth-pop:v1 PoP and strict InclusionMomentumHeight+1 activation, and Go 1.27+ KDF.',
   },
   {
     relPath: 'post-quantum/account-blocks-and-pk-caching.md',
     slug: 'docs/post-quantum/account-blocks-and-pk-caching',
-    title: 'AccountBlock v2, algID Witness Envelope, PK Caching & Witness Pruning',
+    title: 'AccountBlock v2, Equi-X Predicate, pubKeyHash Caching & Rolling Pruning',
     summary:
-      '306-byte hash preimage preservation, canonical algID wire tags, AccountStore[0x09] public-key caching (35–57% witness reduction), HotStateCache Stage-2 parallel verify, and post-finality pruning.',
+      '306-byte hash preimage, two-stage Equi-X [E5] difficulty predicate, <= 128 KiB ProofWitness, 32B pubKeyHash RAM pinning, and <= 450 GB rolling Pi 5 retention.',
   },
   {
     relPath: 'post-quantum/dynamic-plasma-and-dos.md',
     slug: 'docs/post-quantum/dynamic-plasma-and-dos',
-    title: 'Dynamic Plasma Witness Pricing, uint64 SporkMask & 1.0s Cadence Calibration',
+    title: 'Two-Lane Dynamic Plasma, Witness & Equi-X Pricing, and uint64 SporkMask',
     summary:
-      'Stateless WitnessPlasma (17 plasma/excess byte + compute weights), widening SporkMask to uint64, and calibrating Dynamic Plasma for 1.0s Momentum v4 projection.',
+      'Stateless WitnessPlasma (including +16B EquiXSolution), Two-Lane Momentum v4 admission (8.4M BasePlasma + 256 KiB/s ProofWitness w/ PoKoS anti-starvation), and uint64 SporkMask.',
   },
   {
     relPath: 'post-quantum/ed25519-pokos-seed-rescue.md',
     slug: 'docs/post-quantum/ed25519-pokos-seed-rescue',
-    title: 'Day-1 Ed25519-PoKoS Zero-Knowledge Seed Rescue & Classical Sunset',
+    title: 'Day-1 Ed25519-PoKoS Zero-Knowledge Seed Rescue & Classical/Hybrid Sunset',
     summary:
-      'Enabling pure-hash STARK Ed25519-PoKoS rescue from Phase 1A Day 1 so untouched 0x00 accounts rotate with zero Ed25519 public-key exposure, plus permanent post-sunset recovery.',
+      'Pure-SHA3 WHIR-SHA3-v1 PoKoS seed rescue from Phase 1A Day 1, explicit Height==0 vs Height>=1 security boundary, and Phase 1E sunset of both 0x00 and 0x81.',
   },
   {
     relPath: 'consensus/system-model-and-pq-crypto.md',
     slug: 'docs/consensus/system-model-and-pq-crypto',
-    title: 'System Model, Quantized M=2,048 Quorums, Joint-Epoch Freeze & PQ Consensus Crypto',
+    title: 'System Model, Quantized M=4,096 Quorums, Pipelined AVSS Coin & PQ Consensus Crypto',
     summary:
-      'Asynchronous network model, quantized M=2,048 virtual shares, Joint-Epoch Freeze (e-2), FN-DSA-512 / XMSS-SHAKE validator keys, PQ HashRand/AVSS Common Coin, and libp2p X25519MLKEM768.',
+      'Congruence-exact M=4,096 shares (2*2,731 - 4,096 == 1,366 == T_coin), 256-wave (32 MiB) coin-free RBC AVSS over GF(2^256) with 1,280B RLC opening, and dual-tree XMSS-SHAKE_22.',
   },
   {
     relPath: 'consensus/sentinel-workers-and-routing.md',
     slug: 'docs/consensus/sentinel-workers-and-routing',
-    title: 'Sentinel D1 Ingress Sidecar, SHA3-256 2D AVID (R6/R5) & 25 Mbps Shaper',
+    title: 'Direct Validator Mesh, Sentinel D1 Sidecar, 2D AVID Economics & 25 Mbps Shaper',
     summary:
-      'Untrusted Q1 Sentinel sidecar with 10% D0 direct Pillar bypass, ML-DSA-44 batch summaries, 2D AVID Reed-Solomon erasure coding, FN-DSA-512 BatchCerts, and 5-state credit backpressure.',
+      'Direct 1-hop validator mesh, NATIVE_FULL L1 batch possession vs coded Zeno/ManifestV1 custody, Sentinel bond/fee/slashing economics, and 25/100 Mbps shaper.',
   },
   {
     relPath: 'consensus/uncertified-meta-dag.md',
     slug: 'docs/consensus/uncertified-meta-dag',
-    title: 'Source-Native Steelhead (Profile B) + Mahi-Mahi (Profile C-AS) PQ Meta-DAG',
+    title: 'Mahi-Mahi (Profile C-AS Default) & Steelhead (Profile B Gated) PQ Meta-DAG',
     summary:
-      'LEDGER vs CONTROL(scan_id) role separation, 50B IZ/parents/v2 parent bitmaps, 3Δ healthy fast commits, and 5Δ asynchronous fallback powered by the PQ HashRand/AVSS Common Coin.',
+      'Refinement-gated Profile B (ZP-Q11) with Mahi-Mahi C-AS shipping default, 34B/entry equivocation-only MAP_REPLY, and 5.42 Mbps framed direct-mesh TX at 5 Hz.',
   },
   {
     relPath: 'consensus/virtual-momentum-projection.md',
     slug: 'docs/consensus/virtual-momentum-projection',
-    title: 'ZDC-MM-ER-01 3-Horizon Adapter, Serial Oracle (F0 == F1) & 1.0s Momentum v4',
+    title: '3-Horizon Adapter, Disjoint-Commuting F1==F0, MomentumPQQC Lifecycle & H_fork Scaling',
     summary:
-      'Engine-neutral F0/F1/F2 adapter, SubDAG-only AuthorBitmap, Serial Oracle deterministic execution, atomic Pebble WriteBatch, ZVM integer-second safety, and FN-DSA-512 MomentumQC.',
+      'Disjoint-stripe F1==F0 determinism contract, qc_wal single-vote MomentumPQQC formation on /znn/dag/qc/v2, post-partition timestamp coalescing, and H_fork height migration law.',
   },
   {
     relPath: 'proof-first-and-btc/proof-first-architecture.md',
     slug: 'docs/proof-first-and-btc/proof-first-architecture',
-    title: 'Proof-First Architecture: smt-v1 StateRoot, Settlement (#13) & Pure-Hash STARKs',
+    title: 'Proof-First Architecture: smt-v1 StateRoot, Settlement (#13) & Pure-SHA3 WHIR STARKs',
     summary:
-      'How Zenon transitions to a Proof-First verification surface: smt-v1 SHA3-256 StateRoot, SettlementContract (#13), <= 256 KiB prunable WHIR/Plonky3 STARK ProofWitness (zero BN254 pairings), and 27x PQ signature batch compression.',
+      'End-to-end Genesis->EpochTerminalQC->MomentumPQQC->smt-v1 light-client chain and WHIR-SHA3-v1 zero-alloc 256 KiB arena verifier (<= 128 KiB, <= 2.5 ms, zero Poseidon2).',
   },
   {
     relPath: 'proof-first-and-btc/zeno-domains-wasm-and-zvm.md',
     slug: 'docs/proof-first-and-btc/zeno-domains-wasm-and-zvm',
-    title: 'Zeno Multi-Domain Execution (d_wasm, d_zvm, d_accounts), zeno-stf & Economics',
+    title: 'Zeno Multi-Domain Execution (L1_NATIVE vs DA_BATCHED), Prover Hardware & Economics',
     summary:
-      'Off-chain Rust zeno-stf workers and zkVM guests, WASM MVP and ZVM EVM domains, round-robin proposers (S2), permissionless prover fallback (S3), conservation guards, and fee burn.',
+      'L1_NATIVE forced inbox vs DA_BATCHED Sentinel rollup ingestion, concrete Tier 1–3 WHIR-SHA3-v1 prover benchmarks, and T_2 = 300s S3 bounty escape hatch.',
   },
   {
     relPath: 'proof-first-and-btc/trust-minimized-btc-bridge.md',
     slug: 'docs/proof-first-and-btc/trust-minimized-btc-bridge',
-    title: 'Trust-Minimized Bitcoin L2 (d_btc): Plain-English Guide, SPV STARKs, BitVM2 & BIP-360 Covenants',
+    title: 'Trust-Minimized Bitcoin L2 (d_btc): Plain-English Guide, SPV STARKs, BitVM2 & Contingent BIP-360',
     summary:
-      'Non-technical visual guide + 4 SVGs, feeless zBTC model, SHA-256d SPV proven in PQ-STARK, 3 withdrawal lanes (HTLC/Lightning, BitVM2, Direct), and post-CRQC BIP-360 P2MR + OP_CAT STARK covenants.',
+      'Visual guide + 4 SVGs, SHA-256d SPV STARKs, bounded-partition dispute law, pre-CRQC BitVM2 vs contingent BIP-360/OP_CAT classification, and exact 99-byte Bitcoin checkpoints.',
   },
   {
     relPath: 'proof-first-and-btc/unbounded-edge-channels.md',
     slug: 'docs/proof-first-and-btc/unbounded-edge-channels',
-    title: 'Regime 4 Unbounded Edge Channels: FN-DSA-512 Commit Channels, PQ PTLCs & Lightning Mesh',
+    title: 'Regime 4 Unbounded Edge Channels (d_channels #15): Adjudication State Machine, PQ SigLocks & HTLC Mesh',
     summary:
-      'First-principles specification of peer-to-peer account commit channels, PtlcContract PQ types 3–4, SHA-256/SHA3-256 Lightning HTLC routing, and O(Active Pairs) unbounded edge throughput.',
+      'Complete 7-method ChannelContract (#15) state machine, 1,538B constant-size ZenonCommitStateProto, sequential vs pipelined (W=64) RTT math, PQ SigLocks, and SHA-256 HTLCs.',
   },
   {
     relPath: 'roadmap/master-five-stage-roadmap.md',
     slug: 'docs/roadmap/master-five-stage-roadmap',
-    title: 'Unified 5-Stage Master Spork Roadmap & Sovereign Raspberry Pi 5 Hardware Envelope',
+    title: 'Unified Phase 1 Master Roadmap & Sovereign Hardware Envelope (v2)',
     summary:
-      'Collision-free progression from Pre-Fork v1.1 through Phase 1A (StateRoot + PQ Accounts), 2B (PQ Momentum-Mahi), 1C (Proof-First Zeno), 1D (d_btc + Edge), and 1E (Classical Curve Sunset).',
+      'Phase 1.0 go-zenon -> go-zenon-v1 baseline vs v1.1 matrix, Sporks #9..#14 rollout, and reconciled Raspberry Pi 5 network & <= 450 GB storage envelope.',
   },
   {
     relPath: 'roadmap/go-zenon-v1-master-blueprint.md',
     slug: 'docs/roadmap/go-zenon-v1-master-blueprint',
-    title: '0x3639/go-zenon-v1 Master Implementation Blueprint (Go 1.26, zenon-rs, syrius, zeno-stf)',
+    title: '0x3639/go-zenon-v1 Master Implementation Blueprint (Go 1.27+, zenon-rs, syrius, zeno-stf)',
     summary:
-      'Complete L0–L9 package map, Go 1.26 crypto/mldsa & crypto/mlkem code, FN-DSA-512 NTT verifier, WHIR/Plonky3 STARK verifier, ZDC-MM-ER-01 adapter seam, Settlement (#13), and AuthRegistry (#14).',
+      'L0–L9 package map, Go 1.27+ crypto/mldsa, pinned fn-dsa v0.3, WHIR-SHA3-v1 256 KiB arena verifier, Settlement (#13), AuthRegistry (#14), and ChannelContract (#15).',
   },
   {
     relPath: 'roadmap/formal-verification-and-fuzzing.md',
     slug: 'docs/roadmap/formal-verification-and-fuzzing',
-    title: 'Bend 2.0.40 + Lean 4.34.0 Proofs, Fuzzing & Qualification Gates (G1–G10)',
+    title: '6-State Closure Taxonomy, Bend + Lean Proofs & Gates G1–G10 + ZP-Q11–Q22',
     summary:
-      'Machine-checked safety, async liveness, PK-cache idempotence, witness-plasma monotonicity, and STARK soundness laws across go-zenon-v1 and zenon-rs.',
+      '6-state lifecycle taxonomy (OPEN -> CLOSED), core gates G1–G10, and all 12 supplemental adversarial gates ZP-Q11–Q22 from ZDC-ZP1-HR-001.',
   },
   {
     relPath: 'roadmap/audit-disposition-ledgers.md',
     slug: 'docs/roadmap/audit-disposition-ledgers',
-    title: 'Unified Audit Ledgers: All 31 Frontier IDs (MM4-HR-001) + HR-01–12 + All 10 PQ-01–10 Findings',
+    title: 'Master Audit Index: 78 Tracked Findings Across Round 1 & Round 2',
     summary:
-      'Complete 41-item engineering disposition matrix reconciling TminusZ Frontier Hostile Review, ZDC-MM-ER-01, Zeno-L2 ZK_VALIDITY R1–R9, and Post-Quantum Cryptography.',
+      'Executive audit index linking all 78 tracked findings across Round 1 (MM4-HR-001, ZDC-MM-ER-01, PQ-01–10) and Round 2 (ZDC-ZP1-HR-001).',
   },
   {
     relPath: 'roadmap/llm-hostile-review-and-references.md',
     slug: 'docs/roadmap/llm-hostile-review-and-references',
-    title: 'LLM Hostile Review Protocol & Master Sourced Bibliography ([R1]–[R55])',
+    title: 'LLM Hostile Review Protocol & Master Sourced Bibliography ([R1]–[R56], [E1]–[E5])',
     summary:
-      'Adversarial multi-agent audit prompts for Zenon Phase 1 and complete academic/repository bibliography.',
+      'Round-3 multi-agent hostile audit prompt for ZNN-SPEC-PHASE1-v2 and complete academic & primary source bibliography.',
+  },
+  {
+    relPath: 'reviews/iteration-changelog.md',
+    slug: 'docs/reviews/iteration-changelog',
+    title: 'Iterative Hostile Reviews & Specification Changelog (v0 → v2)',
+    summary:
+      'Iteration-by-iteration architectural diff tracking Momentum-Mahi v4 -> Momentum-Mahi v5 -> Zenon Phase 1 v1 (4f8e3c7) -> Zenon Phase 1 v2.',
+  },
+  {
+    relPath: 'reviews/round-1-mm4-hr-001.md',
+    slug: 'docs/reviews/round-1-mm4-hr-001',
+    title: 'Round 1 Hostile Review Record: MM4-HR-001 (31 IDs), ZDC-MM-ER-01 & Cross-Stack PQ-01–10',
+    summary:
+      'Complete Round 1 audit ledger (41 IDs) updated with 6-state closure vectors and v2 cross-references.',
+  },
+  {
+    relPath: 'reviews/round-2-zp1-hr-001-maintainer-response.md',
+    slug: 'docs/reviews/round-2-zp1-hr-001-maintainer-response',
+    title: 'Round 2 Maintainer Response: ZDC-ZP1-HR-001 Complete 37/37 Disposition Ledger (v1 → v2)',
+    summary:
+      'Point-by-point 7-column maintainer disposition for all 37 findings (10 Blocking, 18 High, 9 Medium) in ZDC-ZP1-HR-001 plus reproducible Python v2 verification suite.',
   },
 ];
 
@@ -198,39 +219,39 @@ function cleanMarkdownForFullCorpus(raw) {
       return `> **[${label}]**\n${quoted}\n`;
     },
   );
-  text = text.replace(/\]\(\/(img|docs)\//g, `](${PAGES_NO_SLASH}/$1/`);
+  text = text.replace(/\]\(\/(img|docs|reviews)\//g, `](${PAGES_NO_SLASH}/$1/`);
   return text.trim();
 }
 
 fs.mkdirSync(rawDocsOutDir, {recursive: true});
 
 const llmsLines = [
-  '# Zenon Phase 1 (ZNN-SPEC-PHASE1-v1): Proof-First Architecture, Asynchronous PQ Meta-DAG Consensus, Post-Quantum Cryptography & Bitcoin L2',
+  '# Zenon Phase 1 (ZNN-SPEC-PHASE1-v2): Proof-First Architecture, Asynchronous PQ Meta-DAG Consensus, Post-Quantum Cryptography & Bitcoin L2',
   '',
-  '> Unified master specification and AI coding agent blueprint (`0x3639/go-zenon-v1`, `zenon-rs`, `syrius`, `zeno-stf`) uniting `Momentum-Mahi v5` (`Steelhead` + `Mahi-Mahi` asynchronous Meta-DAG), `Zeno` Proof-First execution (`smt-v1` + pure-hash `WHIR`/`Plonky3` STARKs with zero elliptic-curve pairings), NIST Post-Quantum Cryptography (`ML-DSA-44`, `FN-DSA-512`, `SLH-DSA-SHAKE-128s`, `AuthRegistry`, Day-1 `Ed25519-PoKoS`), Trust-Minimized Bitcoin L2 (`d_btc`), and Unbounded P2P Edge Channels.',
+  '> Unified v2 master specification, iterative hostile-review ledger (`78` findings tracked across Rounds 1 & 2), and AI coding agent blueprint (`0x3639/go-zenon-v1` on `Go 1.27+`, `zenon-rs`, `syrius`, `zeno-stf`) uniting `Mahi-Mahi` (`M=4,096` shares + pipelined `GF(2^256)` `RLC` `AVSS` Common Coin), `Zeno` Proof-First execution (`smt-v1` + pure-`SHA3` `WHIR-SHA3-v1` STARKs `<= 128 KiB`), NIST Post-Quantum Cryptography (`ML-DSA-44`, `FN-DSA-512`, `SLH-DSA-SHAKE-128s`, `AuthRegistry #14` `H_inc+1`, Day-1 `Ed25519-PoKoS`), Trust-Minimized Bitcoin L2 (`d_btc`), and Unbounded Edge `d_channels` (`ChannelContract #15`).',
   '',
-  '## Single-File Complete Corpus (Recommended for LLMs & Hostile Audits)',
+  '## Single-File Complete Corpus & Hostile Review Archives',
   '',
-  `- [Complete Specification & Blueprint (llms-full.txt)](${FULL_BASE}llms-full.txt): Single concatenated plain-Markdown bundle containing all ${ORDERED_DOCS.length} chapters.`,
+  `- [Complete v2 Specification & Audit Ledgers (llms-full.txt)](${FULL_BASE}llms-full.txt): Single concatenated plain-Markdown bundle containing all ${ORDERED_DOCS.length} normative v2 chapters & review ledgers.`,
+  `- [Archived Verbatim Round-2 Hostile Review (ZDC-ZP1-HR-001 v1.0)](${FULL_BASE}reviews/ZDC-ZP1-HR-001_Consolidated_Hostile_Review_v1.0.md): Unmodified ChatGPT + Neon review against v1 commit 4f8e3c7.`,
   '- Master Repository: https://github.com/0x3639/zenon-phase-1',
-  '- Target Go 1.26 Node: https://github.com/0x3639/go-zenon-v1',
+  '- Target Go 1.27+ Node: https://github.com/0x3639/go-zenon-v1',
   '',
-  '## Chapters (Ordered for Sequential Reading & Implementation)',
+  '## Chapters (Ordered for Sequential Reading, Auditing & Implementation)',
   '',
 ];
 
 const fullSections = [
-  '# ZENON PHASE 1 (ZNN-SPEC-PHASE1-v1) — COMPLETE MASTER SPECIFICATION & GO 1.26 BLUEPRINT',
+  '# ZENON PHASE 1 (ZNN-SPEC-PHASE1-v2) — COMPLETE MASTER SPECIFICATION, CHANGELOG & GO 1.27+ BLUEPRINT',
   '',
   'Repository: https://github.com/0x3639/zenon-phase-1',
   `Live Documentation Portal: ${FULL_BASE}`,
-  'Target Node Codebase: https://github.com/0x3639/go-zenon-v1',
+  'Target Node Codebase: https://github.com/0x3639/go-zenon-v1 (Go 1.27+)',
+  'Supersedes: ZNN-SPEC-PHASE1-v1 (commit 4f8e3c7cae01bfe549f89a32b2a4dc82f690b628)',
   '',
-  `This single-file Markdown corpus contains all ${ORDERED_DOCS.length} unified chapters of Zenon Phase 1,`,
-  'reconciling Momentum-Mahi v5 (ZDC-FRONTIER-MM4-HR-001 + ZDC-MM-ER-01), Zeno Proof-First Domains',
-  '(pure-hash WHIR/Plonky3 STARKs replacing BN254 pairings), NIST Post-Quantum Cryptography (FIPS 203/204/205/206 +',
-  'Day-1 Ed25519-PoKoS + PQ HashRand/AVSS Common Coin), Bitcoin d_btc (SPV + BitVM2 + BIP-360 P2MR covenants),',
-  'and Regime 4 Unbounded P2P Edge Channels.',
+  `This single-file Markdown corpus contains all ${ORDERED_DOCS.length} normative v2 chapters and iterative hostile-review`,
+  'ledgers of Zenon Phase 1, resolving 41 Round-1 findings (ZDC-FRONTIER-MM4-HR-001 + ZDC-MM-ER-01 + PQ-01..10)',
+  'and all 37 Round-2 findings from ZDC-ZP1-HR-001 (B01..B09, H09, H01..H16, M01..M12).',
   '',
 ];
 
@@ -262,15 +283,24 @@ for (let i = 0; i < ORDERED_DOCS.length; i++) {
   );
 }
 
+// Also copy verbatim archive doc to raw/reviews/ for direct download parity
+const archiveRel = 'reviews/archive-zdc-zp1-hr-001-verbatim.md';
+const archiveSrc = path.join(docsDir, archiveRel);
+if (fs.existsSync(archiveSrc)) {
+  const archiveDest = path.join(rawDocsOutDir, archiveRel);
+  fs.mkdirSync(path.dirname(archiveDest), {recursive: true});
+  fs.writeFileSync(archiveDest, fs.readFileSync(archiveSrc, 'utf8'), 'utf8');
+}
+
 llmsLines.push(
   '',
   '## Ecosystem & Component Repositories',
   '',
-  '- [0x3639/zenon-phase-1](https://github.com/0x3639/zenon-phase-1): Unified Master Specification & Blueprint (this portal).',
-  '- [0x3639/go-zenon-v1](https://github.com/0x3639/go-zenon-v1): Clean-room Go 1.26 full node & Pillar validator (`pebble/v2`, Bend 2.0.40 + Lean 4.34.0).',
+  '- [0x3639/zenon-phase-1](https://github.com/0x3639/zenon-phase-1): Unified Master Specification & Iterative Audit Portal (v2).',
+  '- [0x3639/go-zenon-v1](https://github.com/0x3639/go-zenon-v1): Clean-room Go full node & Pillar validator (`pebble/v2`, Bend 2.0.40 + Lean 4.34.0).',
   '- [0x3639/zenon-rs](https://github.com/0x3639/zenon-rs): Rust Network of Momentum node implementation.',
   '- [Zeno-L2](https://github.com/Zeno-L2): Off-chain verifiable domain execution & Settlement framework.',
-  '- [TminusZ/zenon-developer-commons](https://github.com/TminusZ/zenon-developer-commons): Frontier consensus & dissemination research corpus.',
+  '- [TminusZ/zenon-developer-commons](https://github.com/TminusZ/zenon-developer-commons): Frontier consensus & hostile review research corpus.',
   '',
 );
 
