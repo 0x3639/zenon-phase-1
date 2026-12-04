@@ -1,70 +1,76 @@
 ---
 id: addresses-and-key-derivation
-title: "0x02 PQ Addresses, AuthRegistryContract (#14), H_inc+1 Activation & Wallet KDF"
+title: "0x02 PQ Addresses (z1q{2,f,g,t}), AuthRegistry (#14), 179B PoP & Wallet KDF"
 sidebar_label: "0x02 Addresses & AuthRegistry (#14)"
 sidebar_position: 1
 ---
 
-# `0x02` PQ Addresses, `AuthRegistryContract` (`#14`), `H_inc+1` Activation & Wallet KDF
+# `0x02` PQ Addresses (`z1q{2,f,g,t}`), `AuthRegistryContract` (`#14`), `179B` PoP & Wallet KDF
 
-> **60-Second TL;DR (`ZNN-SPEC-PHASE1-v2`):** Keep `types.Address` at **exact 20 bytes (`z1...` Bech32)** so all embedded contracts, ABI words, `AccountHeader`s (`60 B`), and `smt-v1` storage keys remain 100% unchanged. Introduce user class byte **`0x02`** (`PQUserAddrByte`) for fresh post-quantum accounts, deploy **`AuthRegistryContract` (`Embedded Contract #14`, collision-free alongside `SettlementContract #13`)** with **two-slot `(activeRecord, pendingRecord)` state, byte-exact Proof-of-Possession (`zenon-auth-pop:v1`), and strict `InclusionMomentumHeight + 1` (`H_inc + 1`) activation (`B05` fix)**, and derive all PQ keys deterministically from existing 24-word `BIP-39` mnemonics using **`Go 1.27+` `crypto/mldsa` (`M12` fix)**.
+> **60-Second TL;DR (`ZNN-SPEC-PHASE1-v3`):** Keep `types.Address` at **exact 20 bytes (`z1q...` 40-char Bech32)** so all embedded contracts, ABI words, `AccountHeader`s (`60 B`), `smt-v1` storage keys, and third-party exchange `^z1q` regexes remain 100% compatible! Introduce user class byte **`0x02`** (`PQUserAddrByte`, encoding deterministically as **`z1q2... / z1qf... / z1qg... / z1qt...`** — `N02` fix), enforce an explicit `{0x00, 0x02}` sender class allowlist (`M12` fix), add optional **`PrecommitKey`** for `256-bit` cold-vault binding (`B05` fix), upgrade **`AuthRegistryContract (#14)`** with explicit `expectedRotationNonce` + **`179-byte` `GenesisHash`-bound Proof-of-Possession (`B03, M06` fix)**, and derive PQ keys cleanly using **`Go 1.27+` `crypto/mldsa` (`B01, M05` fix)**.
 
 ---
 
-## 1. Preserving the 20-Byte `types.Address` Invariant
+## 1. Preserving the 20-Byte `types.Address` Invariant, Bech32 Prefixes (`N02`) & Class Allowlist (`M12`)
 
-In `go-zenon-v1/internal/types/address.go:11-28`, `Address` is a `[20]byte` value type permeated throughout consensus:
-* Every ABI `"address"` parameter across all embedded contracts (`internal/codec/abi/`) unpacks into `[20]byte`.
-* `types.AccountHeader` (`internal/types/account_header.go`) is a fixed `60-byte` tuple `Address[20] || Hash[32] || Height[8]` sorted lexicographically inside `Momentum.Content`.
-* `AccountBlock.ComputeHash()` (`internal/nom/account_block.go:152-153`) places `Address` at bytes `104..124` and `ToAddress` at `124..144` of the fixed `306-byte` preimage.
+In `go-zenon-v1/internal/types/address.go:11-28`, `Address` is a `[20]byte` value type encoded in BIP-173 Bech32 with `HRP = "z"` (`40` characters total).
 
-Zenon's existing **class byte `addr[0]`** cleanly namespaces post-quantum accounts inside the exact 20-byte envelope:
+### Exact 8-to-5 Bit Bech32 Prefix Table (`N02` Verified)
+In Bech32 (`CHARSET = "qpzry9x8gf2tvdw0s3jn54khce6mua7l"`), the first 5-bit data symbol encodes the top 5 bits of `addr[0]`, and the second 5-bit symbol encodes `((addr[0] & 0x07) << 2) | (addr[1] >> 6)`:
 
-| `addr[0]` | Constant Name | Bech32 Prefix (`HRP = "z"`) | Meaning & Payable Status |
+| `addr[0]` | Constant Name | Exact Bech32 Prefix Set | Sender Class Rule (`M12` Fix) |
 |:---:|---|---|---|
-| `0x00` | `UserAddrByte` | `z1q...` | Legacy `Ed25519` user address (rotatable in place via `AuthRegistryContract #14`) |
-| `0x01` | `ContractAddrByte` | `z1qxemdedded...` | Canonical Embedded Contract address (`#1..#12` Phase 0, `#13` `Settlement`, `#14` `AuthRegistry`, `#15` `Channel`) |
-| **`0x02`** | **`PQUserAddrByte`** | **`z1z...` / `z1y...`** | **Native Post-Quantum user address** (`algID` in `{0x01, 0x02, 0x03}`, plus `0x81` pre-sunset) |
+| `0x00` | `UserAddrByte` | **`z1qp...`, `z1qq...`, `z1qr...`, `z1qz...`** | Valid user sender (legacy `0x00` sigs disabled at `Spork #14`; rotated `AuthRegistry` PQ accounts remain valid forever!) |
+| `0x01` | `ContractAddrByte` | **`z1q8...`, `z1q9...`, `z1qx...`, `z1qy...`** | Canonical Embedded Contract address (`#1..#12` Phase 0, `#13` `Settlement`, `#14` `AuthRegistry`, `#15` `Channel`) |
+| **`0x02`** | **`PQUserAddrByte`** | **`z1q2...`, `z1qf...`, `z1qg...`, `z1qt...`** | **Native Post-Quantum user address** (enabled at `Spork #10`; `algID` in `{0x01, 0x02, 0x03}`, plus `0x81` pre-sunset) |
+| `0x03..0xff` | *Unassigned* | *(Reserved for future eras)* | **Rejected fail-closed as `AccountBlock.Address` (`ErrABUnsupportedAddressClass`, `M12` fix)!** |
+
+:::tip Why `0x02` (`z1q{2,f,g,t}...`) Is Superior to Changing the 3rd Character (`z1z...`)
+1. **100% Zero-Friction CEX & SDK Compatibility:** Both official SDKs (`znn_sdk_dart` `Address.isValid`) **and** third-party exchange/explorer `^z1q[a-z0-9]{37}$` regexes accept `0x02` withdrawals on Day 1!
+2. **No Misleading UX Dichotomy:** Rotated `0x00` Pillars, time-locked Stakes, and `PoKoS`-rescued wallets retain their `z1q{p,q,r,z}...` addresses after upgrading to `ML-DSA-44` / `FN-DSA-512`—so wallets indicate quantum safety via an explicit on-chain auth badge rather than address prefix heuristics, while engineers can still distinguish native `0x02` addresses immediately by character #4 (`{2, f, g, t}`).
+:::
 
 ---
 
-## 2. Canonical `0x02` Address Derivation Formula
-
-To prevent cross-algorithm preimage grinding, a `0x02` address hashes a domain-separated ASCII tag, the 1-byte `algID`, and the exact canonical public key encoding:
+## 2. Canonical `0x02` Derivation, Golden `Go 1.27` Vector (`N02`) & `152-Bit` vs. `256-Bit` Binding (`B05`)
 
 ```text
 DomainTag   = "zenon-pq-addr:v1"                 // 16 ASCII bytes
 Preimage    = DomainTag || [algID] || pqPubKey   // 17 + len(pqPubKey) bytes
 Digest      = FIPS202_SHA3_256(Preimage)         // 32 bytes
 Address[0]  = 0x02
-Address[1:] = Digest[0:19]                       // 19 bytes (152 bits -> 2^76 serial Grover; 2^50.7 BHT collision)
+Address[1:] = Digest[0:19]                       // 19 bytes (152 bits)
 ```
 
-| `algID` | Scheme | `len(pqPubKey)` | Exact `Preimage` Length | Allowed on `0x02` Address? |
-|:---:|---|---:|---:|:---:|
-| `0x01` | `ML-DSA-44` (FIPS 204) | `1,312 B` | `1,329 B` | Yes (Phase 1A Day 1, permanent) |
-| `0x02` | `FN-DSA-512` (FIPS 206 draft) | `897 B` | `914 B` | Yes (Phase 1A Day 1, permanent) |
-| `0x03` | `SLH-DSA-SHAKE-128s` (FIPS 205) | `32 B` | `49 B` | Yes (Phase 1A Day 1, permanent) |
-| `0x81` | `Hybrid Ed25519 + ML-DSA-44` | `1,344 B` | `1,361 B` | Transitional only (retired at `LegacyCryptoSunsetSpork` `M09`) |
+### Canonical Golden `Go 1.27.4` `ML-DSA-44` (`0x01`) Test Vector (`N02` Verified)
+```text
+32-byte Seed (hex)         : 0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20
+Go 1.27 Call               : sk, _ := mldsa.NewPrivateKey(mldsa.MLDSA44(), seed[:])
+len(pk.Bytes())            : 1312 bytes
+SHA3-256(pk.Bytes())       : 941049da6dbfb141f770f075f7968f243cd4533e9719f121be0eb7c5f8ee7645
+Derived 20B Address (hex)  : 0208953cfda6d999d2a6c636a4a0b1cfb1c7fdea
+Canonical Bech32 Address   : z1qgyf208a5mven54xccm2fg93e7cu0l022alugr
+Deterministic Sig KAT      : sk.SignDeterministic([]byte("zenon-v3-kat"), &mldsa.Options{Context: "zenon-ab:v2"})
+SHA3-256(sig[2420])        : 621b16f8e3e2c7c064aec7ab540f1f64b1d1665feef964f07c6cded92d99f33b
+```
+
+### Honest Security Profile of `152-Bit` First Binding & `PrecommitKey` Upgrade (`B05` Fix)
+* **Before First Spend (`Height == 0`, Unregistered):** Only the `19-byte` (`152-bit`) digest is committed on-chain.
+  * *Ideal Unbounded-Depth Quantum Model:* `~2^76` single-target Grover queries (`2^((152 - u)/2)` multi-target across `2^u` untouched funded addresses).
+  * *NIST `MAXDEPTH = 2^64` Bounded-Depth Model (Zalka's Theorem):* Requires **`2^152 / 2^64 = 2^88` parallel depth-`2^64` quantum executions** (`> 2^103` logical quantum gates across full `ML-DSA` keygen + `SHA3-256`).
+* **After First Spend (`Height >= 1`) OR `PrecommitKey` Registration (`Height == 0` Cold Vaults):** Full `32-byte` (`256-bit`) `SHA3-256([algId] || pqPubKey)` is locked in authenticated `smt-v1` state (**`2^128` ideal Grover**). High-value cold vaults wanting `256-bit` binding *before* ever emitting `Height = 1` call `AuthRegistry.PrecommitKey` (from any feeless sponsor/funder account pre-CRQC) to bind their full `pqPubKey` into `AuthRegistry (#14)` at funding time!
 
 ---
 
-## 3. In-Place Key Rotation via `AuthRegistryContract` (`Embedded Contract #14`)
+## 3. `AuthRegistryContract` (`#14`) `v3` ABI, `179-Byte` PoP & Dual-Ledger Races (`B03, B05, M06` Fix)
 
-### 3.1 Why In-Place Key Rotation Is Mandatory on Zenon
-Four embedded contracts bind high-value state to an immutable `0x00` `types.Address` that **cannot** be moved via `UserSend`:
-1. **`PillarContract`:** `UpdatePillar` rotates `BlockProducingAddress` and `RewardWithdrawAddress`, **never `StakeAddress`** (`15,000 ZNN` locked; revoking destroys the Pillar slot permanently).
-2. **`StakeContract`:** `1–12` month time-locked ZNN stakes can only be cancelled after expiration by the original `Address`.
-3. **`SentinelContract` (`5,000 ZNN + 50,000 QSR`)** and **Governance (`SporkAddress`, `BridgeAdministrator`, `Settlement` Admin)**.
-
-### 3.2 `AuthRegistryContract` (`#14`) `v2` ABI & Two-Slot State Machine (`B05` Fix)
-
-In `ZNN-SPEC-PHASE1-v2`, `AuthRegistryContract` eliminates the ambiguous `revokeLegacy: bool` parameter (every confirmed rotation unconditionally supersedes the previous authentication key at `H_confirm + 1`), maintains explicit `(activeRecord, pendingRecord)` slots, and enforces a canonical Proof-of-Possession (`PoP`) transcript:
+### 3.1 `AuthRegistryContract (#14)` `v3` ABI
 
 ```json
 [
   {"type":"function","name":"RotateKey","inputs":[
     {"name":"algId","type":"uint8"},
+    {"name":"expectedRotationNonce","type":"uint64"},
     {"name":"newPublicKey","type":"bytes"},
     {"name":"newKeyPopSignature","type":"bytes"}
   ]},
@@ -74,67 +80,68 @@ In `ZNN-SPEC-PHASE1-v2`, `AuthRegistryContract` eliminates the ambiguous `revoke
     {"name":"newPublicKey","type":"bytes"},
     {"name":"newKeyPopSignature","type":"bytes"}
   ]},
-  {"type":"variable","name":"authState","inputs":[
-    {"name":"activeAlgId","type":"uint8"},
-    {"name":"activePubKeyHash","type":"hash"},
-    {"name":"activePublicKey","type":"bytes"},
-    {"name":"pendingAlgId","type":"uint8"},
-    {"name":"pendingPubKeyHash","type":"hash"},
-    {"name":"pendingPublicKey","type":"bytes"},
-    {"name":"pendingEffectiveHeight","type":"uint64"},
-    {"name":"rotationNonce","type":"uint64"}
+  {"type":"function","name":"PrecommitKey","inputs":[
+    {"name":"targetAddress","type":"address"},
+    {"name":"algId","type":"uint8"},
+    {"name":"newPublicKey","type":"bytes"},
+    {"name":"newKeyPopSignature","type":"bytes"}
+  ]},
+  {"type":"function","name":"UpgradeHybridToPureMLDSA44","inputs":[
+    {"name":"expectedRotationNonce","type":"uint64"},
+    {"name":"newKeyPopSignature","type":"bytes"}
   ]}
 ]
 ```
 
-*(For `RescueWithPoKoS`, the `<= 128 KiB` pure-hash `WHIR-SHA3-v1` STARK proof is carried in the prunable `AccountBlock.ProofWitness` envelope—see [Day-1 Ed25519-PoKoS Rescue](/docs/post-quantum/ed25519-pokos-seed-rescue).)*
+* **`PrecommitKey` Guard (`B05`):** Requires `targetAddress[0] == 0x02`, `AccountStore(targetAddress).Height == 0`, `activePubKeyHash == 0`, `pendingEffectiveHeight == 0`, **`DerivePQAddress(algId, newPublicKey) == targetAddress`** (preventing unauthorized griefing/bricking of third-party addresses!), and a valid `179-byte` `newKeyPopSignature` (`opByte = 0x03`).
 
-### 3.3 Byte-Exact Proof-of-Possession (`newKeyPopSignature`) Transcript (`B05` Fix)
+### 3.2 Exact `179-Byte` `GenesisHash`- & Generation-Bound PoP Preimage (`M06` Fix)
 
-To prevent rogue-key registration, replay across chains/heights, or mempool front-running, `AuthRegistryContract` reconstructs the exact `78-byte` `popPreimage` and verifies `newKeyPopSignature` under `(algId, newPublicKey)` before accepting `RotateKey` (`opByte = 0x01`, `targetAddress = senderBlock.Address`) or `RescueWithPoKoS` (`opByte = 0x02`):
+To prevent cross-network replay (e.g., devnets sharing `ChainIdentifier = 1`), cross-role confusion, or competing-generation races (`B03`), `AuthRegistryContract` reconstructs the exact **`179-byte`** `popPreimage`:
 
 ```text
-popPreimage (90 bytes):
-  Bytes  0..17 : "zenon-auth-pop:v1"                 // 17 ASCII bytes
-  Bytes 17..25 : be_u64(ChainIdentifier)             // 8 bytes (1 on Alphanet)
-  Byte  25     : opByte                              // 0x01 = RotateKey, 0x02 = RescueWithPoKoS
-  Bytes 26..46 : targetAddress[20]                   // 20 bytes
-  Bytes 46..66 : senderBlock.Address[20]             // 20 bytes (binds relayer on PoKoS!)
-  Bytes 66..74 : be_u64(senderBlock.Height)          // 8 bytes (prevents intra-account replay)
-  Bytes 74..82 : be_u64(authState.rotationNonce)     // 8 bytes (monotonic rotation counter)
-  Byte  82     : algId                               // 1 byte in {0x01, 0x02, 0x03, 0x81*}
-  Bytes 83..115: SHA3_256(newPublicKey)[32]          // 32 bytes (total = 115 bytes)
+popPreimage (exact 179 bytes):
+  Bytes   0..17  : "zenon-auth-pop:v3"               // 17 ASCII bytes
+  Bytes  17..25  : be_u64(ChainIdentifier)           //  8 bytes (1 on Alphanet)
+  Bytes  25..57  : GenesisMomentumHash[32]           // 32 bytes (prevents same-ChainId fork replay!)
+  Byte   57      : opByte                            //  1 byte (0x01=Rotate, 0x02=PoKoS, 0x03=Precommit, 0x04=HybridStrip)
+  Bytes  58..78  : targetAddress[20]                 // 20 bytes
+  Bytes  78..98  : senderBlock.Address[20]           // 20 bytes (binds sponsor/relayer!)
+  Bytes  98..106 : be_u64(senderBlock.Height)        //  8 bytes (prevents intra-account replay)
+  Bytes 106..114 : be_u64(expectedRotationNonce)     //  8 bytes (MUST equal authState.rotationNonce!)
+  Bytes 114..146 : prevActivePubKeyHash[32]          // 32 bytes ([32]byte{0} on first registration)
+  Byte  146      : algId                             //  1 byte in {0x01, 0x02, 0x03, 0x81*}
+  Bytes 147..179 : SHA3_256(newPublicKey)[32]        // 32 bytes
+  -------------------------------------------------------------------------
+  Exact Sum: 17 + 8 + 32 + 1 + 20 + 20 + 8 + 8 + 32 + 1 + 32 = 179 bytes!
 
 popDigest = FIPS202_SHA3_256(popPreimage)            // 32 bytes
 ```
 
-* **Verification:** `VerifySignature(algId, newPublicKey, ctx="zenon-auth-pop-sig:v2", msg=popDigest, sig=newKeyPopSignature)` MUST succeed (`ErrAuthInvalidPoP` otherwise). After `SporkBitLegacyCryptoSunset` (`Spork #14`), `algId` MUST be in `{0x01, 0x02, 0x03}` (`0x00` and `0x81` are rejected `M09`).
+### 3.3 Dual-Ledger `Send -> Receive` Generation Semantics & `H_inc + 1` Promotion (`B03` Fix)
 
-### 3.4 Strict `InclusionMomentumHeight` (`H_inc`) Activation & Overlapping Rotation Rule (`B05` Fix)
-
-`ZDC-ZP1-HR-001` (`B05`) identified that evaluating key rotation against `block.MomentumAcknowledged.Height` would allow an attacker holding a compromised old key to sign blocks referencing an older `MomentumAcknowledged.Height < effectiveMomentumHeight` and still include them after rotation! **`ZNN-SPEC-PHASE1-v2` closes every race unconditionally:**
-
-1. **Single Pending Slot (`ErrAuthPendingRotationExists`):**
-   If `pendingEffectiveHeight != 0 && H_inc < pendingEffectiveHeight`, any subsequent `RotateKey` or `RescueWithPoKoS` targeting `targetAddress` reverts with `ErrAuthPendingRotationExists`.
-2. **Confirmation at `H_confirm` -> Promotion at Boundary `H_confirm + 1`:**
-   When `AuthRegistryContract`'s `ContractReceive` block executes in `Momentum` `H_confirm`, it writes `pendingRecord` with `pendingEffectiveHeight = H_confirm + 1` and increments `rotationNonce`.
-   At the deterministic epoch/height transition **before** Stage-2 parallel verification of `Momentum` `H_inc = H_confirm + 1`, every `pendingRecord` with `pendingEffectiveHeight <= H_inc` atomically promotes into `activeRecord` (`pendingEffectiveHeight = 0`).
-3. **Strict `H_inc`-Only Evaluation (`MomentumAcknowledged` Never Selects Keys):**
-   Stage-2 `PreverifyAccountBlock(block, H_inc)` resolves `ActiveKey(block.Address)` strictly from the state committed prior to `H_inc`—**never** from `block.MomentumAcknowledged.Height`! Any queued mempool blocks for `targetAddress` signed under the superseded key automatically fail Stage-2 verification at `H_inc >= H_confirm + 1` and are evicted on promotion.
+1. **Competing `RotateKey` `UserSend`s Before `ContractReceive` (`B03` Closed):**
+   Suppose an old key emits two `RotateKey` `UserSend` blocks `S_1` (`expectedRotationNonce = 0`) and `S_2` (`expectedRotationNonce = 0`) before `AuthRegistry` executes `ContractReceive(S_1)`.
+   * `ContractReceive(S_1)` succeeds in `Momentum H_confirm`, sets `pendingEffectiveHeight = H_confirm + 1`, and **immediately increments `authState.rotationNonce` from `0` to `1`**.
+   * When `ContractReceive(S_2)` subsequently executes, `S_2.expectedRotationNonce (0) != authState.rotationNonce (1)` AND `pendingEffectiveHeight != 0`—so **`ContractReceive(S_2)` deterministically no-ops/rejects (`ErrAuthStaleGeneration`)**, guaranteeing a retired key can never overwrite the first confirmed rotation!
+2. **Phase 1A (`10s` `v3`) vs. Phase 1B (`1s` `v4`) In-Flight Window (`B03, B09` Honesty):**
+   * In Phase 1A (`LegacyDposV1`), `ContractReceive(S_1)` is produced asynchronously in the next slot (`~10–20 s` total window); in Phase 1B (`Momentum v4` Algorithm 1 Step 3b), `ContractReceive(S_1)` executes deterministically in the **same** `Momentum` `H_confirm` (`1.0 s` promotion at `H_confirm + 1`). Any `UserSend` already included at `H_inc <= H_confirm` under the valid pre-rotation key remains a valid historical send; therefore, rotation is strictly a **pre-CRQC proactive migration mechanism**, never a post-compromise undo button.
 
 ---
 
-## 4. Deterministic `BIP-39` Key Derivation (`Go 1.27+` Toolchain `M12`)
-
-To guarantee strict cryptographic domain separation from classical `SLIP-0010` (`"ed25519 seed"`), post-quantum keys derive from the user's **existing 24-word `BIP-39` mnemonic** (`bip39Seed64`) under a dedicated master HMAC key and hardened subtree:
+## 4. Wallet Key Derivation (`Go 1.27+`), Seed Classes & Independent Seed Option (`B01, M05` Fix)
 
 ```text
 Master Node:    HMAC-SHA512(Key = "zenon-pq-slip0010:v1", Data = bip39Seed64)
 Derivation:     m / 44' / 73404' / 1' / <algId>' / <accountIndex>'
 ```
 
-| `algId'` Segment | Target Scheme | Deterministic Key Extraction from 32-Byte Leaf `SLIP0010Key.Key` |
+* **Computational PRF Isolation & Wallet Cohort Coverage (`M05` Fix):**
+  1. `HMAC-SHA512` provides **computational PRF domain separation** between classical `SLIP-0010` and PQ subtrees (not information-theoretic secrecy if `bip39Seed64` itself is physically stolen!). Wallets (`Syrius`, `znn-cli`) MUST offer **both** deterministic derivation from an existing `12/24`-word `BIP-39` mnemonic (with or without 25th-word passphrase, including `go-zenon` Argon2id-encrypted `KeyFile`s `wallet/keystore.go:29`) **and** rotating to a **freshly generated independent `256-bit` entropy seed** (mandatory whenever root mnemonic exposure is suspected).
+  2. Hardware wallets or CLI users holding standalone imported keys without `BIP-39` rotate directly to a fresh PQ seed via `RotateKey` (and any standard `32-byte` `RFC 8032` seed remains eligible for `RescueWithPoKoS`—see [Ed25519-PoKoS Rescue](/docs/post-quantum/ed25519-pokos-seed-rescue)).
+
+| `algId'` Segment | Target Scheme | Exact `Go 1.27+` / Reference Extraction from 32-Byte `leaf.Key[0:32]` (`B01` Verified) |
 |:---:|---|---|
-| `1'` (`0x80000001`) | `ML-DSA-44` | `mldsa.NewPrivateKey44(leaf.Key[0:32])` (**`Go 1.27+` stdlib `crypto/mldsa`**, `golang/go#77626` `[E1]`) |
-| `2'` (`0x80000002`) | `FN-DSA-512` | `SHAKE256("zenon-fndsa512-keygen:v1" \|\| leaf.Key[0:32], 64)` -> pinned `draft-FIPS-206` (`fn-dsa v0.3`) KAT keygen (`M12`) |
+| `1'` (`0x80000001`) | `ML-DSA-44` | **`mldsa.NewPrivateKey(mldsa.MLDSA44(), leaf.Key[0:32])`** (`Go 1.27+` stdlib `crypto/mldsa`) |
+| `2'` (`0x80000002`) | `FN-DSA-512` | `SHAKE256("zenon-fndsa512-keygen:v1" \|\| leaf.Key[0:32], 64)` -> pinned `fn-dsa v0.3` keygen |
 | `3'` (`0x80000003`) | `SLH-DSA-SHAKE-128s` | `SHAKE256("zenon-slhdsa128s-keygen:v1" \|\| leaf.Key[0:32], 48)` -> FIPS 205 `(SK.seed, SK.prf, PK.seed)` |

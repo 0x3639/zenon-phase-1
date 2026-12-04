@@ -70,6 +70,8 @@ const sidebars: SidebarsConfig = {
         'reviews/round-1-mm4-hr-001',
         'reviews/round-2-zp1-hr-001-maintainer-response',
         'reviews/archive-zdc-zp1-hr-001-verbatim',
+        'reviews/round-3-deez-pq-hr-001-maintainer-response',
+        'reviews/archive-zdc-qs-deez-hr-001-verbatim',
       ],
     },
   ],

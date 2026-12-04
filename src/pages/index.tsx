@@ -50,8 +50,8 @@ const CARDS: DocCard[] = [
   },
   {
     index: '06 · HOSTILE REVIEWS & CHANGELOG',
-    title: 'Iterative Hostile Reviews (v0 → v2 · 78 Fixes)',
-    desc: 'Track every adversarial review iteration (MM4-HR-001, PQ-01–10, and ZDC-ZP1-HR-001 37/37 disposition ledger) and see exactly what changed.',
+    title: 'Iterative Hostile Reviews (v0 → v3 · 104 Tracked)',
+    desc: 'Track all 3 adversarial review rounds (MM4-HR-001, ZDC-ZP1-HR-001 37/37, and ZDC-QS-DEEZ-HR-001 26/26 + independent source checks) and see what changed.',
     to: '/docs/reviews/iteration-changelog',
     cta: 'Inspect reviews & changelog →',
   },
@@ -62,21 +62,21 @@ export default function Home(): ReactNode {
 
   return (
     <Layout
-      title="Zenon Phase 1 (v2) · From Alphanet (Phase 0) to a Quantum-Safe, Proof-First Network"
-      description="Plain-English visual guide and complete v2 technical blueprint for upgrading Zenon from Phase 0 Alphanet to Phase 1: starting with go-zenon-v1 (10x speed, Dynamic Plasma, libp2p), Quantum-Safe Wallets, 1-Second Meta-DAG Consensus, Proof-First Zeno Apps, Feeless Bitcoin (zBTC), and Unbounded Edge Channels.">
+      title="Zenon Phase 1 (v3) · From Alphanet (Phase 0) to a Quantum-Safe, Proof-First Network"
+      description="Plain-English visual guide and complete v3 technical blueprint for upgrading Zenon from Phase 0 Alphanet to Phase 1: starting with go-zenon-v1 (10x speed, Dynamic Plasma, libp2p), Quantum-Safe Wallets, 1-Second Meta-DAG Consensus, Proof-First Zeno Apps, Feeless Bitcoin (zBTC), and Unbounded Edge Channels.">
       <main className={styles.page}>
         {/* Hero Card (Written for Humans) */}
         <section className={styles.heroCard}>
           <div className={styles.heroTop}>
             <span className="znn-chip znn-chip-ok">
               <span className="znn-dot" />
-              ZENON PHASE 1 (V2) · THE ROAD FROM PHASE 0
+              ZENON PHASE 1 (V3) · THE ROAD FROM PHASE 0
             </span>
             <span className="znn-chip znn-chip-wait">
               STARTS WITH GO-ZENON-V1 (10× SPEED)
             </span>
             <span className="znn-chip znn-chip-pink">
-              78 AUDIT FINDINGS RESOLVED &amp; TRACKED
+              104 AUDIT FINDINGS VERIFIED &amp; TRACKED
             </span>
           </div>
 
@@ -110,7 +110,7 @@ export default function Home(): ReactNode {
                 <Link
                   className={styles.btnSecondary}
                   to="/docs/reviews/iteration-changelog">
-                  Hostile Reviews &amp; Changelog (v2)
+                  Hostile Reviews &amp; Changelog (v3)
                 </Link>
                 <Link
                   className={styles.btnSecondary}

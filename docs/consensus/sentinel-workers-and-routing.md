@@ -24,9 +24,12 @@ sidebar_position: 2
 
 ---
 
-## 2. Canonical `go-libp2p` Protocol Registry & Direct Mesh Math (`M01` Fix)
+## 2. Canonical `go-libp2p` Protocol Registry, PQ Peer Auth (`M08`) & Direct Mesh Math (`M01`)
 
-All streams run over **`X25519MLKEM768`** (`Go 1.27+` `crypto/tls`) with `ML-DSA-44` (`crypto/mldsa` `[E1]`) `peer.ID` identities:
+Reconciling `ZDC-QS-DEEZ-HR-001 (M08)`, `ZNN-SPEC-PHASE1-v3` explicitly separates **transport confidentiality (`KEM`)** from **authenticated peer identity (`Host Sig`)** and **consensus message validity**:
+1. **Confidentiality (`v1.1` Day 1):** All streams negotiate **`X25519MLKEM768`** via Go 1.27+ `crypto/tls` (`CurvePreferences: []tls.CurveID{tls.X25519MLKEM768}`), immediately closing Harvest-Now-Decrypt-Later (`HNDL`).
+2. **Authenticated PQ Peer Identity (`/znn/tls-pq/1.0.0`, `M08` Fix):** Because upstream `go-libp2p` (`v0.52.0`) uses classical `Ed25519`/`Secp256k1` `libp2p-tls` X.509 extensions and `libp2p-noise` (`Noise_XX_25519`), Phase 1A registers custom `libp2p` key type `KeyType_MLDSA44` (`algID = 0x01`) inside a custom security transport **`/znn/tls-pq/1.0.0`** binding the TLS 1.3 exporter key to the peer's `ML-DSA-44` host key (`CommitteeManifest` binds each active Pillar's `ML-DSA-44` transport `peer.ID` directly!). At `Spork #14` (`LegacyCryptoSunsetSpork`), classical `libp2p-noise` and `Ed25519` TLS fallback are disabled completely (`0` downgrade path).
+3. **Zero Consensus Trust in Transport Auth:** Even if a transport session were ever MITM'd, consensus safety and liveness **never** rely on `peer.ID`—every DAG vertex (`FN-DSA-512`), QC vote (`FN-DSA-512`), `WorkerBatchProto` (`ML-DSA-44`/`FN-DSA-512`), and `AccountBlock v2` carries its own independent domain-separated PQ signature!
 
 ```text
 /znn/dag/vertex/v2       // Direct 1-hop validator unicast ONLY (0 GossipSub forwarding! M01)

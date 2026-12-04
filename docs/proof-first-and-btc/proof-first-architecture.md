@@ -48,12 +48,14 @@ InternalHash(left, right) = EmptyHash                          if left == 0 and 
                             FIPS202_SHA3_256(left[32] || right[32]) otherwise
 ```
 
-### Complete End-to-End Trustless Light-Client Chain (`H13` Fix)
-`ZDC-ZP1-HR-001` (`H13`) noted that a `1.2 KB` `smt-v1` proof is only as trustless as the `Momentum.StateRoot` it opens against. **`ZNN-SPEC-PHASE1-v2` specifies the complete 3-link light-client chain (`ledger.getLightClientBundle`):**
+### Complete End-to-End Trustless Light-Client & Post-CRQC Bootstrap Chain (`H13` + `B11` Fix)
+Reconciling `ZDC-ZP1-HR-001 (H13)` and `ZDC-QS-DEEZ-HR-001 (B11 — Post-CRQC Genesis History Forgery)`, `ZNN-SPEC-PHASE1-v3` specifies both the **pre-CRQC classical history freeze** and the **3-link light-client chain (`ledger.getLightClientBundle`)**:
 
-1. **Link 1 — Genesis-to-Epoch `E` Committee Chain (`16.4 MB/yr` OR `90 KiB` STARK):**
-   * Every `EpochTerminalMomentum` (`Height mod 86,400 == 0`) commits `NextCommitteeHash = SHA3-256(CommitteeManifest(E + 1))` and carries an unpruned `EpochTerminalQC` (`>= 2,731 / 4,096` shares of `P_E`, `~44.8 KiB`).
-   * A mobile/browser wallet syncing from scratch verifies either `365 × 44.8 KiB = 16.4 MB/year` of `EpochTerminalQC` headers directly (`~215 ms` on 4 cores), OR **one `~90 KiB` (`92,160 B`) `WHIR-SHA3-v1` Epoch-Chain Transition STARK (`circuitId = 0x03`)** proving the entire multi-year `Genesis -> CommitteeManifest(E)` hash/signature chain in **`2.0 ms`**!
+0. **Link 0 — Pre-CRQC `SunsetAnchorCheckpoint` (`B11` Fix):**
+   * Phase 0 (`2021`) through Phase 1A headers were signed by classical `Ed25519` Pillar keys (`0` post-CRQC Shor resistance against long-range genesis fabrication).
+   * When `Spork #14` (`LegacyCryptoSunsetSpork`) activates **ahead of CRQC**, `SunsetAnchorCheckpoint = (H_sunset, MomentumHash_sunset, StateRoot_sunset, CommitteeHash_sunset)` is permanently pinned in node `common/params.go` **and** anchored in Bitcoin's `SHA-256d` PoW chain (`99-byte` checkpoints). Because `Momentum.PreviousHash` and `AccountBlock.Hash` are `256-bit` `SHA3-256` links, verifying `MomentumHash_sunset` freezes **100% of classical 2021–Phase 1A history** against post-CRQC forgery without re-signing a single historical block (`Gate ZP-Q25`)!
+1. **Link 1 — Post-Sunset Committee Chain (`16.4 MB/yr` OR `90 KiB` STARK):**
+   * From `CommitteeHash_sunset` (or Genesis pre-CRQC) forward, every `EpochTerminalMomentum` (`Height mod 86,400 == 0`) commits `NextCommitteeHash = SHA3-256(CommitteeManifest(E + 1))` and carries an unpruned PQ `EpochTerminalQC` (`>= 2,731 / 4,096` shares of `P_E`, `~44.8 KiB` = `16.4 MB/yr`), optionally compressed into **one `~90 KiB` `WHIR-SHA3-v1` Epoch-Chain STARK (`circuitId = 0x03`)**.
 2. **Link 2 — Epoch `E` to Target `Momentum v4` Header (`~45.2 KiB`):**
    * Verify `MomentumPQQC` (`>= 2,731 / 4,096` shares under `CommitteeManifest(E)`) over `qcMsg` binding `(ChainId, Epoch, Height, Momentum.Hash)`, authenticating `Momentum.StateRoot`.
 3. **Link 3 — `Momentum.StateRoot` to Account / Contract Key (`1.2 KB`):**

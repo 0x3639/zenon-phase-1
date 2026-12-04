@@ -1,47 +1,48 @@
 ---
 id: pq-signatures-and-pure-hash-starks
-title: NIST Post-Quantum Signatures & Pinned Pure-SHA3 WHIR STARKs (v2)
+title: NIST Post-Quantum Signatures (Go 1.27+) & Pure-SHA3 WHIR-SHA3-v1 STARKs (v3)
 sidebar_label: PQ Signatures & WHIR STARKs
 sidebar_position: 4
 ---
 
-# NIST Post-Quantum Signatures & Pinned Pure-`SHA3-256` `WHIR` STARKs (`v2`)
+# NIST Post-Quantum Signatures (`Go 1.27+`) & Pinned Pure-`SHA3-256` `WHIR-SHA3-v1` STARKs (`v3`)
 
-> **60-Second TL;DR:** Closing `ZDC-ZP1-HR-001` Findings **`M12`**, **`M10`**, **`M02`**, **`M03`**, and **`H02`**, **Zenon Phase 1 (`v2`)** pins exact toolchain, standard revisions, and proof-verifier boundaries:
-> - **`0x01` `ML-DSA-44` (FIPS 204):** Primary wallet default via **Go 1.27+** standard library `crypto/mldsa` (`#77626` `[E1]`, `CGO_ENABLED=0`).
-> - **`0x02` `FN-DSA-512` (Pinned Draft FIPS 206 + `c-fn-dsa` Vectors):** `666 B` signature verified via pure-integer NTT (`mod 12289`); `0.59 ms` ideal 4-core work for a 67-signer `MomentumPQQC` (`M03`).
-> - **`0x03` `SLH-DSA-SHAKE-128s` (FIPS 205) & `0x04` Dual-Tree `XMSS-SHAKE_22_256` (SP 800-208):** Pure-Keccak (`SHAKE256`) governance/cold-vault tier and `2 Hz` degraded emergency validator profile (`M04`).
-> - **`0x10` `WHIR-SHA3-v1` (Pure-`SHA3-256` FRI/WHIR STARK):** `<= 128 KiB` (`131,072 B`) single-proof ceiling inside a dedicated `256 KiB/s` `ProofWitness` lane (`H02`); **uses `FIPS-202 SHA3-256` at every Merkle & recursion layer** (no unproved algebraic inner hashes `M10`), gated by independent security audit & Pi 5 benchmarks (`ZP-Q18`).
-
----
-
-## 1. Byte-Exact Post-Quantum Signature Suite & Toolchain Pins (`M12`, `M04` Closed)
-
-| Scheme (`algID`) | Standard & Pinned Revision | Seed | Public Key (`PK`) | Signature (`Sig`) | 1st-Tx Wire (`PK+Sig`) | PK-Cached Repeat Wire | 1-Core Reference Verify |
-|---|---|:---:|---:|---:|---:|---:|---:|
-| `Ed25519` (`0x00`) | RFC 8032 *(Sunset in Phase 1E)* | `32 B` | `32 B` | `64 B` | `96 B` | `65 B` | `~35 µs` |
-| **`ML-DSA-44` (`0x01`)** | **Final NIST FIPS 204** (`Go 1.27+` `crypto/mldsa` `[E1]`) | **`32 B`** | **`1,312 B`** | **`2,420 B`** | **`3,734 B`** | **`2,421 B`** | **`~45 µs`** |
-| **`FN-DSA-512` (`0x02`)** | **Draft NIST FIPS 206 (`ipd-v1`)** + Pornin `fn-dsa` `v0.3` vectors | **`32–64 B`** | **`897 B`** | **`666 B`** | **`1,565 B`** | **`667 B`** | **`~35 µs`** |
-| **`SLH-DSA-SHAKE-128s` (`0x03`)** | **Final NIST FIPS 205** (`internal/crypto/keccak.go`) | **`48 B`** | **`32 B`** | **`7,856 B`** | **`7,890 B`** | **`7,857 B`** | **`~1,800 µs`** |
-| **`XMSS-SHAKE_22_256` (`0x04`)** | **Final NIST SP 800-208** *(Dual-key `2 Hz` emergency validator)* | `32 B` + `u32 idx` | `64 B` | `2,884 B` | `2,949 B` | `2,885 B` | `~480 µs` |
-| `Hybrid Ed+MLDSA44` (`0x81`) | RFC 8032 `AND` FIPS 204 *(Retired in Phase 1E `M09`)* | `64 B` | `1,344 B` | `2,484 B` | `3,830 B` | `2,485 B` | `~80 µs` |
-
-### Normative Conformance & Draft-Standard Governance (`M12` Fix)
-1. **Go Toolchain Floor (`Go 1.27+`):** Public `crypto/mldsa` was added in **Go 1.27** (`#77626` `[E1]`). Phase 1A pins `go 1.27.0+` in `go.mod` (`crypto/mldsa` + `crypto/mlkem` verified against NIST ACVP vectors).
-2. **`FN-DSA-512` Draft-to-Final Pinning:** Because NIST FIPS 206 (`FN-DSA`) transitioned through Initial Public Draft, `algID = 0x02` is pinned to frozen padded `666-byte` signature / `897-byte` public-key encodings and domain-prefix specification (`fn-dsa` `v0.3` byte-exact KATs across Go and Rust). If final FIPS 206 alters the domain-separation header byte prior to `Spork #10`, `algID = 0x02` adopts final FIPS 206 before mainnet activation; if altered post-activation, a versioned `algID = 0x05` is allocated cleanly without mutating `0x02`.
-3. **Normalized `MomentumPQQC` Verification Work (`M03` Fix):** At `~35 µs`/sig single-core, verifying a `67`-signature `FN-DSA-512` `MomentumPQQC` requires `67 * 35 µs = 2.345 ms` total CPU work, or **`0.59 ms` ideal 4-core wall-clock bound** (`~0.8–1.2 ms` target on physical Cortex-A76 Pi 5 under `ZP-Q13`).
+> **60-Second TL;DR (`ZNN-SPEC-PHASE1-v3`):** Reconciling `ZDC-ZP1-HR-001` and `ZDC-QS-DEEZ-HR-001` (`B01, B07, M04, M11, N01`), **Zenon Phase 1 `v3`** locks exact `Go 1.27.4`-verified APIs, `GOFIPS140` startup self-tests, witness vs. total-block compression ratios, and multiproof STARK byte derivations:
+> - **`0x01` `ML-DSA-44` (FIPS 204):** Primary wallet default via **`Go 1.27+`** `crypto/mldsa` (`mldsa.NewPublicKey(mldsa.MLDSA44(), rawPub)`, `GOFIPS140 != v1.0.0` KAT self-test `B01`).
+> - **`0x02` `FN-DSA-512` (Pinned `draft-FIPS-206` + `fn-dsa v0.3` KATs `M04`):** `666 B` signature verified via pure-integer NTT (`mod 12289`); `0.59 ms` ideal / `0.9–1.4 ms` realistic 4-core Pi 5 QC verify.
+> - **`0x03` `SLH-DSA-SHAKE-128s` (FIPS 205) & `0x04` Dual-Tree `XMSS-SHAKE_22_256` (SP 800-208):** Pure-Keccak governance/cold-vault tier and `2 Hz` (`2,884 B` sig) emergency validator profile.
+> - **`0x10` `WHIR-SHA3-v1` (Pure-`SHA3-256` STARK):** `41–60 KiB` analytical multiproof size (`<= 128 KiB = 131,072 B` single-proof hard cap inside `256 KiB/s` lane), `100%` `FIPS-202 SHA3-256` (`0` `Poseidon2` / `0` `BN254`).
 
 ---
 
-## 2. Consensus-Complete Pure-`SHA3-256` `WHIR` STARK Specification (`M10`, `H02`, `M02` Closed)
+## 1. Byte-Exact Post-Quantum Signature Suite & Caching Savings (`B01, M04, N01`)
 
-To eliminate `Zeno` `R1`'s quantum-broken `BN254` pairing wrapper (`PQ-03`) **without** relying on unverified custom parameters or inner algebraic hashes (`M10`), Phase 1 (`v2`) freezes the normative proof profile **`WHIR-SHA3-v1` (`proofAlgID = 0x10`)**:
+| Scheme (`algID`) | Standard & Pinned Revision | Seed | Public Key (`PK`) | Signature (`Sig`) | 1st-Reveal Witness (`PK+Sig`) | Cached Witness (`Sig`) | Witness Savings (`N01`) | Full-Block Savings (`306B` Base, `N01`) |
+|---|---|:---:|---:|---:|---:|---:|---:|---:|
+| `Ed25519` (`0x00`) | RFC 8032 *(Sunset in `1E`)* | `32 B` | `32 B` | `64 B` | `98 B` *(v2)* | `65 B` | `33.7%` | `8.2%` |
+| **`ML-DSA-44` (`0x01`)** | **Final FIPS 204** (`Go 1.27+` `crypto/mldsa`) | **`32 B`** | **`1,312 B`** | **`2,420 B`** | **`3,734 B`** | **`2,421 B`** | **`35.16%`** (`-1,313 B`) | **`32.50%`** (`4,040 -> 2,727 B`) |
+| **`FN-DSA-512` (`0x02`)** | **Draft FIPS 206** (`fn-dsa v0.3` KATs) | **`32–64 B`** | **`897 B`** | **`666 B`** | **`1,565 B`** | **`667 B`** | **`57.38%`** (`-898 B`) | **`48.00%`** (`1,871 -> 973 B`) |
+| **`SLH-DSA-128s` (`0x03`)** | **Final FIPS 205** (`SHAKE256`) | **`48 B`** | **`32 B`** | **`7,856 B`** | **`7,890 B`** | **`7,857 B`** | `0.42%` (`-33 B`) | `0.40%` (`8,196 -> 8,163 B`) |
+| **`XMSS-SHAKE_22` (`0x04`)** | **Final SP 800-208** *(Validator only)* | `32 B` | `64 B` | `2,884 B` | *(In manifest)* | `2,885 B` | — | — |
+| `Hybrid Ed+MLDSA44` (`0x81`) | RFC 8032 `AND` FIPS 204 *(Sunset in `1E`)* | `64 B` | `1,344 B` | `2,484 B` | `3,830 B` | `2,485 B` | `35.12%` (`-1,345 B`) | `32.52%` (`4,136 -> 2,791 B`) |
 
-| Parameter | Frozen `WHIR-SHA3-v1` Specification (`ZP-Q18` Target) |
-|---|---|
-| **Base & Extension Field** | `KoalaBear` (`p = 2^31 - 2^24 + 1`) with degree-`4` binomial extension `GF(p^4)` (`~124-bit` field challenge space, boosted via `2`-challenge repetition to `> 128-bit` soundness error). |
-| **Merkle & Sponge Hash (ALL Layers)** | **`FIPS-202 SHA3-256` / `Keccak-f[1600]` exclusively across inner guest recursion AND outer `WHIR` layers** (algebraic hashes such as `Poseidon2` are **excluded** from `0x10` so soundness never rests on algebraic Gröbner/interpolation conjectures `H05, M10`). |
-| **Fiat-Shamir & Grinding** | `SHAKE256("zenon-whir-fs:v1" \|\| be_u64(chainId) \|\| vkeyId[32] \|\| publicInputsDigest[32])` + `16-bit` proof-of-work grinding witness inside the transcript; QROM soundness reduction documented under `ZP-Q18`. |
-| **Hard Byte Envelope (`H02`, `M02`)** | **`MaxSingleProofWitnessBytes = 131,072` (`128.0 KiB`)**; **`MaxProofWitnessBytesPerMomentum = 262,144` (`256.0 KiB/s` = `2.097 Mbps`)**. Standard `90 KiB` (`92,160 B`) proof = **`0.737 Mbps` raw** at `1` proof/s (`M02`). |
-| **Versioned Verifier Registry** | Keyed by `(proofAlgID, vkeyId)` so proof-system upgrades (`0x11`, etc.) rotate cleanly under `MinRuntimeUpgradeDelay` without hard-coding a single vendor crate into consensus forever (`M10`). |
-| **Implementation Qualification (`ZP-Q18`)** | Mainnet activation requires pinned reference + Go/Rust verifier commits, independent cryptographic audit, `10,000+` valid/malformed cross-language vectors, and measured Pi 5 CPU/RSS benchmarks (projected `~1.5–4.0 ms` verify, treated as a **qualification target**, not an unmeasured guarantee). |
+*(Note `N01`: "1st-Reveal Witness" occurs on `Height == 1` for a fresh un-precommitted `0x02` account; accounts registered via `AuthRegistry` (`RotateKey`, `RescueWithPoKoS`, or `PrecommitKey`) omit `PublicKeyWire` even on their very first `v2` block!)*
+
+### Normative Toolchain & Draft-Standard Rules (`B01, M04`)
+1. **`Go 1.27+` `crypto/mldsa` & `GOFIPS140` Startup KAT (`B01` Verified):**
+   * `go.mod` pins `go 1.27.0+` (`golang/go#77626` `[E1]`).
+   * **Critical Go 1.27 Runtime Check:** In Go 1.27, `crypto/mldsa` returns an error if compiled/executed under legacy `GOFIPS140=v1.0.0` (requiring default `GOFIPS140=off` or `>=v1.26.0`). Therefore, `znnd` executes a mandatory deterministic `ML-DSA-44` sign/verify KAT at process startup and refuses to boot if `crypto/mldsa` is disabled!
+2. **Provisional `FN-DSA-512` (`0x02`) Governance (`M04`):**
+   * Because NIST FIPS 206 remains in draft development, `0x02` is explicitly marked **provisional** until final FIPS 206 publication and cross-client Go/Rust KAT qualification (`Gate G9`). Stored `0x02` `algID` semantics are immutable once activated on mainnet; any post-activation FIPS 206 wire delta allocates a fresh `algID = 0x05`.
+
+---
+
+## 2. Analytical Sizing & Qualification of `WHIR-SHA3-v1` (`B07, M10, M11`)
+
+Why did Anza's experimental `ed25519-pokos` prototype (`[A]` in `ZDC-QS-DEEZ-HR-001`) report `~400,848 B`, whereas `WHIR-SHA3-v1` targets `45–95 KiB` (`<= 128 KiB` cap)?
+* **Root Cause:** Anza's prototype emitted an **uncompressed single-stage inner STARK without an outer `WHIR` / high-blowup proximity-folding recursion stage**.
+* **Analytical Multiproof Byte Calculation (`SHA3-256` `32 B` Digests, `16-Bit` Grinding -> `112-Bit` Query Security):**
+  * **`WHIR` (`rate = 1/4`, `3` folding rounds at depths `[18, 14, 10]`, `~28` queries/round):** `~855` deduplicated multiproof sibling hashes (`26.7 KiB`) + `10.5 KiB` `GF(p^4)` evaluations + `4 KiB` headers = **`~41.2 KiB`**.
+  * **`Plonky3` Step-4 `FRI` (`rate = 1/8`, `38` queries across depths `[18, 14, 10, 6]`):** `~1,176` multiproof hashes (`36.8 KiB`) + `19.0 KiB` evaluations + `4 KiB` headers = **`~59.8 KiB`**.
+  * **Conservative `90 KiB` (`92,160 B`) Planning Figure & `128 KiB` (`131,072 B`) Hard Cap:** Leaves `2x–3x` headroom above analytical `WHIR` size while fitting cleanly inside `Momentum v4`'s `256 KiB/s` `ProofWitness` lane (`2.37M < 8.40M` plasma).
+* **Qualification Honesty (`B07, M11`):** All guest row counts (`~45k` target for `R_PoKoS`) and prove/verify latencies (`~0.75 s` laptop prove, `<= 2.5 ms` Pi 5 verify) are **projected engineering targets**, NOT claimed prior measurements—mainnet activation of `Spork #10` (`PoKoS`) and `Spork #12` (`Zeno`) is strictly gated on physical Raspberry Pi 5 + client benchmarks under **`Gate ZP-Q20`**.

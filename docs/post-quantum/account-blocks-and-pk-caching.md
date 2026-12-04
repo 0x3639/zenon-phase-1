@@ -1,28 +1,28 @@
 ---
 id: account-blocks-and-pk-caching
-title: AccountBlock v2, Equi-X Predicate, PK Hash Caching & Rolling Pruning
-sidebar_label: AccountBlock v2 & PK Caching
+title: AccountBlock v2, H_inc Sunset Enforcement, Context-Bound Preverify & PK Caching
+sidebar_label: AccountBlock v2 & H_inc Rules
 sidebar_position: 2
 ---
 
-# `AccountBlock v2`, `Equi-X` Predicate, `pubKeyHash` Caching & Rolling Pruning
+# `AccountBlock v2`, `H_inc` Sunset Enforcement, Context-Bound Preverify & PK Caching
 
-> **60-Second TL;DR (`ZNN-SPEC-PHASE1-v2`):** Activate `AccountBlock.Version = 2` under `PQAccountsSpork` (`Spork #10`) while keeping the **exact `306-byte` `AccountBlock.ComputeHash()` preimage** unchanged! Prefix `PublicKey` (tag 22) and `Signature` (tag 23) with a 1-byte `algID`, cap prunable `ProofWitness` (tag 24) at **`<= 131,072 B` (`128 KiB`, `H02` fix)**, enforce a two-stage **`Equi-X` (`[E5]`) client PoW predicate** where `Nonce[8]` is strictly `EquiXSalt[8]` (`H14` fix), pin only **`32-byte` `pubKeyHash` digests in RAM** (`B08` fix), and bound Sovereign Pi 5 NVMe usage to `<= 450 GB` via `30`-day rolling block retention + witness pruning.
+> **60-Second TL;DR (`ZNN-SPEC-PHASE1-v3`):** Activate `AccountBlock.Version = 2` under `PQAccountsSpork` (`Spork #10`) while keeping the **exact `306-byte` `AccountBlock.ComputeHash()` preimage** unchanged! Reconciling `ZDC-QS-DEEZ-HR-001` (`B02, B03, M01, M02, M12, N01`), `v3` (1) enforces `SporkBitLegacyCryptoSunset` (`Spork #14`) strictly at **`InclusionMomentumHeight` (`H_inc`)** so old `MomentumAcknowledged` references can never bypass classical curve sunset (`B02` fix), (2) binds the full `(GenesisHash, ResolvedAlgID, ResolvedPubKeyHash, RotationNonce, SunsetBit, WitnessDigest)` tuple inside Stage-2 `PreverifiedBlock` (`M01` fix), (3) enforces Stage-1 pre-allocation witness byte caps (`M02` fix), and (4) updates `accountBlockVerifier.producer()` (`account_block.go:1075`) across all three PK-resolution paths (`B03/B08`).
 
 ---
 
-## 1. Exact `306-Byte` `AccountBlock.ComputeHash()` Preimage & `Equi-X` Predicate (`H14` Fix)
+## 1. Exact `306-Byte` `AccountBlock.ComputeHash()` Preimage & `Equi-X` Predicate (`H14`)
 
-In `go-zenon-v1/internal/nom/account_block.go:124-166`, `AccountBlock.Hash` hashes a fixed `306-byte` stack buffer:
+*(Note `M12`: Setting `Version = 2` changes bytes `0..8` of the `306-byte` preimage for new `v2` blocks—preventing cross-version hash collisions—while historical `Version = 1` blocks keep their exact original hashes forever!)*
 
 ```text
-Bytes   0..8   : be_u64(Version)               // 1 -> 2 post-PQAccountsSpork
+Bytes   0..8   : be_u64(Version)               // 1 (legacy) or 2 (post-PQAccountsSpork)
 Bytes   8..16  : be_u64(ChainIdentifier)       // 1 on Alphanet
 Bytes  16..24  : be_u64(BlockType)             // 1..5
 Bytes  24..56  : PreviousHash[32]
 Bytes  56..64  : be_u64(Height)
 Bytes  64..104 : MomentumAcknowledged[40]      // Hash[32] || be_u64(Height)
-Bytes 104..124 : Address[20]
+Bytes 104..124 : Address[20]                   // Must be 0x00, 0x01 (embedded), or 0x02 (M12 allowlist!)
 Bytes 124..144 : ToAddress[20]
 Bytes 144..176 : Amount[32]
 Bytes 176..186 : TokenStandard[10]
@@ -34,76 +34,64 @@ Bytes 290..298 : be_u64(Difficulty)
 Bytes 298..306 : Nonce[8]                      // STRICTLY EquiXSalt[8] when Version >= 2 & Difficulty > 0!
 ```
 
-### Normative `Equi-X` (`[E5]`) Client PoW Verification (`Version >= 2`)
-
-`ZDC-ZP1-HR-001` (`H14`) identified two ambiguities in `v1`: a prose comment mentioning `SHA3-256(EquiXProof24)[0:8]` vs `EquiXSalt[8]`, and how a fixed `16-byte` `Equi-X` (`8` × `uint16`) solution encodes variable `Difficulty`. **`ZNN-SPEC-PHASE1-v2` locks the exact deterministic `Equi-X` specification (`tevador/equix` `[E5]`):**
-
-1. **`Nonce[8]` Definition:**
-   * If `Difficulty == 0`: `Nonce[8]` MUST be `[8]byte{0}` and `len(EquiXSolution) == 0` (`ErrABInvalidPoW` otherwise).
-   * If `Difficulty > 0`: `Nonce[8]` is strictly the client-chosen **`EquiXSalt[8]`** hashed at bytes `298..306` of `ComputeHash()`, and `len(EquiXSolution)` (`tag 25`) MUST equal **`16` bytes** (`8` little-endian `uint16` indices `(i_0, ..., i_7)`).
-2. **Context-Bound Challenge Seed (`C`):**
-   ```text
-   C = FIPS202_SHA3_256(
-         "zenon-equix:v2"        || // 14 ASCII bytes
-         be_u64(ChainIdentifier) || // 8 bytes
-         Address[20]             || // 20 bytes
-         PreviousHash[32]        || // 32 bytes
-         Nonce[8]                   // 8-byte EquiXSalt (total = 82 bytes)
-       )                            // 32-byte HashX program seed
-   ```
-   *(Binding `(ChainIdentifier, Address, PreviousHash)` prevents precomputing `Equi-X` puzzles across accounts or heights while allowing wallets to mine `PoW` before picking `MomentumAcknowledged`, matching Zenon's existing `GetPoWData` ergonomics!)*
-3. **Two-Stage `Equi-X` Solution & Variable `Difficulty` Check:**
-   * **Stage A (`HashX` + `Equi-X` Tree Check `[E5]`):** Compile the deterministic register/branch program `H_C = HashX_Compile(C)` (rejecting unusable programs per `[E5]`), verify canonical index tree ordering (`i_0 < i_1`, `i_2 < i_3`, ..., strict pairwise distinctness), and verify the three-layer 16-bit XOR/sum cancellation conditions of `Equi-X` over `H_C(i_0)..H_C(i_7)`. *(Each valid `Equi-X` solution represents `~2^16` expected `HashX` evaluations and verifies in `< 25 µs` with `O(1)` memory.)*
-   * **Stage B (Continuous Effort Target Check):** Compute
-     ```text
-     effortDigest = FIPS202_SHA3_256("zenon-equix-effort:v2" || C[32] || EquiXSolution[16])
-     effortWord64 = be_u64(effortDigest[0:8])
-     ```
-     Require exact unsigned 128-bit product **`uint128(effortWord64) * uint128(EffectiveEquiXTarget(Difficulty)) <= 2^64 - 1`**, where `EffectiveEquiXTarget(Difficulty) = max(1, Difficulty >> 16)` (accounting for the `2^16` work already embedded in each valid `Equi-X` solution).
-4. **Witness Binding of `ProofWitness` (`tag 24`):**
-   `ProofWitness` (`<= 131,072 B = 128 KiB`, `H02`) is allowed **only** on `Settlement.SubmitBatch` and `AuthRegistry.RescueWithPoKoS`. `block.Data` embeds `proofDigest = SHA3-256(ProofWitness)` (`32 B`), binding `ProofWitness` to `block.Hash` and `Signature` while keeping `ProofWitness` **100% prunable after finality**.
+* **Two-Stage `Equi-X` (`[E5]`) Verification (`Difficulty > 0` on `Version == 2`):**
+  1. `C = SHA3-256("zenon-equix:v2" || be_u64(ChainId) || Address[20] || PreviousHash[32] || Nonce[8])`.
+  2. `EquiXVerify(C, EquiXSolution[16]) == true` AND `uint128(be_u64(SHA3-256("zenon-equix-effort:v2" || C || EquiXSolution[16])[0:8])) * uint128(max(1, Difficulty >> 16)) <= 2^64 - 1`.
 
 ---
 
-## 2. Canonical `algID` Witness Wire Envelope (`Version == 2`)
+## 2. Era-Separated `InclusionMomentumHeight` (`H_inc`) Policy vs. `MomentumAcknowledged` (`B02` Fix)
+
+In `go-zenon-v1/internal/vm/verifier/momentum.go:415`, Phase 0 evaluates `sporkMaskAtHeight(blk.MomentumAcknowledged.Height)`. `ZDC-QS-DEEZ-HR-001` (`B02`) proved that if `LegacyCryptoSunsetSpork` (`Spork #14`) were evaluated at `blk.MomentumAcknowledged.Height`, an attacker with a CRQC could continue submitting `Ed25519`-signed blocks after `H_sunset` by referencing `MomentumAcknowledged.Height = H_sunset - 1` within the `1-hour` (`W_ack = 3,600`) recency window!
+
+**Normative `v3` Dual-Height Evaluation Law (`B02` Closed):**
+1. **Authentication & Sunset Policy (`Evaluated Strictly at InclusionMomentumHeight = H_inc`):**
+   * Whether `Version == 2` is permitted (`H_inc >= H_spork10`), which `ActiveKey` governs `block.Address` (`AuthRegistry` state committed prior to `H_inc`), and whether classical/hybrid suites `{Version == 1, algID == 0x00, algID == 0x81}` are forbidden (**`H_inc >= H_sunset`**) are **ALWAYS evaluated at the `Momentum.Height` (`H_inc`) including the block**—**NEVER at `block.MomentumAcknowledged.Height`**!
+   * During historical sync/replay of a canonical `Momentum` at `H_inc < H_sunset`, the verifier evaluates `H_inc < H_sunset` and validates historical `Ed25519` blocks under their original inclusion-era rules; for any block included at `H_inc >= H_sunset` (or checked in mempool once `tipHeight + 1 >= H_sunset`), `Version == 1`, `0x00`, and `0x81` fail immediately with `ErrABLegacyCryptoDisabled`.
+2. **Data-Payload Plasma & Recency (`MomentumAcknowledged` Preserved Where Safe):**
+   * `IsCanonical(block.MomentumAcknowledged)`, `VirtualAge(H_inc, H_ack) <= W_ack`, and `Sequencer` `frontConfHeight <= H_ack` (`account_block.go:1000`) retain Zenon's source-native rules unchanged.
+
+---
+
+## 3. Stage-1 Hard Bounds (`M02`), Context-Bound `PreverifiedBlock` (`M01`) & `producer()` (`B03/B08`)
+
+### 3.1 Stage-1 Pre-Allocation Wire Admission (`M02` Fix)
+Before allocating `PreverifiedBlock` or invoking any cryptographic verifier, P2P / RPC decoders enforce exact per-`algID` byte ceilings:
+* `len(PublicKeyWire) in {0, 33, 898, 1313, 1345}` (matched exact to `PublicKeyWire[0]` when non-empty).
+* `len(SignatureWire) in {65, 667, 2421, 2485, 7857}` (matched exact to `SignatureWire[0]`).
+* `len(ProofWitness) == 0` unless `ToAddress in {SettlementContract, AuthRegistryContract}` AND `len(ProofWitness) <= 131,072` (`128 KiB`).
+* `len(EquiXSolution) in {0, 16}`.
+* Peers delivering malformed witness lengths or failing Stage-2 signature/STARK checks accrue immediate per-peer `InvalidWitnessPenalty` points in `internal/protocol/budget.go` before touching VM state.
+
+### 3.2 Full-Context `PreverifiedBlock` Keying (`M01` Fix)
+Updating `go-zenon-v1/internal/vm/verifier/account_block.go:85`, a cached Stage-2 `PreverifiedBlock` verdict (`SigOK == true`) is valid at Stage-3 admission in `Momentum H_inc` **if and only if** every field of the 8-tuple below matches the canonical state committed at `H_inc - 1`:
 
 ```text
-PublicKeyWire := []byte{}                       // Omitted when cached in AccountStore[0x09] or AuthRegistry!
-              OR [algID] || RawPublicKeyBytes
-
-SignatureWire := [algID] || RawSignatureBytes
+PreverifyAuthTuple := (
+  GenesisMomentumHash[32],
+  ChainIdentifier,
+  block.Hash[32],
+  ResolvedAlgID,                 // 0x01, 0x02, 0x03 (or 0x00, 0x81 pre-sunset)
+  ResolvedPubKeyHash[32],        // SHA3-256(ActivePublicKeyWire) at H_inc - 1
+  AuthRotationNonce,             // authState.rotationNonce at H_inc - 1
+  IsLegacySunsetActive(H_inc),   // H_inc >= H_sunset
+  SHA3_256(PublicKeyWire || SignatureWire || ProofWitness || EquiXSolution)[32]
+)
 ```
 
-| `algID` | Constant | `len(PublicKeyWire)` (When Present) | `len(SignatureWire)` (Required on User Blocks) | Domain-Separated Signing Context |
-|:---:|---|---:|---:|---|
-| `0x00` | `AlgEd25519` *(pre-sunset only)* | `33 B` *(or `32 B` in `v1`)* | `65 B` *(or `64 B` in `v1`)* | `block.Hash[:]` (`32 B`) |
-| **`0x01`** | **`AlgMLDSA44`** | **`1,313 B`** | **`2,421 B`** | `block.Hash[:]` with FIPS 204 `ctx = "zenon-ab:v2"` |
-| **`0x02`** | **`AlgFNDSA512`** | **`898 B`** | **`667 B`** | `"zenon-ab:v2" \|\| block.Hash[:]` |
-| **`0x03`** | **`AlgSLHDSA128s`** | **`33 B`** | **`7,857 B`** | `block.Hash[:]` with FIPS 205 `ctx = "zenon-ab:v2"` |
-| `0x81` | `AlgHybridEdMLDSA44` *(pre-sunset `M09`)* | `1,345 B` | `2,485 B` | Both `Ed25519` AND `ML-DSA-44` (`ctx = "zenon-ab:v2"`) MUST verify |
+If an account rotates keys, reorgs, or crosses `H_sunset` while a block sits in mempool, `PreverifyAuthTuple` mismatches and forces deterministic re-evaluation (`0` stale-cache bypasses, `0` ABA key-reuse bugs).
 
-Any malformed length or failed signature MUST return `vmerr.ErrABSignatureInvalid` (never panicking and never returning `ErrVerifierInternal`).
-
----
-
-## 3. Public-Key Caching (`AccountStore[0x09]`) & `32B` `HotStateCache` Pinning (`B08` Fix)
-
-Each user `AccountStore` (`internal/chain/account_store.go`) adds sub-key `PrefixAccountPubKey = [0x09]` storing `PublicKeyWire` (`[algID] || RawPublicKeyBytes`) on NVMe, while the in-RAM 256-shard `HotStateCache` pins **only the `32-byte` `pubKeyHash = SHA3-256(PublicKeyWire)`** (`<= 320 MB` RAM for `10M` accounts, reading full `PublicKeyWire` via Pebble's bounded LRU block cache):
-
-1. **Resolution Precedence at `InclusionMomentumHeight` (`H_inc`):**
-   * **Path A (`AuthRegistry` `activeRecord` Present):** Resolve `ActiveKey = authState.activePublicKey`; require `len(block.PublicKey) == 0` (`ErrABPublicKeyMustBeCached` otherwise).
-   * **Path B (`AccountStore[0x09]` Populated):** Resolve `ActiveKey = AccountStore[0x09]`; require `len(block.PublicKey) == 0`.
-   * **Path C (`First v2 Block` — Uncached):** Require `len(block.PublicKey) > 0`, verify `block.Address == DeriveAddress(block.PublicKey)`, verify `SignatureWire`, and persist `block.PublicKey` to `AccountStore[0x09]` inside the block's `storage.Patch`. *(First `UserReceive` creating a brand-new `AccountStore` enforces `MinNewAccountReserve` of `1 ZNN` or `10 QSR` to prevent zero-cost state-bloat Sybils `B08`.)*
-2. **Peer-Quarantine Safety (`wrapIfBodyTampered`):**
-   Update `internal/vm/verifier/momentum.go:331` so any uncommitted tampering of `PublicKey`, `Signature`, `ProofWitness`, or `EquiXSolution` inside a `DetailedMomentum` whose `blk.Header() == m.Content[i]` wraps as `vmerr.UncommittedBodyError`.
+### 3.3 Updated `accountBlockVerifier.producer()` Resolution (`account_block.go:1075`, `B03/B08` Fix)
+1. **Path A (`AuthRegistry` `activeRecord` Present — covers rotated `0x00`, `PoKoS`-rescued `0x00`, `PrecommitKey` `0x02`, and rotated `0x02`):**
+   * Require `len(block.PublicKey) == 0` (`ErrABPublicKeyMustBeCached`), resolve `ActiveKey = authState.activePublicKey`, and **skip `PubKeyToAddress` check** (since `AuthRegistry` already verified ownership/PoKoS at registration!).
+2. **Path B (`AccountStore[0x09]` Populated — repeat blocks on unrotated `0x02` or `v2`-cached `0x00`):**
+   * Require `len(block.PublicKey) == 0` and resolve `ActiveKey = AccountStore[0x09]`.
+3. **Path C (`First v2 Reveal` — uncached & un-registered in `AuthRegistry`):**
+   * Require `len(block.PublicKey) > 0`; if `block.Address[0] == 0x02`, assert `DerivePQAddress(block.PublicKey) == block.Address`; if `block.Address[0] == 0x00` (pre-sunset only!), assert `PubKeyToAddress(block.PublicKey[1:]) == block.Address`; persist `block.PublicKey` to `AccountStore[0x09]` (and for `0x00` blocks of any version, persist `legacyEd25519PK[32]` on first reveal to bind future `R_PoKoS` proofs `B06`!).
 
 ---
 
-## 4. Sovereign Pi 5 Rolling Retention & Witness Pruning (`<= 450 GB` NVMe `B08` Fix)
+## 4. Exact Witness vs. Block Savings (`N01`) & Rolling Sovereign Retention (`B08`)
 
-Because `PublicKey` (`tag 22`), `Signature` (`tag 23`), `ProofWitness` (`tag 24`), and `EquiXSolution` (`tag 25`) are **never** folded into `AccountBlock.ComputeHash()`, `Momentum.ChangesHash`, or `smt-v1` `Momentum.StateRoot`:
-* **Sovereign Raspberry Pi 5 Pillars (`WitnessArchive: false` default):**
-  1. Compact witness tags `22..25` after `14` epochs (`1,209,600` `1s` Momentums).
-  2. Compact intermediate `1 Hz` `MomentumPQQC`s older than `14` days into daily `EpochTerminalQC`s (`16.4 MB/yr` permanent).
-  3. Retain a `30`-day rolling window of historical native `AccountBlock` bodies (`<= 250 GB`) alongside 100% of the live `smt-v1` state tree and full `Momentum` header chain—keeping total Sovereign Pi 5 NVMe usage **`<= 450 GB`** on a `1 TB` drive indefinitely!
-* **Provisioned Archival Sentinels (`WitnessArchive: true`):** Retain 100% of historical `AccountBlock` bodies, PQ signatures, and STARK proofs inside erasure-coded `ManifestV1` archive segments (`2D AVID`, `H08`).
+* **Key-Omission Byte Savings (`N01`):** Caching `PublicKeyWire` saves `1,313 B` on `ML-DSA-44` (**`35.16%` of witness**, **`32.50%` of full `4,040 B` block**) and `898 B` on `FN-DSA-512` (**`57.38%` of witness**, **`48.00%` of full `1,871 B` block**).
+* **Sovereign Pi 5 Retention (`B08` + `B11`):** Witness compaction (`> 14` days) and `30`-day rolling native block retention (`<= 450 GB` on `1 TB` NVMe) run strictly behind finalized `EpochTerminalQC`s and `SunsetAnchorCheckpoint` (`B11`), while `WitnessArchive: true` Sentinels retain 100% of historical witnesses in `ManifestV1` coded segments.

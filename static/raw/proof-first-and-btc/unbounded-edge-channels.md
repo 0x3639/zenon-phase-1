@@ -50,12 +50,12 @@ On Zenon Phase 1, feeless `QSR` Plasma + mandatory `10%` `D0` Pillar bypass + as
 ### 2.2 PQ Signature Locks (`SigLock`) vs. Multi-Hop Atomic `HTLC`s (`B07` Fix)
 `ZDC-ZP1-HR-001` (`B07`) correctly noted that hashing a PQ public key (`SHA3-256(pk)`) does **not** yield homomorphic scalar adaptor tweaks (`[k]G + [t]G`) for correlation-free multi-hop PTLCs. **`ZNN-SPEC-PHASE1-v2` enforces crystal-clear separation:**
 
-1. **Normative Multi-Hop Atomic Routing (`SHA-256` / `SHA3-256` `HTLC`s):**
-   * Both on-chain `HtlcContract` and in-channel `ChannelHTLCLeaf`s use `32-byte` hashlocks `H = SHA-256(r)` (`128-bit` Grover security, **100% compatible with Bitcoin Lightning `BOLT-11` today**).
-   * *(Optional Unlinkable PQ Multi-Hop Privacy:* Routers wanting correlation-free hops without elliptic adaptors use `H_i = SHA-256(r || hopSalt_i)` paired with a tiny off-chain `WHIR-SHA3-v1` `ZK-HTLC` relation proving `H_1` and `H_2` share `r`.)
-2. **Conditional Single-Hop Escrow (`PtlcContract` Types `3` & `4` Renamed to `SigLock`, `B07` Fix):**
-   * Types `3` (`SigLockMLDSA44`) and `4` (`SigLockFNDSA512`) are **recipient-bound PQ Signature Locks** (single-hop oracle/notary/escrow release, never marketed as multi-hop adaptor PTLCs).
-   * **Anti-Griefing Redeem Transcript (`B07`):** Redeeming `lockId` requires `sig` under `pk` over the exact `60-byte` digest **`SHA3-256("zenon-siglock-redeem:v2" || be_u64(ChainId) || lockId[32] || recipientAddress[20])`**, preventing mempool front-runners from substituting `recipientAddress`!
+1. **Normative Multi-Hop Atomic Routing (`SHA-256` / `SHA3-256` `HTLC`s, `M10` Entropy Rule):**
+   * Both on-chain `HtlcContract` and in-channel `ChannelHTLCLeaf`s use `32-byte` hashlocks `H = SHA-256(r)` where `r` **MUST be sampled from a `256-bit` CSPRNG** (`crypto/rand`, never user-chosen passphrases `M10`), preserving `128-bit` Grover security and `1:1` Bitcoin Lightning `BOLT-11` compatibility.
+   * *(Optional Unlinkable PQ Multi-Hop Privacy:* Routers wanting correlation-free hops without elliptic adaptors use `H_i = SHA-256(r || hopSalt_i)` paired with an off-chain `WHIR-SHA3-v1` `ZK-HTLC` proof.)
+2. **Conditional Single-Hop Escrow (`PtlcContract` Types `3` & `4` Renamed to `SigLock`, `B07` + `B12` Drain):**
+   * Types `3` (`SigLockMLDSA44`) and `4` (`SigLockFNDSA512`) are **recipient-bound PQ Signature Locks** (single-hop escrow, not scalar adaptors). Classical `{0, 1, 2}` types undergo a zero-stranded-funds two-step drain before `Spork #14` (`B12` — see [PoKoS & Sunset §4](/docs/post-quantum/ed25519-pokos-seed-rescue)).
+   * **Anti-Griefing Redeem Transcript (`B07`):** Redeeming `lockId` requires `sig` under `pk` over **`SHA3-256("zenon-siglock-redeem:v2" || be_u64(ChainId) || GenesisHash[32] || lockId[32] || recipientAddress[20])`** (`92 B`).
 
 ---
 

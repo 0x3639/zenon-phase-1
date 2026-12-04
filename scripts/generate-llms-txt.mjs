@@ -17,9 +17,9 @@ const ORDERED_DOCS = [
   {
     relPath: 'intro.md',
     slug: 'docs/intro',
-    title: 'Zenon Phase 1: Master Executive Overview (ZNN-SPEC-PHASE1-v2)',
+    title: 'Zenon Phase 1: Master Executive Overview (ZNN-SPEC-PHASE1-v3)',
     summary:
-      'Unified v2 executive architecture across Proof-First State & Zeno Execution (WHIR-SHA3-v1), Asynchronous PQ Meta-DAG Consensus (M=4,096 + Pipelined GF(2^256) AVSS), Post-Quantum Accounts (Go 1.27+ + H_inc+1 + PoKoS), Bitcoin L2 (d_btc), and Unbounded Edge d_channels (#15).',
+      'Unified v3 executive architecture across Proof-First State & Zeno Execution (WHIR-SHA3-v1), Asynchronous PQ Meta-DAG Consensus (M=4,096 + Pipelined GF(2^256) AVSS), Post-Quantum Accounts (Go 1.27+ + H_inc Sunset + pubKey_A-bound PoKoS), Bitcoin L2 (d_btc), and Unbounded Edge d_channels (#15).',
   },
   {
     relPath: 'research/whitepaper-vs-mainnet.md',
@@ -185,23 +185,30 @@ const ORDERED_DOCS = [
   {
     relPath: 'reviews/iteration-changelog.md',
     slug: 'docs/reviews/iteration-changelog',
-    title: 'Iterative Hostile Reviews & Specification Changelog (v0 → v2)',
+    title: 'Iterative Hostile Reviews & Specification Changelog (v0 → v3)',
     summary:
-      'Iteration-by-iteration architectural diff tracking Momentum-Mahi v4 -> Momentum-Mahi v5 -> Zenon Phase 1 v1 (4f8e3c7) -> Zenon Phase 1 v2.',
+      'Iteration-by-iteration architectural diff tracking Momentum-Mahi v4 -> v5 -> Zenon Phase 1 v1 (4f8e3c7) -> v2 (cee69c0) -> v3.',
   },
   {
     relPath: 'reviews/round-1-mm4-hr-001.md',
     slug: 'docs/reviews/round-1-mm4-hr-001',
     title: 'Round 1 Hostile Review Record: MM4-HR-001 (31 IDs), ZDC-MM-ER-01 & Cross-Stack PQ-01–10',
     summary:
-      'Complete Round 1 audit ledger (41 IDs) updated with 6-state closure vectors and v2 cross-references.',
+      'Complete Round 1 audit ledger (41 IDs) updated with 6-state closure vectors and v3 cross-references.',
   },
   {
     relPath: 'reviews/round-2-zp1-hr-001-maintainer-response.md',
     slug: 'docs/reviews/round-2-zp1-hr-001-maintainer-response',
     title: 'Round 2 Maintainer Response: ZDC-ZP1-HR-001 Complete 37/37 Disposition Ledger (v1 → v2)',
     summary:
-      'Point-by-point 7-column maintainer disposition for all 37 findings (10 Blocking, 18 High, 9 Medium) in ZDC-ZP1-HR-001 plus reproducible Python v2 verification suite.',
+      'Point-by-point 7-column maintainer disposition for all 37 findings in ZDC-ZP1-HR-001 plus reproducible Python v2 verification suite.',
+  },
+  {
+    relPath: 'reviews/round-3-deez-pq-hr-001-maintainer-response.md',
+    slug: 'docs/reviews/round-3-deez-pq-hr-001-maintainer-response',
+    title: 'Round 3 Independent Verification & Response: ZDC-QS-DEEZ-HR-001 (26/26 Findings + Source Audit)',
+    summary:
+      'Independent source-code and cryptographic verification of all 26 findings in ZDC-QS-DEEZ-HR-001 (12 accepted + 3 self-caught fixes, 4 technical corrections, 10 stale-target mappings) plus v3 Python checks.',
   },
 ];
 
@@ -226,14 +233,15 @@ function cleanMarkdownForFullCorpus(raw) {
 fs.mkdirSync(rawDocsOutDir, {recursive: true});
 
 const llmsLines = [
-  '# Zenon Phase 1 (ZNN-SPEC-PHASE1-v2): Proof-First Architecture, Asynchronous PQ Meta-DAG Consensus, Post-Quantum Cryptography & Bitcoin L2',
+  '# Zenon Phase 1 (ZNN-SPEC-PHASE1-v3): Proof-First Architecture, Asynchronous PQ Meta-DAG Consensus, Post-Quantum Cryptography & Bitcoin L2',
   '',
-  '> Unified v2 master specification, iterative hostile-review ledger (`78` findings tracked across Rounds 1 & 2), and AI coding agent blueprint (`0x3639/go-zenon-v1` on `Go 1.27+`, `zenon-rs`, `syrius`, `zeno-stf`) uniting `Mahi-Mahi` (`M=4,096` shares + pipelined `GF(2^256)` `RLC` `AVSS` Common Coin), `Zeno` Proof-First execution (`smt-v1` + pure-`SHA3` `WHIR-SHA3-v1` STARKs `<= 128 KiB`), NIST Post-Quantum Cryptography (`ML-DSA-44`, `FN-DSA-512`, `SLH-DSA-SHAKE-128s`, `AuthRegistry #14` `H_inc+1`, Day-1 `Ed25519-PoKoS`), Trust-Minimized Bitcoin L2 (`d_btc`), and Unbounded Edge `d_channels` (`ChannelContract #15`).',
+  '> Unified v3 master specification, iterative hostile-review ledger (`104` findings tracked across Rounds 1, 2 & 3), and AI coding agent blueprint (`0x3639/go-zenon-v1` on `Go 1.27+`, `zenon-rs`, `syrius`, `zeno-stf`) uniting `Mahi-Mahi` (`M=4,096` shares + pipelined `GF(2^256)` `RLC` `AVSS` Common Coin), `Zeno` Proof-First execution (`smt-v1` + pure-`SHA3` `WHIR-SHA3-v1` STARKs `<= 128 KiB`), NIST Post-Quantum Cryptography (`ML-DSA-44`, `FN-DSA-512`, `SLH-DSA-SHAKE-128s`, `0x02` `z1q{2,f,g,t}`, `AuthRegistry #14` `H_inc+1` + `179B` PoP, `pubKey_A`-bound `Ed25519-PoKoS`, `SunsetAnchorCheckpoint`), Trust-Minimized Bitcoin L2 (`d_btc`), and Unbounded Edge `d_channels` (`ChannelContract #15`).',
   '',
   '## Single-File Complete Corpus & Hostile Review Archives',
   '',
-  `- [Complete v2 Specification & Audit Ledgers (llms-full.txt)](${FULL_BASE}llms-full.txt): Single concatenated plain-Markdown bundle containing all ${ORDERED_DOCS.length} normative v2 chapters & review ledgers.`,
+  `- [Complete v3 Specification & Audit Ledgers (llms-full.txt)](${FULL_BASE}llms-full.txt): Single concatenated plain-Markdown bundle containing all ${ORDERED_DOCS.length} normative v3 chapters & review ledgers.`,
   `- [Archived Verbatim Round-2 Hostile Review (ZDC-ZP1-HR-001 v1.0)](${FULL_BASE}reviews/ZDC-ZP1-HR-001_Consolidated_Hostile_Review_v1.0.md): Unmodified ChatGPT + Neon review against v1 commit 4f8e3c7.`,
+  `- [Archived Verbatim Round-3 Hostile Review (ZDC-QS-DEEZ-HR-001 v0.1)](${FULL_BASE}reviews/ZDC-QS-DEEZ-HR-001_Post_Quantum_Hostile_Review_v0.1.md): Unmodified TminusZ DeeZ PQ review.`,
   '- Master Repository: https://github.com/0x3639/zenon-phase-1',
   '- Target Go 1.27+ Node: https://github.com/0x3639/go-zenon-v1',
   '',
@@ -242,16 +250,16 @@ const llmsLines = [
 ];
 
 const fullSections = [
-  '# ZENON PHASE 1 (ZNN-SPEC-PHASE1-v2) — COMPLETE MASTER SPECIFICATION, CHANGELOG & GO 1.27+ BLUEPRINT',
+  '# ZENON PHASE 1 (ZNN-SPEC-PHASE1-v3) — COMPLETE MASTER SPECIFICATION, CHANGELOG & GO 1.27+ BLUEPRINT',
   '',
   'Repository: https://github.com/0x3639/zenon-phase-1',
   `Live Documentation Portal: ${FULL_BASE}`,
   'Target Node Codebase: https://github.com/0x3639/go-zenon-v1 (Go 1.27+)',
-  'Supersedes: ZNN-SPEC-PHASE1-v1 (commit 4f8e3c7cae01bfe549f89a32b2a4dc82f690b628)',
+  'Supersedes: ZNN-SPEC-PHASE1-v2 (cee69c0) and ZNN-SPEC-PHASE1-v1 (4f8e3c7)',
   '',
-  `This single-file Markdown corpus contains all ${ORDERED_DOCS.length} normative v2 chapters and iterative hostile-review`,
-  'ledgers of Zenon Phase 1, resolving 41 Round-1 findings (ZDC-FRONTIER-MM4-HR-001 + ZDC-MM-ER-01 + PQ-01..10)',
-  'and all 37 Round-2 findings from ZDC-ZP1-HR-001 (B01..B09, H09, H01..H16, M01..M12).',
+  `This single-file Markdown corpus contains all ${ORDERED_DOCS.length} normative v3 chapters and iterative hostile-review`,
+  'ledgers of Zenon Phase 1, tracking 104 findings across Round 1 (MM4-HR-001 + ER-01 + PQ-01..10),',
+  'Round 2 (ZDC-ZP1-HR-001 37/37), and Round 3 (ZDC-QS-DEEZ-HR-001 26/26 + independent source verification).',
   '',
 ];
 
@@ -283,13 +291,17 @@ for (let i = 0; i < ORDERED_DOCS.length; i++) {
   );
 }
 
-// Also copy verbatim archive doc to raw/reviews/ for direct download parity
-const archiveRel = 'reviews/archive-zdc-zp1-hr-001-verbatim.md';
-const archiveSrc = path.join(docsDir, archiveRel);
-if (fs.existsSync(archiveSrc)) {
-  const archiveDest = path.join(rawDocsOutDir, archiveRel);
-  fs.mkdirSync(path.dirname(archiveDest), {recursive: true});
-  fs.writeFileSync(archiveDest, fs.readFileSync(archiveSrc, 'utf8'), 'utf8');
+// Also copy verbatim archive docs to raw/reviews/ for direct download parity
+for (const archiveRel of [
+  'reviews/archive-zdc-zp1-hr-001-verbatim.md',
+  'reviews/archive-zdc-qs-deez-hr-001-verbatim.md',
+]) {
+  const archiveSrc = path.join(docsDir, archiveRel);
+  if (fs.existsSync(archiveSrc)) {
+    const archiveDest = path.join(rawDocsOutDir, archiveRel);
+    fs.mkdirSync(path.dirname(archiveDest), {recursive: true});
+    fs.writeFileSync(archiveDest, fs.readFileSync(archiveSrc, 'utf8'), 'utf8');
+  }
 }
 
 llmsLines.push(

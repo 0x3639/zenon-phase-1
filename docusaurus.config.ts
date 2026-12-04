@@ -6,7 +6,7 @@ const siteUrl = process.env.DOCUSAURUS_URL ?? 'https://0x3639.com';
 const baseUrl = process.env.DOCUSAURUS_BASE_URL ?? '/zenon-phase-1/';
 
 const config: Config = {
-  title: 'Zenon Phase 1 · ZNN-SPEC-PHASE1-v2',
+  title: 'Zenon Phase 1 · ZNN-SPEC-PHASE1-v3',
   tagline:
     'Unified Master Specification for Zenon Network of Momentum (v2): Proof-First Architecture (Zeno + Pure-SHA3 WHIR STARKs), Asynchronous PQ Meta-DAG Consensus (Mahi-Mahi M=4,096 + Pipelined AVSS), Post-Quantum Cryptography (Go 1.27+ FIPS 204/205/206 + PoKoS), Bitcoin L2 (d_btc), and Unbounded Edge Channels (d_channels).',
   favicon: 'img/favicon.svg',
@@ -66,7 +66,7 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'zenon-phase-1 (v2)',
+      title: 'zenon-phase-1 (v3)',
       logo: {
         alt: 'zenon-phase-1 mark',
         src: 'img/logo.svg',
@@ -102,7 +102,7 @@ const config: Config = {
         },
         {
           to: '/docs/reviews/iteration-changelog',
-          label: 'Hostile Reviews (v0→v2)',
+          label: 'Hostile Reviews (v0→v3)',
           position: 'left',
         },
         {
@@ -143,11 +143,11 @@ const config: Config = {
         {
           title: 'Iterative Hostile Reviews & LLM',
           items: [
-            {label: 'Iteration Changelog (v0 → v2)', to: '/docs/reviews/iteration-changelog'},
-            {label: 'Round 1 Ledger (MM4 + PQ-01–10)', to: '/docs/reviews/round-1-mm4-hr-001'},
+            {label: 'Iteration Changelog (v0 → v3)', to: '/docs/reviews/iteration-changelog'},
             {label: 'Round 2 Response (ZDC-ZP1-HR-001 37/37)', to: '/docs/reviews/round-2-zp1-hr-001-maintainer-response'},
+            {label: 'Round 3 Response (ZDC-QS-DEEZ-HR-001 26/26)', to: '/docs/reviews/round-3-deez-pq-hr-001-maintainer-response'},
             {label: 'llms.txt (Agent Index)', href: 'pathname:///llms.txt'},
-            {label: 'llms-full.txt (Complete v2 Spec)', href: 'pathname:///llms-full.txt'},
+            {label: 'llms-full.txt (Complete v3 Spec)', href: 'pathname:///llms-full.txt'},
           ],
         },
         {
@@ -162,7 +162,7 @@ const config: Config = {
         },
       ],
       copyright:
-        'zenon-phase-1 · ZNN-SPEC-PHASE1-v2 · Unified Proof-First, Asynchronous PQ Meta-DAG & Bitcoin L2 Architecture for the Zenon Network of Momentum',
+        'zenon-phase-1 · ZNN-SPEC-PHASE1-v3 · Unified Proof-First, Asynchronous PQ Meta-DAG & Bitcoin L2 Architecture for the Zenon Network of Momentum',
     },
     prism: {
       theme: prismThemes.github,
