@@ -1,0 +1,182 @@
+import {themes as prismThemes} from 'prism-react-renderer';
+import type {Config} from '@docusaurus/types';
+import type * as Preset from '@docusaurus/preset-classic';
+
+const siteUrl = process.env.DOCUSAURUS_URL ?? 'https://0x3639.com';
+const baseUrl = process.env.DOCUSAURUS_BASE_URL ?? '/zenon-phase-2/';
+
+const config: Config = {
+  title: 'Zenon Phase 2 · ZNN-SPEC-PHASE2-v1',
+  tagline:
+    'Unified Master Specification for Zenon Network of Momentum: Proof-First Architecture (Zeno + Pure-Hash STARKs), Asynchronous PQ Meta-DAG Consensus (Momentum-Mahi), Post-Quantum Cryptography (FIPS 204/205/206 + PoKoS), Bitcoin L2 (d_btc), and Unbounded Edge Channels.',
+  favicon: 'img/favicon.svg',
+
+  url: siteUrl,
+  baseUrl,
+
+  organizationName: '0x3639',
+  projectName: 'zenon-phase-2',
+
+  onBrokenLinks: 'throw',
+  onBrokenAnchors: 'warn',
+
+  markdown: {
+    mermaid: true,
+    hooks: {
+      onBrokenMarkdownLinks: 'throw',
+    },
+  },
+
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en'],
+  },
+
+  stylesheets: [
+    {
+      href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap',
+      type: 'text/css',
+    },
+  ],
+
+  themes: ['@docusaurus/theme-mermaid'],
+
+  presets: [
+    [
+      'classic',
+      {
+        docs: {
+          sidebarPath: './sidebars.ts',
+          editUrl: 'https://github.com/0x3639/zenon-phase-2/tree/main/',
+          showLastUpdateAuthor: false,
+          showLastUpdateTime: false,
+        },
+        blog: false,
+        theme: {
+          customCss: './src/css/custom.css',
+        },
+      } satisfies Preset.Options,
+    ],
+  ],
+
+  themeConfig: {
+    colorMode: {
+      defaultMode: 'dark',
+      disableSwitch: false,
+      respectPrefersColorScheme: true,
+    },
+    navbar: {
+      title: 'zenon-phase-2',
+      logo: {
+        alt: 'zenon-phase-2 mark',
+        src: 'img/logo.svg',
+        width: 28,
+        height: 28,
+      },
+      items: [
+        {
+          type: 'docSidebar',
+          sidebarId: 'docsSidebar',
+          position: 'left',
+          label: 'Overview',
+        },
+        {
+          to: '/docs/post-quantum/addresses-and-key-derivation',
+          label: 'Post-Quantum',
+          position: 'left',
+        },
+        {
+          to: '/docs/consensus/uncertified-meta-dag',
+          label: 'PQ Meta-DAG',
+          position: 'left',
+        },
+        {
+          to: '/docs/proof-first-and-btc/proof-first-architecture',
+          label: 'Proof-First & BTC',
+          position: 'left',
+        },
+        {
+          to: '/docs/roadmap/master-five-stage-roadmap',
+          label: '5-Stage Roadmap',
+          position: 'left',
+        },
+        {
+          to: '/docs/roadmap/audit-disposition-ledgers',
+          label: '41-Item Audit',
+          position: 'left',
+        },
+        {
+          href: 'pathname:///llms-full.txt',
+          label: 'llms-full.txt',
+          position: 'right',
+        },
+        {
+          href: 'https://github.com/0x3639/zenon-phase-2',
+          label: 'GitHub',
+          position: 'right',
+        },
+      ],
+    },
+    footer: {
+      style: 'dark',
+      links: [
+        {
+          title: 'Foundations & Post-Quantum',
+          items: [
+            {label: 'Executive Overview', to: '/docs/intro'},
+            {label: 'Quantum Threat & Industry Survey', to: '/docs/research/quantum-threat-and-industry-survey'},
+            {label: 'NIST PQ Signatures & Pure-Hash STARKs', to: '/docs/research/pq-signatures-and-pure-hash-starks'},
+            {label: '0x02 Addresses & AuthRegistry (#14)', to: '/docs/post-quantum/addresses-and-key-derivation'},
+            {label: 'Day-1 Ed25519-PoKoS Seed Rescue', to: '/docs/post-quantum/ed25519-pokos-seed-rescue'},
+          ],
+        },
+        {
+          title: 'PQ Meta-DAG & Proof-First',
+          items: [
+            {label: 'Steelhead + Mahi-Mahi Meta-DAG', to: '/docs/consensus/uncertified-meta-dag'},
+            {label: '3-Horizon Adapter & 1s Momentum v4', to: '/docs/consensus/virtual-momentum-projection'},
+            {label: 'Proof-First Zeno + WHIR/Plonky3 STARKs', to: '/docs/proof-first-and-btc/proof-first-architecture'},
+            {label: 'Trust-Minimized Bitcoin L2 (d_btc)', to: '/docs/proof-first-and-btc/trust-minimized-btc-bridge'},
+            {label: 'Unbounded P2P Edge Channels', to: '/docs/proof-first-and-btc/unbounded-edge-channels'},
+          ],
+        },
+        {
+          title: 'Master Roadmap & LLM Corpus',
+          items: [
+            {label: '5-Stage Master Spork Roadmap', to: '/docs/roadmap/master-five-stage-roadmap'},
+            {label: 'go-zenon-v1 Go 1.26 Blueprint', to: '/docs/roadmap/go-zenon-v1-master-blueprint'},
+            {label: '41-Item Audit Ledgers (MM + PQ)', to: '/docs/roadmap/audit-disposition-ledgers'},
+            {label: 'llms.txt (Agent Index)', href: 'pathname:///llms.txt'},
+            {label: 'llms-full.txt (Complete Spec)', href: 'pathname:///llms-full.txt'},
+          ],
+        },
+        {
+          title: 'Zenon Ecosystem',
+          items: [
+            {label: '0x3639/go-zenon-v1', href: 'https://github.com/0x3639/go-zenon-v1'},
+            {label: '0x3639/zenon-rs', href: 'https://github.com/0x3639/zenon-rs'},
+            {label: 'Zeno-L2', href: 'https://github.com/Zeno-L2'},
+            {label: 'zenon-developer-commons', href: 'https://github.com/TminusZ/zenon-developer-commons'},
+            {label: 'syrius.zenon.foo', href: 'https://syrius.zenon.foo/'},
+          ],
+        },
+      ],
+      copyright:
+        'zenon-phase-2 · ZNN-SPEC-PHASE2-v1 · Unified Proof-First, Asynchronous PQ Meta-DAG & Bitcoin L2 Architecture for the Zenon Network of Momentum',
+    },
+    prism: {
+      theme: prismThemes.github,
+      darkTheme: prismThemes.vsDark,
+      additionalLanguages: ['go', 'rust', 'bash', 'json', 'yaml', 'protobuf'],
+    },
+    mermaid: {
+      theme: {light: 'neutral', dark: 'dark'},
+    },
+    tableOfContents: {
+      minHeadingLevel: 2,
+      maxHeadingLevel: 4,
+    },
+  } satisfies Preset.ThemeConfig,
+};
+
+export default config;

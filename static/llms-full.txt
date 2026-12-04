@@ -1,0 +1,1744 @@
+# ZENON PHASE 2 (ZNN-SPEC-PHASE2-v1) — COMPLETE MASTER SPECIFICATION & GO 1.26 BLUEPRINT
+
+Repository: https://github.com/0x3639/zenon-phase-2
+Live Documentation Portal: https://0x3639.com/zenon-phase-2/
+Target Node Codebase: https://github.com/0x3639/go-zenon-v1
+
+This single-file Markdown corpus contains all 24 unified chapters of Zenon Phase 2,
+reconciling Momentum-Mahi v5 (ZDC-FRONTIER-MM4-HR-001 + ZDC-MM-ER-01), Zeno Proof-First Domains
+(pure-hash WHIR/Plonky3 STARKs replacing BN254 pairings), NIST Post-Quantum Cryptography (FIPS 203/204/205/206 +
+Day-1 Ed25519-PoKoS + PQ HashRand/AVSS Common Coin), Bitcoin d_btc (SPV + BitVM2 + BIP-360 P2MR covenants),
+and Regime 4 Unbounded P2P Edge Channels.
+
+================================================================================
+CHAPTER 01 / 24: Zenon Phase 2: Master Executive Overview (ZNN-SPEC-PHASE2-v1)
+FILE: docs/intro.md | URL: https://0x3639.com/zenon-phase-2/docs/intro
+================================================================================
+
+# Zenon Phase 2 (`ZNN-SPEC-PHASE2-v1`)
+
+> **For Humans & AI Coding Agents:** Every chapter in this master portal opens with a **60-second TL;DR**, followed by **byte-exact wire layouts, formal state-machine invariants, hardware/bandwidth proofs, and source-grounded implementation maps** against [`0x3639/go-zenon-v1`](https://github.com/0x3639/go-zenon-v1), [`0x3639/zenon-rs`](https://github.com/0x3639/zenon-rs), [`Zeno-L2`](https://github.com/Zeno-L2), and [`syrius`](https://syrius.zenon.foo/).
+>
+> **Single-File LLM Ingestion:** Point any AI coding agent or hostile auditor at [`/llms-full.txt`](pathname:///llms-full.txt) (complete 24-chapter concatenated corpus) or [`/llms.txt`](pathname:///llms.txt) (structured index + raw `.md` endpoints).
+
+---
+
+## 60-Second Plain-English TL;DR
+
+Alphanet (**Phase 1**, launched November 2021) proved Zenon's feeless dual-ledger account-chain model (`Block-Lattice`), Dynamic Plasma (`QSR` fusion / PoW), and multi-core `pebble/v2` engine (`go-zenon-v1`), while leaving consensus on a temporary 10-second single-leader DPoS chain secured by quantum-vulnerable elliptic curves (`Ed25519` and `secp256k1`).
+
+**Zenon Phase 2 (`ZNN-SPEC-PHASE2-v1`)** completes the 2020 Network of Momentum vision in **one collision-free, five-stage upgrade** across four unified architectural pillars—achieving **zero elliptic curves at terminal state**, **mandatory asynchronous liveness**, **Proof-First programmability**, **trust-minimized Bitcoin settlement**, and **unbounded peer-to-peer edge throughput**:
+
+![Zenon Phase 2 Unified Four-Pillar Architecture](https://0x3639.com/zenon-phase-2/img/phase2/00-zenon-phase2-four-pillars.svg)
+
+1. **Pillar I — Post-Quantum Accounts, Identity & Dynamic Plasma (`AccountBlock v2` + Day-1 `PoKoS`):**
+   Upgrades user accounts to an algorithm-agile NIST post-quantum stack (**`0x01` `ML-DSA-44`** via Go 1.26 stdlib `crypto/mldsa`, **`0x02` `FN-DSA-512`** integer NTT, and **`0x03` `SLH-DSA-SHAKE-128s`** pure Keccak) while keeping `types.Address` at **20 bytes** (`0x02` PQ class byte), caching public keys in `AccountStore[0x09]` (`-35%` to `-57%` witness bytes), pricing witnesses statlessly in Dynamic Plasma (`17` plasma/excess byte), rotating locked `Stake`/`Pillar`/`Sentinel` keys in place via **`AuthRegistryContract` (`Embedded #14`)**, and enabling **Day-1 `Ed25519-PoKoS` STARK seed rescue** so untouched `0x00` holders migrate from existing 24-word `BIP-39` mnemonics with **zero `Ed25519` public-key exposure**.
+2. **Pillar II — Asynchronous Post-Quantum Meta-DAG Consensus (`Momentum-Mahi` PQ Edition):**
+   Replaces 10-second single-leader slots (`LegacyDposV1`) with **Source-Native `Steelhead` (`Profile B`, `~350 ms` `3Δ` healthy commits)** seamlessly backed by **Source-Native `Mahi-Mahi` (`Profile C-AS`, `5Δ` asynchronous progress)** behind `ZDC-MM-ER-01`'s 3-horizon Engine-Neutral Adapter (`1.0 s` `Momentum v4` headers, `0` reorgs). Replaces `BLS12-381` signatures and threshold coins with **`FN-DSA-512` (`666 B`)** validator signatures, **`50 B` ordered parent bitmaps**, and a **Post-Quantum `HashRand` / Shamir `AVSS` Common Coin (`SHA3-256` + `ML-KEM-768`)**, keeping DAG control traffic at **`1.95–6.50 Mbps` (`N = 30..100`)** inside the **Sovereign Raspberry Pi 5 (`<= 25 Mbps`)** envelope.
+3. **Pillar III — Proof-First State & `Zeno` Execution (`smt-v1` + Pure-Hash `WHIR`/`Plonky3` STARKs):**
+   Commits a canonical `SHA3-256` Sparse Merkle Tree (`smt-v1`) `StateRoot` in every `Momentum` (`1.2 KB` stateless client proofs) and anchors off-chain `Zeno` domains (`d_wasm`, `d_zvm` EVM, `d_accounts`) in **`SettlementContract` (`Embedded #13`)**. Eliminates `Zeno` `R1`'s quantum-broken `BN254` Groth16/PLONK pairing wrapper by verifying **pure-hash `WHIR` / `Plonky3` FRI-STARK proofs (`SHA3-256` / `Keccak-f[1600]`, `<= 256 KiB` prunable `ProofWitness`, `~2 ms` pure Go, zero trusted setup)**—while compressing **1,000+ PQ account signatures (`2.42 MB`) into one `~90 KiB` batch proof (`27x` compression)**.
+4. **Pillar IV — Trust-Minimized Bitcoin L2 (`d_btc`) & Unbounded Edge Channels (`Regime 4`):**
+   Mints feeless `zBTC` via `SHA-256d` Bitcoin SPV proven inside `Zeno`'s `d_btc` PQ-STARK, settles retail exits in `1–10 s` over `SHA-256` `HTLC`s / Lightning, secures institutional vaults via `BitVM2` today upgrading to keyless **Bitcoin `BIP-360 P2MR` + `OP_CAT` STARK-in-Tapscript covenants**, and scales peer-to-peer account transfers to **unbounded edge TPS (`O(Active Channel Pairs)`)** via off-chain `FN-DSA-512` Commit Channels and `PTLC`/`HTLC` meshes (`0` L1/DA bytes per hop).
+
+---
+
+## Why Unifying Consensus, `Zeno` Proof-First, and Post-Quantum Was Essential
+
+Designing consensus (`Momentum-Mahi`), programmable execution (`Zeno`), and post-quantum cryptography (`zenon-post-quantum`) in isolation previously produced **ten concrete cross-stack protocol collisions (`PQ-01` through `PQ-10`)**—three of which were existential security or hardware-budget failures:
+
+| Cross-Stack Collision | Isolated Failure Mode | Unified `Zenon Phase 2` Architecture |
+|---|---|---|
+| **`PQ-01` DAG Vertex Bandwidth vs. Pi 5** | Putting `2,420 B` `ML-DSA-44` signatures on `1,000` DAG vertices/s (`N=100, 10 Hz`) consumes `20.5 Mbps` RX and overflows the Pi 5 `25 Mbps` TX cap before a single user tx is sent. | Use **`FN-DSA-512` (`666 B`)** (and epoch-bound `XMSS-SHAKE`) on Meta-DAG vertices + `50 B` parent bitmaps (`1.95–6.50 Mbps`), reserving `ML-DSA-44` as the wallet/hardware-signer default. |
+| **`PQ-02` Asynchronous Coin Under Shor** | `BLS12-381` `ThresholdCoin` is broken by Shor's algorithm, while concatenated PQ multi-sigs allow adversaries to grind `binom(N, 2f+1)` subsets to bias leaders and kill async liveness. | Replace `BLS12-381` DKG with **PQ `HashRand` / Shamir `AVSS` (`SHA3-256` + `ML-KEM-768`)** locked at `Joint-Epoch Freeze (e-2)`—unique (`1-bit`), unbiasable, and 100% PQ-safe. |
+| **`PQ-03` `Zeno` `BN254` Pairing Blindspot** | Wrapping `Zeno` STARKs in `BN254` Groth16/PLONK (solely to fit `16 KiB` `AccountBlock.Data`) lets a quantum attacker recover the `BN254` trapdoor and forge fake `SubmitBatch` proofs to drain L2 custody. | Ban elliptic pairings on Zenon L1; verify **pure-hash `WHIR` / `Plonky3` FRI-STARKs (`~65–120 KiB`, `~2 ms` pure Go, zero trusted setup)** via a prunable `<= 256 KiB` `ProofWitness` envelope. |
+| **`PQ-05` `AuthRegistry` vs. Parallel Verify** | Same-Momentum `RotateKey` + `newKey` blocks race `ContractReceive` execution and break lock-free Stage-2 parallel `PreverifyAccountBlock`. | Enforce **`ConfirmationMomentumHeight + 1` (`1.0 s`)** key activation + enable **`RescueWithPoKoS` on Day 1 (Phase 2A)** so untouched `0x00` whales never expose `Ed25519` keys. |
+| **`PQ-06` Spork, Version & Contract IDs** | `uint8` `SporkMask` overflows past 8 sporks; `AuthRegistry` collided with `SettlementContract` (`#13`); Narwhal `Momentum v3` collided with `StateRootSpork` (`Momentum v3`). | Widen `SporkMask` to **`uint64`**; assign `Settlement = #13`, `AuthRegistry = #14`; sequence `Momentum v3` (`smt-v1`) → `Momentum v4` (`1.0 s` PQ Meta-DAG). |
+
+*(See [Unified 41-Item Audit Disposition Ledgers](https://0x3639.com/zenon-phase-2/docs/roadmap/audit-disposition-ledgers) for all 31 Frontier `MM4-HR-001` IDs, `HR-01–12`, and `PQ-01–10`.)*
+
+---
+
+## Master Phase 1 → Phase 2 Comparison Matrix
+
+| Architectural Dimension | Phase 1 Alphanet (`LegacyDposV1`) | Zenon Phase 2 (`ZNN-SPEC-PHASE2-v1`) |
+|---|---|---|
+| **Consensus Engine** | Single-leader 10s DPoS slots (`30` block reorgs) | **Source-Native `Steelhead` (`3Δ` `~350 ms`) + `Mahi-Mahi` (`5Δ` async)** (`1.0 s` `Momentum v4`, `0` reorgs) |
+| **Asynchronous Liveness** | None (halts/splits on `> 30` slot partition) | **Mandatory (`P = 1` termination)** via PQ `HashRand`/`AVSS` Common Coin |
+| **User Account Crypto** | Classical `Ed25519` (`0` quantum bits — Shor) | **`0x01` `ML-DSA-44`**, **`0x02` `FN-DSA-512`**, **`0x03` `SLH-DSA-SHAKE-128s`** + Day-1 `Ed25519-PoKoS` |
+| **Validator & P2P Crypto** | `Ed25519` + `Noise_XX_25519` / `secp256k1` `RLPx` | **`FN-DSA-512` / `XMSS-SHAKE`** + `go-libp2p` **`X25519MLKEM768`** (`RLPx` retired) |
+| **State & Programmability** | Full-replay only; 12 fixed Go contracts | **Proof-First:** `smt-v1` `StateRoot` (`1.2 KB` proofs) + **`Zeno` `ZK_VALIDITY` Domains** (`WHIR`/`Plonky3` pure-hash STARKs) |
+| **Sovereign Validator Floor** | Desktop VPS | **Raspberry Pi 5 (`4c, 8GB, 100/25 Mbps, 150 TB/yr`)** preserved (`1.95–6.50 Mbps` PQ DAG control wire) |
+| **Bitcoin Interoperability** | Centralized/TSS multisig (`secp256k1`) | **`d_btc` `SHA-256d` SPV PQ-STARK** + `HTLC`/Lightning + `BitVM2` → **`BIP-360 P2MR` + `OP_CAT` STARK Covenants** |
+| **Throughput Architecture** | `~20 TPS` (`4.2M` plasma / `10s`) | **5 Concentric Regimes:** Sovereign L1 → `10.4M` Rollup DA → `400M+` Sentinel `2D AVID` → **Unbounded P2P Edge Channels** |
+
+---
+
+## Portal Navigation Map (`24` Chapters)
+
+| Part | Chapters | Core Focus |
+|---|---|---|
+| **01 · Research, Threat & Scaling** | [Whitepaper Forensics](https://0x3639.com/zenon-phase-2/docs/research/whitepaper-vs-mainnet) · [Frontier & Zeno](https://0x3639.com/zenon-phase-2/docs/research/community-and-commons-synthesis) · [Quantum Threat & L1 Survey](https://0x3639.com/zenon-phase-2/docs/research/quantum-threat-and-industry-survey) · [PQ Sigs & Pure-Hash STARKs](https://0x3639.com/zenon-phase-2/docs/research/pq-signatures-and-pure-hash-starks) · [DAG-BFT Evaluation](https://0x3639.com/zenon-phase-2/docs/research/dag-bft-comparison) · [5 Scaling Regimes](https://0x3639.com/zenon-phase-2/docs/research/throughput-and-scaling-math) | First-principles threat models, protocol selection, and hardware capacity equations. |
+| **02 · Post-Quantum Accounts & Plasma** | [`0x02` Addresses & `AuthRegistry` (`#14`)](https://0x3639.com/zenon-phase-2/docs/post-quantum/addresses-and-key-derivation) · [`AccountBlock v2` & PK Caching](https://0x3639.com/zenon-phase-2/docs/post-quantum/account-blocks-and-pk-caching) · [Dynamic Plasma & `uint64` SporkMask](https://0x3639.com/zenon-phase-2/docs/post-quantum/dynamic-plasma-and-dos) · [Day-1 `Ed25519-PoKoS` Rescue](https://0x3639.com/zenon-phase-2/docs/post-quantum/ed25519-pokos-seed-rescue) | User wallets, 20B ABI preservation, witness pricing, and zero-exposure quantum migration. |
+| **03 · Asynchronous PQ Meta-DAG** | [System Model & PQ Consensus Crypto](https://0x3639.com/zenon-phase-2/docs/consensus/system-model-and-pq-crypto) · [Sentinel `D1` & `2D AVID`](https://0x3639.com/zenon-phase-2/docs/consensus/sentinel-workers-and-routing) · [`Steelhead` + `Mahi-Mahi` Meta-DAG](https://0x3639.com/zenon-phase-2/docs/consensus/uncertified-meta-dag) · [3-Horizon Adapter & `1s` `Momentum v4`](https://0x3639.com/zenon-phase-2/docs/consensus/virtual-momentum-projection) | Normative consensus, dissemination, shaper, and projection specification. |
+| **04 · Proof-First `Zeno`, BTC & Edge** | [Proof-First Architecture & Pure-Hash STARKs](https://0x3639.com/zenon-phase-2/docs/proof-first-and-btc/proof-first-architecture) · [`Zeno` Domains (`d_wasm`, `d_zvm`)](https://0x3639.com/zenon-phase-2/docs/proof-first-and-btc/zeno-domains-wasm-and-zvm) · [Trust-Minimized Bitcoin L2 (`d_btc`)](https://0x3639.com/zenon-phase-2/docs/proof-first-and-btc/trust-minimized-btc-bridge) · [Unbounded Edge Channels](https://0x3639.com/zenon-phase-2/docs/proof-first-and-btc/unbounded-edge-channels) | Stateless verification, `Zeno` rollups, `zBTC` visual guide + covenants, and P2P edge mesh. |
+| **05 · Master Roadmap, Blueprint & Audit** | [5-Stage Master Roadmap](https://0x3639.com/zenon-phase-2/docs/roadmap/master-five-stage-roadmap) · [`go-zenon-v1` Go 1.26 Blueprint](https://0x3639.com/zenon-phase-2/docs/roadmap/go-zenon-v1-master-blueprint) · [Formal Verification (`G1–G10`)](https://0x3639.com/zenon-phase-2/docs/roadmap/formal-verification-and-fuzzing) · [41-Item Audit Ledgers](https://0x3639.com/zenon-phase-2/docs/roadmap/audit-disposition-ledgers) · [LLM Review & Bibliography](https://0x3639.com/zenon-phase-2/docs/roadmap/llm-hostile-review-and-references) | Collision-free Spork rollout, production Go/Rust code map, Bend/Lean proofs, and audit ledgers. |
+
+================================================================================
+CHAPTER 02 / 24: 2020 Whitepaper vs. Alphanet Phase 1 Forensics
+FILE: docs/research/whitepaper-vs-mainnet.md | URL: https://0x3639.com/zenon-phase-2/docs/research/whitepaper-vs-mainnet
+================================================================================
+
+# 2020 Whitepaper Vision vs. Live Alphanet Phase 1 Reality
+
+> **60-Second TL;DR:** Direct source inspection of [`zenon-network/go-zenon`](https://github.com/zenon-network/go-zenon), [`0x3639/go-zenon-v1`](https://github.com/0x3639/go-zenon-v1), and [`0x3639/zenon-rs`](https://github.com/0x3639/zenon-rs) confirms that **Alphanet ("Phase 1") built the transactional Block-Lattice half cleanly and faithfully**—including SegWit-style witness separation and per-account state isolation—while substituting a temporary **10-second single-leader DPoS chain (`LegacyDposV1`)** secured by classical `Ed25519` for the whitepaper's asynchronous Meta-DAG. **Zenon Phase 2** upgrades consensus, programmability, and cryptography behind existing clean seams without breaking account-chains or contract ABIs.
+
+---
+
+## 1. What the 2020 Whitepaper Designed
+
+The March 2020 whitepaper (*Network of Momentum — Leaderless BFT Dual Ledger Architecture* `[R1]`) diagnosed the root bottleneck of monolithic blockchains (§III-A): packing independent user transactions into a single sequentially executed VM forces unrelated accounts to contend for global state locks and blockspace.
+
+To eliminate that bottleneck, the whitepaper specified four foundational mechanisms:
+
+1. **Dual-Ledger Architecture (§III-A.4, §V-A):**
+   * **Block-Lattice (Transactional Ledger):** Every user account maintains its own independent chain of `Send` and `Receive` blocks (extending the Nano block-lattice model `[R25]`). Non-conflicting account-chains grow asynchronously.
+   * **Meta-DAG (Consensus Ledger):** Pillar consensus nodes maintain a leaderless Directed Acyclic Graph organized into virtual epochs that orders and finalizes account-chain updates.
+2. **Stake-Weighted Virtual Voting (§I, §IV-A Def. 4, §V-C):**
+   * Drawing on Moser & Melliar-Smith (1999), Hashgraph, PARSEC, Blockmania, and Aleph `[R1]`, Pillars deduce supermajority (`zeta = floor(2*N / 3) + 1`) agreement locally from causal DAG relationships without exchanging separate per-vertex vote storms.
+3. **Unconditional Asynchronous Network Model + Coin Round (§IV-B, §V-C, §VII-D):**
+   * Section IV-B explicitly specifies: *"the system is considered asynchronous i.e. there are no bounds on messages delivery."*
+   * Algorithm 2 (lines 34–44) introduces a **shared random coin round** after `4–5` undecided rounds so that even an adversary controlling internet routing delays cannot prevent termination (`P = 1` as waves progress).
+4. **Three-Tier Node Separation (§IV-A Def. 3):**
+   * **Pillars:** Stake-weighted consensus validators constructing the Meta-DAG and anchoring state commitments.
+   * **Sentinels:** Public-IP trustless ingress/dissemination nodes filtering spam, relaying erasure-coded data availability stripes, and serving ledger proofs without holding consensus voting power.
+   * **Sentries / Light Clients:** Lightweight wallet-embedded verifiers checking individual account-chains and `1.2 KB` `smt-v1` state proofs with minimal hardware.
+
+---
+
+## 2. What Alphanet Phase 1 Actually Shipped (`LegacyDposV1`)
+
+### 2.1 Structural Strengths Already Live in `go-zenon-v1`
+
+1. **True Per-Address Block-Lattice Isolation:**
+   * `internal/nom/account_block.go` defines five block types: `GenesisReceive (1)`, `UserSend (2)`, `UserReceive (3)`, `ContractSend (4)`, and `ContractReceive (5)`.
+   * `internal/chain/account_pool.go` isolates uncommitted state per `types.Address`.
+   * In `internal/vm/supervisor`, user blocks (`UserSend`, `UserReceive`) execute with **zero access to mutable global contract state**—mutating *only* their own `AccountStore` (formally proven by `debit_changes_one_balance` and `credit_changes_one_balance` in `test/bend/ledger`).
+2. **Built-In SegWit-Style Witness Separation (`306-Byte` Hash Preimage):**
+   * `AccountBlock.ComputeHash()` (`internal/nom/account_block.go:124-166`) and `Momentum.ComputeHash()` (`internal/nom/momentum.go:132`) **already exclude `PublicKey` and `Signature`**, allowing Zenon Phase 2 to introduce multi-kilobyte post-quantum signatures and prunable STARK validity witnesses with **zero hash-chain breaks**.
+3. **Zero-Re-Execution Momentum Commit & FIFO Contract Mailboxes:**
+   * `MomentumVM` iterates `Momentum.Content` (`60-byte` `AccountHeader`s: `Address[20] || Height[8] || Hash[32]`) and merges pre-computed `Patch`es into `MomentumStore`, while embedded contracts process deterministic FIFO `Mailbox` queues (`internal/chain/mailbox.go`).
+4. **Modern Multi-Core Go 1.26 Engine Seams:**
+   * `0x3639/go-zenon-v1` runs on **Go 1.26.0** (`crypto/mldsa` + `crypto/mlkem` in stdlib!), **CockroachDB `pebble/v2`**, lock-free MVCC `*pebble.Snapshot` readers, zero-allocation `FlatOverlay` arenas, `HotStateCache`, and a spork-gated **`ConsensusSwitcher`** (`internal/consensus/engine/switcher.go`).
+
+### 2.2 Eight Phase 1 Limitations Resolved by Zenon Phase 2
+
+| Phase 1 Limitation | Location in `go-zenon` / `go-zenon-v1` | Consequence Today | Zenon Phase 2 Resolution |
+|---|---|---|---|
+| **1. Sequential 10s Single-Leader Slots** | `internal/consensus/engine/legacy_dpos.go` | `BlockTime = 10s`; 1 Pillar works while ~99% of validator bandwidth sits idle. | **Uncertified PQ Meta-DAG (`Steelhead` + `Mahi-Mahi`)** where all active Pillars propose concurrently every round (`~350 ms` `3Δ` commit). |
+| **2. Predictable PRNG Leader Schedule** | `election_algorithm.go:58` | Slot producers are 100% predictable minutes ahead, enabling targeted BGP/DDoS stalls. | Retrospective **PQ `HashRand` / Shamir `AVSS` Common Coin** reveals wave leaders *after* causal edges lock. |
+| **3. Single-Signer Momentums (No QC)** | `internal/nom/momentum.go` | Single `Ed25519` signature per Momentum; no `2f + 1` stake Quorum Certificate. | `Momentum v4` carries a `2f + 1` stake **`FN-DSA-512` `MomentumQC`** (`0` reorgs). |
+| **4. 30-Momentum Reorg Window** | `LegacyMaxReorgDepth = 30` | 5-minute rollback window; `> 30` slot partitions cause permanent chain splits `[R14]`. | Deterministic BFT finality (`FinalityRollbackWindow = 0` post-QC). |
+| **5. No Global State Merkle Root** | `Momentum.ChangesHash` (diff only) | Light clients and bridges cannot prove current account or contract values without full replay. | **`Momentum v3` (`StateRootSpork`)** commits a 32-byte `SHA3-256` `smt-v1` Sparse Merkle Root (`1.2 KB` proofs). |
+| **6. No General Programmability** | 12 fixed Go embedded contracts | Adding WASM, EVM, or Bitcoin SPV logic requires hard-coding Go consensus rules. | **Proof-First `Zeno` (`SettlementContract #13`)** verifies off-chain `d_wasm`, `d_zvm`, and `d_btc` execution via pure-hash STARKs. |
+| **7. Quantum-Broken Elliptic Curves** | `Ed25519`, `secp256k1`, `X25519` | Shor's algorithm breaks user keys, Pillar producers, TSS bridges, and PTLC `[k]G` points (`0` quantum bits). | **NIST FIPS 203/204/205/206** (`ML-KEM-768`, `ML-DSA-44`, `SLH-DSA-128s`, `FN-DSA-512`) + **Day-1 `Ed25519-PoKoS`**. |
+| **8. Unpriced Witness Bytes in Plasma** | `internal/pow/plasma.go:269` | `PublicKey` and `Signature` cost `0` plasma—safe at `96 B`, DoS vector under multi-KB PQ/STARK witnesses. | Stateless **`WitnessPlasma` (`17` plasma/excess byte)** + post-finality witness pruning. |
+
+================================================================================
+CHAPTER 03 / 24: Community Roadmap, Frontier Vol. I–III, ZDC-MM-ER-01 & Zeno Synthesis
+FILE: docs/research/community-and-commons-synthesis.md | URL: https://0x3639.com/zenon-phase-2/docs/research/community-and-commons-synthesis
+================================================================================
+
+# Synthesis of `roadmap.zenon.foo`, `Frontier` (`TminusZ`), `Zeno-L2`, and `zenon-post-quantum`
+
+> **60-Second TL;DR:** **Zenon Phase 2** synthesizes and reconciles four independent streams of Zenon engineering: (1) [`roadmap.zenon.foo`](https://roadmap.zenon.foo/) `[R14]`, (2) `TminusZ`'s **Frontier** consensus & dissemination series (`RFC-00–05`, Vol. I–III, `ZDC-FRONTIER-MM4-HR-001`, `ZDC-MM-ER-01` `[R26–R30]`), (3) `DigitalSloth`'s [`Zeno-L2`](https://github.com/Zeno-L2) Proof-First domain architecture `[R36, R37]`, and (4) [`0x3639/zenon-post-quantum`](https://github.com/0x3639/zenon-post-quantum) `[R41–R50]`. Where those tracks previously diverged on Spork IDs, `Momentum` versions, validator signature sizes, and pairing-based SNARKs/coins, Phase 2 establishes one self-consistent specification.
+
+---
+
+## 1. Key Takeaways from `roadmap.zenon.foo`
+
+| Earlier Assumption (2020–2023) | Modernized Direction (`roadmap.zenon.foo`) | Reconciled `Zenon Phase 2` Design |
+|---|---|---|
+| **Certified Narwhal & Tusk** | **Uncertified DAG (`Mysticeti` / `Mahi-Mahi`)** | **Source-Native `Steelhead` (`3Δ`) + `Mahi-Mahi` (`5Δ` async)**—preserving mandatory asynchronous liveness without per-vertex QCs. |
+| **RandomX Client PoW** | **`Equi-X` Asymmetric Puzzle** | **`Equi-X`** (`HashX` + `Equihash(60,3)` `[R7, R8]`) verifies in `~50 µs` with `2 MiB` RAM (~20,000 feeless PoW checks/s/core), while `SHA3-256` PoW links remain Grover-safe. |
+| **Pillar-Run Extension Chains** | **Proof-Checked Domains (`Project Zeno`)** | Pillars never execute guest WASM/EVM bytecode (`INV-02`); `SettlementContract (#13)` verifies **pure-hash `WHIR`/`Plonky3` STARKs** in `~2 ms`. |
+| **Merge-Mining & GG20 ECDSA** | **BTC Checkpoints + BitVM2 → Covenants** | `d_btc` `SHA-256d` SPV proven in PQ-STARK + `HTLC`/Lightning + `BitVM2` vaults upgrading to keyless **Bitcoin `BIP-360 P2MR` + `OP_CAT` STARK covenants**. |
+
+---
+
+## 2. `TminusZ/zenon-developer-commons` (`Frontier` Corpus)
+
+1. **Constitutional Invariants & Sovereign Raspberry Pi 5 Baseline (`RFC-00–05` `[R26]`):**
+   * Enforces eight invariants: `INV-01` Safety, `INV-02` Sovereignty, `INV-03` Recoverability, `INV-04` Resource Boundedness, `INV-05` Economic Accessibility, `INV-06` Interoperability, `INV-07` Evolution, `INV-08` Falsifiability.
+   * Freezes the **Sovereign Pillar Hardware Floor (`RFC-00`)**: **Raspberry Pi 5** (`4× Cortex-A76`, `8 GB RAM` / `<= 6.5 GB` RSS, `1 TB NVMe` / `<= 150 TB/yr` writes, `100 Mbps` ingress / `25 Mbps` egress / `<= 15 Mbps` framed control plane, `12 W` power) across skewed stake profiles (`A100`, `C200`, `B400`).
+2. **Compact-Dense Parent Bitmaps vs. Sparse `Bluestreak` (`Vol. I–II` `[R27, R32]`):**
+   * Replaces explicit parent hash arrays (`177–222 Mbps` at `N=400`) with **`IZ/parents/v2` (`50 B` round `r-1` authority bitmap + `32 B` `OrderedParentRoot`)**, cutting parent-reference wire load by `~50x` while preserving exact dense causal edges.
+   * Preserves **`ZVM` Paris Engine API compatibility (`ZC-01–10`)** by projecting public `Momentum v4` blocks at `1.0 s` integer Unix-second cadence (`HR-12`).
+3. **Dissemination (`Vol. III` `[R28]`) & Reconciliation (`ZDC-MM-ER-01` `[R29]`):**
+   * Adopts the **`Q1` Untrusted Sentinel Sidecar (`D1`)** with `10%` `D0` Direct Pillar Bypass, `go-zenon-v1`'s `25 Mbps` TX / `100 Mbps` RX root shaper, and **`SHA3-256` `2D AVID` (`R6`)** erasure-coded dispersal.
+   * Adopts `ZDC-MM-ER-01`'s 3-horizon **Engine-Neutral Adapter (`F0` ordered DAG → `F1` `1.0 s` `Momentum v4` → `F2` `MomentumQC`)** running **Source-Native `Steelhead` (`Profile B`)** + **Source-Native `Mahi-Mahi` (`Profile C-AS`)**.
+
+---
+
+## 3. `Zeno-L2` (`Proof-First Architecture`) + Post-Quantum Reconciliation
+
+Inspecting [`Zeno-L2/zeno-docs`](https://github.com/Zeno-L2/zeno-docs) (`phase-1/SPEC.md`, `phase-2/SPEC.md`, `research/proving/R1–R9` `[R36, R37]`) establishes the exact Proof-First contracts adopted—and quantum-hardened—in **Zenon Phase 2**:
+
+1. **Frozen `smt-v1` State Tree (`Momentum v3`):** Full-depth-256 binary `SHA3-256` Sparse Merkle Tree (`EmptyHash = [32]byte{0}`, unprefixed `SHA3-256(path || value)` and `SHA3-256(L || R)`), shared across L1 `NodeTree` and L2 `CompactTree` (`smt-v1-test-vectors.json`).
+2. **Skipping Mainnet Attestation (`DT-1`) → Direct `ZK_VALIDITY`:** Phase 1 single-executor `ATTESTATION` remains strictly devnet/testnet; mainnet activates `SettlementContract (#13)` directly under **`ZK_VALIDITY`**, where `SubmitBatch` proof verification = immediate finality (`S1`), with round-robin Pillar primaries (`S2`) and permissionless prover fallback (`S3`).
+3. **Critical Post-Quantum Upgrade Over `Zeno` `R1`/`R4` (`PQ-03`):**
+   * `Zeno` `R1` originally proposed wrapping STARK execution receipts into **`BN254` Groth16 (`~260 B`) or PLONK (`~868 B`)** solely to fit inside `go-zenon`'s `16 KiB` `MaxDataLength`.
+   * Because **Shor's algorithm breaks `BN254` in polynomial time** (allowing forged `SubmitBatch` proofs to drain all custodied `ZNN`, `QSR`, and `zBTC`), **Zenon Phase 2 replaces `BN254` wrapping on L1 with a dedicated prunable `ProofWitness` field (`<= 256 KiB`) verifying pure-hash `WHIR` / `Plonky3` FRI-STARKs (`SHA3-256` / `Keccak-f[1600]`, `~2 ms` pure Go, zero trusted setup)**.
+4. **Decoupled Rollout Invariant:** Phase 2A (`StateRoot + PQ Accounts`) and Phase 2B (`PQ Momentum-Mahi v4`) ship **with zero dependency on `Zeno` off-chain provers**, while guaranteeing 100% byte-for-byte readiness when Phase 2C (`ProofFirstZenoSpork`) activates.
+
+================================================================================
+CHAPTER 04 / 24: Quantum Threat Model (go-zenon-v1, Consensus & ZK) and Peer L1 Survey
+FILE: docs/research/quantum-threat-and-industry-survey.md | URL: https://0x3639.com/zenon-phase-2/docs/research/quantum-threat-and-industry-survey
+================================================================================
+
+# Quantum Threat Model Across L1, Consensus & ZK Proofs + Peer L1 Survey
+
+> **60-Second TL;DR:** Cryptographically Relevant Quantum Computers (CRQCs) running **Shor's algorithm** (`O((log N)^3)`) completely break every elliptic-curve and bilinear-pairing primitive across legacy blockchains and naive L2 designs: `Ed25519` account/Momentum signatures, `secp256k1` bridges & `[k]G` PTLCs, `X25519` Noise handshakes, **`BLS12-381` aggregate signatures & threshold coins**, and **`BN254` Groth16 / KZG-PLONK ZK-SNARKs**. By contrast, **Grover's algorithm** (`O(2^(n/2))` serial depth) leaves Zenon's `FIPS-202 SHA3-256` hashes, `smt-v1` state roots, `2D AVID` Merkle commitments, `HTLC` preimages, 24-word `BIP-39` mnemonics, `Argon2id` vaults, and **pure-hash `FRI`/`WHIR` STARKs** at **>= 128-bit post-quantum security**.
+
+---
+
+## 1. End-to-End Cryptographic Surface Audit (`go-zenon-v1` + Consensus + ZK)
+
+Every cryptographic subsystem across `go-zenon-v1`, `Momentum-Mahi`, and `Zeno` was audited under both **Shor's algorithm** (abelian hidden subgroup / discrete log / pairings) and **Grover / BHT quantum search**:
+
+| Subsystem | Current / Naive Primitive | Classical Bits | Quantum Bits | Phase 2 Verdict & Upgrade |
+|---|---|:---:|:---:|---|
+| **Block, `smt-v1` & `2D AVID` Hashes** | `FIPS-202 SHA3-256` (`internal/crypto/keccak.go`) | `256` preimage | `128` Grover | **SAFE** — Zero change to `ComputeHash()` or `smt-v1` |
+| **Client PoW & `Equi-X`** | `SHA3-256` / `HashX + Equihash(60,3)` | Difficulty-bound | Quadratic | **SAFE** — Dynamic Plasma `NextWorkPrice` auto-adjusts |
+| **Wallet Mnemonic & KDF** | 24-word `BIP-39` + `HMAC-SHA512` (`SLIP-0010`) | `256` | `128` Grover | **SAFE** — Add domain-separated PQ hardened path |
+| **Keystore Encryption** | `Argon2id` + `AES-256-GCM` | `256` | `128` Grover | **SAFE** — Symmetric keystore format stays intact |
+| **HTLC Atomic Swaps & Lightning** | `SHA3-256` / `SHA-256` (32B preimage) | `256` | `128` Grover | **SAFE** — Primary PQ cross-chain & Lightning lock |
+| **Unexposed `0x00`/`0x02` Address** | `ClassByte \|\| SHA3-256(payload)[0..19]` | `152` preimage | `76` *serial* Grover | **SAFE UNEXPOSED** — Exceeds NIST `MAXDEPTH` (`2^64..2^96`) |
+| **User `AccountBlock` Signatures** | `Ed25519` (`internal/crypto/ed25519.go`) | `~128` | **`0` (Broken — Shor)** | **CRITICAL** → `ML-DSA-44` (`0x01`), `FN-DSA-512` (`0x02`), `SLH-DSA-128s` (`0x03`) |
+| **Meta-DAG Vertex & `MomentumQC`** | `Ed25519` / `BLS12-381` | `~128` | **`0` (Broken — Shor)** | **CRITICAL (`PQ-01`)** → **`FN-DSA-512` (`666 B`)** + epoch `XMSS-SHAKE` |
+| **Async Common Coin (`Mahi-Mahi`)** | `BLS12-381` Unique Threshold Sig | `~128` | **`0` (Broken — Shor)** | **CRITICAL (`PQ-02`)** → **PQ `HashRand` / Shamir `AVSS` (`SHA3-256` + `ML-KEM-768`)** |
+| **L2 Validity Proofs (`Zeno` `R1`)** | `BN254` Groth16 / KZG-PLONK wrapper | `~100–128` | **`0` (Broken — Shor)** | **CRITICAL (`PQ-03`)** → **Pure-hash `WHIR` / `Plonky3` FRI-STARK (`SHA3-256`)** |
+| **PTLC Escrows (`PtlcContract`)** | `Ed25519` (`0`), `BIP-340` (`1`), `[k]G` (`2`) | `~128` | **`0` (Broken — Shor)** | **HIGH (`PQ-07`)** → Add PQ types `3` (`ML-DSA`) & `4` (`FN-DSA`); use `HTLC` for swaps |
+| **Bitcoin Bridge (`d_btc` Vaults)** | `Taproot P2TR` (`secp256k1` + `BitVM2`) | `~128` | **`0` (Post-CRQC)** | **HIGH (`PQ-08`)** → `SHA-256d` SPV STARK + `BitVM2` → **`BIP-360 P2MR` + `OP_CAT` STARK** |
+| **P2P Transport & Peer IDs** | `Noise_XX_25519` + `secp256k1` `peer.ID` / `RLPx` | `~128` | **`0` (HNDL + Shor)** | **HIGH** → `go-libp2p` **`X25519MLKEM768`** + `ML-DSA-44` `peer.ID`; retire `RLPx` |
+
+---
+
+## 2. Four Quantum Attack Vectors Specific to Dual-Ledger + ZK Rollup Chains
+
+1. **Long-Exposure Shor Theft on Revealed Keys (`Height >= 1` & Pillar Producers):**
+   * On Zenon, sending tokens to `z1q...` leaves the recipient's public key hidden (`152-bit` `SHA3-256` truncation). However, the moment the recipient claims funds with a **`BlockTypeUserReceive` (`3`)** block, `block.PublicKey` (`32 B`) is permanently recorded on-chain. Active Pillar producing keys are exposed every block.
+   * **Phase 2 Defense:** Pillar consensus keys rotate to `FN-DSA-512` / `ML-DSA-44`, and **Day-1 `Ed25519-PoKoS` (`AuthRegistry.RescueWithPoKoS`)** allows untouched `0x00` holders (`Height = 0`) to bind a PQ key in zero knowledge **without ever revealing their `Ed25519` public key on-chain or in the mempool** (`PQ-05`).
+2. **Proof-System Soundness Collapse (`BN254` Pairing Forgery — `PQ-03`):**
+   * Unlike signature theft (which targets one account at a time), a quantum break of a `BN254` Groth16 or KZG-PLONK verifying key lets an attacker compute the hidden toxic-waste scalar `tau` **once** offline and mint unlimited unbacked `zBTC` or drain 100% of `SettlementContract` (`#13`) in a single block!
+   * **Phase 2 Defense:** **Zero elliptic-curve pairings on Zenon L1.** Both `SettlementContract.SubmitBatch` and `AuthRegistry.RescueWithPoKoS` verify **transparent, hash-based `WHIR` / `Plonky3` FRI-STARKs** whose soundness reduces strictly to `SHA3-256` / `Keccak-f[1600]` collision/preimage resistance + Reed-Solomon proximity gaps.
+3. **Asynchronous Liveness Assassination via Coin Prediction (`PQ-02`):**
+   * If a quantum attacker recovers a `BLS12-381` DKG threshold secret key, they cannot forge `2f+1` honest DAG vertices if vertices use PQ signatures—**but they CAN predict every future asynchronous wave leader `L_w` before causal edges lock**, allowing targeted BGP/DDoS censorship to stall consensus forever!
+   * **Phase 2 Defense:** Replace `BLS12-381` coins with **PQ `HashRand` / Shamir `AVSS`** (`SHA3-256` Merkle commitments + `ML-KEM-768` encrypted Shamir shares locked at `e - 2`).
+4. **Harvest-Now-Decrypt-Later (`HNDL`) on Validator & Sentinel Gossip:**
+   * Adversaries recording `Noise_XX_25519` TCP streams today can decrypt historical validator topologies once CRQCs arrive. Enabling Go 1.26's **`X25519MLKEM768`** in Pre-Fork `v1.1` closes `HNDL` immediately.
+
+---
+
+## 3. Industry Survey (2025–2026): Bitcoin, Solana, Sui, Aptos, Algorand & Ethereum
+
+| Ecosystem | Post-Quantum Roadmap & Live Primitives | Architectural Lesson Integrated Into `Zenon Phase 2` |
+|---|---|---|
+| **Bitcoin (`BIP-360 P2MR` & `BIP-361`)** | `BIP-360` (`Pay-to-Merkle-Root`, SegWit v2) strips Taproot's exposed `secp256k1` key-path spend, locking UTXOs to a 32-byte Merkle root; `BIP-361` defines a phased legacy ECDSA/Schnorr sunset; `OP_CAT` (`BIP-347`) enables hash covenants & STARK verification in Tapscript. | `d_btc` vaults transition from `BitVM2` (`P2TR`) to **keyless `BIP-360 P2MR` + `OP_CAT` STARK-in-Tapscript covenants** (`PQ-08`), while Zenon's Phase 2E implements `BIP-361`-style sunset *with* permanent `PoKoS` rescue. |
+| **Solana (`Tx v1`, `Quantumglow`, `Ed25519-PoKoS`)** | Expanded packets (`1,232 B → 4,096 B`), adopted **`FN-DSA-512` (`666 B`)** + **`ML-DSA-44`** for user txs (`18,500 TPS` cluster tests), replaced `BLS12-381` validator votes with hash trees (`Quantumglow`), and pioneered **`Ed25519-PoKoS`** STARK seed proofs. | Adopt **`FN-DSA-512` (`666 B`)** for Meta-DAG vertices & compact accounts (`PQ-01`) + **Day-1 `Ed25519-PoKoS`** over Zenon's exact `BIP-39 → SLIP-0010` (`m/44'/73404'`) circuit! |
+| **Algorand (`Falcon-1024` State Proofs)** | Live mainnet deterministic integer-NTT `Falcon` verification across heterogeneous architectures (`v4.3–v5.0`) + Trezor Safe 5 hardware PoC. | Confirms **100% deterministic pure-integer NTT `FN-DSA` verification** (`mod 12289`, zero floating-point in consensus). |
+| **Sui & Aptos (`ML-DSA`, `SLH-DSA`, AuthKey Rotation)** | Decouple `AccountAddress` from `AuthenticationKey` (`AIP-137`) + deterministic 32-byte BIP-39 `ML-DSA` seeds + `SLH-DSA-128s` vaults. | `AuthRegistryContract (#14)` decouples Zenon's 20-byte `types.Address` from its active PQ key so locked `Stake`, `Pillar`, and `Sentinel` slots rotate in place. |
+| **Ethereum (`EIP-8051/8052`, Lean Consensus WHIR)** | `ML-DSA` & `Falcon` precompiles + `WHIR`/Plonky3 hash-based STARK aggregation for validator signatures and zkEVMs. | Validates **`WHIR` / `Plonky3` (`Keccak` / `Poseidon2` FRI-STARKs)** for `Zeno` batch proofs and PQ account-signature batch compression (`27x`). |
+
+================================================================================
+CHAPTER 05 / 24: NIST Post-Quantum Signatures & Pure-Hash WHIR / Plonky3 STARKs
+FILE: docs/research/pq-signatures-and-pure-hash-starks.md | URL: https://0x3639.com/zenon-phase-2/docs/research/pq-signatures-and-pure-hash-starks
+================================================================================
+
+# NIST Post-Quantum Signatures & Pure-Hash `WHIR` / `Plonky3` STARKs
+
+> **60-Second TL;DR:** **Zenon Phase 2** standardizes a **3-tier NIST signature suite** plus **1 transparent pure-hash proof system**—achieving `>= 128-bit` post-quantum security across accounts, consensus, and `Zeno` rollups with **zero elliptic curves and zero trusted setups**:
+> - **`0x01` `ML-DSA-44` (FIPS 204):** Primary wallet & hardware-signer default (native Go 1.26 stdlib `crypto/mldsa`, 32B seed, zero CGo).
+> - **`0x02` `FN-DSA-512` (FIPS 206):** Compact (`666 B` sig) pure-integer NTT tier—**mandatory default for Meta-DAG validator vertices (`PQ-01`)** and high-frequency accounts.
+> - **`0x03` `SLH-DSA-SHAKE-128s` (FIPS 205):** Stateless pure-Keccak (`SHAKE256`) fallback (`0` lattice assumptions) for `SporkAddress`, `Settlement` admin, and cold vaults (plus optional epoch-bound `XMSS-SHAKE` validator keys).
+> - **`0x10` `WHIR-Plonky3-SHA3` (Pure-Hash FRI-STARK):** `~65–120 KiB` validity proof verified in **`~1.5–2.5 ms` in pure Go**, powering `Settlement.SubmitBatch` (`Zeno`), `AuthRegistry.RescueWithPoKoS`, and `27x` PQ signature batch compression!
+
+---
+
+## 1. Byte-Exact NIST Signature Comparison
+
+| Scheme (`algID`) | Standard | Math Assumption | Seed | Public Key (`PK`) | Signature (`Sig`) | 1st-Tx Wire (`PK+Sig`) | PK-Cached Repeat Wire | 1-Core Verify |
+|---|---|:---:|:---:|---:|---:|---:|---:|---:|
+| `Ed25519` (`0x00`) | RFC 8032 | Twisted Edwards *(Shor-Broken)* | `32 B` | `32 B` | `64 B` | `96 B` | `65 B` | `~35 µs` |
+| **`ML-DSA-44` (`0x01`)** | **FIPS 204** | Module-LWE (Cat. 2) | **`32 B`** | **`1,312 B`** | **`2,420 B`** | **`3,734 B`** | **`2,421 B`** | **`~45 µs`** |
+| **`FN-DSA-512` (`0x02`)** | **FIPS 206** | NTRU Lattice (Cat. 1) | **`32–64 B`** | **`897 B`** | **`666 B`** | **`1,565 B`** | **`667 B`** | **`~35 µs`** |
+| **`SLH-DSA-SHAKE-128s` (`0x03`)** | **FIPS 205** | **Pure Keccak (`SHAKE256`)** | **`48 B`** | **`32 B`** | **`7,856 B`** | **`7,890 B`** | **`7,857 B`** | **`~1,800 µs`** |
+| `Hybrid Ed+MLDSA44` (`0x81`) | Hybrid | Curve + Module-LWE | `64 B` | `1,344 B` | `2,484 B` | `3,830 B` | `2,485 B` | `~80 µs` |
+| `XMSS-SHAKE_20_256` *(Validator Epoch)* | SP 800-208 | **Pure Keccak Merkle Tree** | `32 B` + round `r` | `64 B` | `2,820 B` | `2,884 B` | `2,821 B` | `~450 µs` |
+
+### Why Each Tier Has a Distinct Role in Phase 2
+
+1. **Why `ML-DSA-44` (`0x01`) Is the Default for User Wallets (`Syrius` & Hardware Signers):**
+   * Ships in **Go 1.26's standard library (`crypto/mldsa`)** with zero external dependencies and zero CGo.
+   * Matches the exact `128-bit` quantum security ceiling of Zenon's `SHA3-256` ledger hashes and 24-word `BIP-39` seeds (`ML-DSA-65` inflates cached txs by `+37%` without raising end-to-end security above `SHA3-256`).
+   * Signing uses simple 32-bit integer rejection sampling (`q = 8,380,417`), making constant-time Ledger/Trezor and `libznn` mobile signing trivial.
+2. **Why `FN-DSA-512` (`0x02`) Is Mandatory for Meta-DAG Consensus (`PQ-01`) & High-Frequency Accounts:**
+   * **3.6x Smaller Signatures (`666 B` vs. `2,420 B`):** In `Momentum-Mahi` (`10` rounds/s across `N = 100` Pillars = `1,000` vertices/s), `ML-DSA-44` consumes `20.5 Mbps` ingress and overflows the Sovereign Raspberry Pi 5 `25 Mbps` uplink! Switching `VertexSig` and `MomentumQC` to **`FN-DSA-512` (`666 B`)** cuts validator header wire to **`6.50 Mbps` at `N=100`** (`1.95 Mbps` at `N=30`) and keeps a `67-of-100` `MomentumQC` at **`44.6 KiB`** once per second (`0.36 Mbps`)!
+   * **100% Deterministic Integer Verification:** IEEE-754 floating-point FFTs are used **only during keygen/signing—never during verification**. `VerifyFNDSA512` executes pure 16-bit/32-bit integer Number-Theoretic Transforms (`h * s2 + s1 == c mod 12289` and integer norm bound `||(s1, s2)||^2 <= floor(beta^2)`), producing bit-identical verdicts across `x86_64`, `arm64` (Pi 5), and `riscv64`.
+3. **Why `SLH-DSA-SHAKE-128s` (`0x03`) Protects Governance & Cold Vaults:**
+   * Stateless (immune to multi-device leaf-index reuse footguns of `XMSS`/`Winternitz`), `32-byte` public key, and relies **100% on `Keccak-f[1600]` (`SHAKE256`)**—surviving even a hypothetical algebraic breakthrough against all lattice cryptography!
+
+---
+
+## 2. Pure-Hash Validity Proofs: Why `WHIR` / `Plonky3` Replaces `BN254` Groth16 / PLONK (`PQ-03`)
+
+In [`Zeno-L2` Phase 2 research (`R1`, `R4`)](https://github.com/Zeno-L2/zeno-docs), `SP1` and `RISC Zero` compress a `~200–300 KiB` STARK execution receipt into a `~260 B` Groth16 or `~868 B` PLONK SNARK over **`BN254`** solely to fit inside `go-zenon`'s legacy `16 KiB` `AccountBlock.Data` limit.
+
+> **[DANGER: Why `BN254` Wrapping Is Unacceptable for Zenon Phase 2]**
+> 1. **Zero Quantum Security (`0` bits under Shor):** A CRQC recovers the `BN254` discrete-log trapdoor from the public verifying key in polynomial time and **forges arbitrary `SubmitBatch` validity proofs**, draining 100% of `ZNN`, `QSR`, and `zBTC` held in `SettlementContract (#13)`!
+> 2. **Trusted Setup & `98-bit` Classical Ceiling:** `R1` already flagged that `SP1`'s Groth16 ceremony had only 18 non-public participants ("Red" rating on L2BEAT), and `BN254`'s tower-NFS security is only `~100 bits` classically.
+
+### The Phase 2 Solution: Native Recursive `WHIR` / `Plonky3` Pure-Hash STARK Verification on L1
+
+Instead of wrapping a post-quantum STARK inside a quantum-broken elliptic-curve SNARK just to save `80 KiB` of prunable witness space, **Zenon Phase 2 verifies the recursive compressed pure-hash STARK directly in Go (`internal/crypto/zkverify`)** via a dedicated prunable **`ProofWitness` field (`<= 256 KiB`)**:
+
+| Proof System Property | `BN254` Groth16 / PLONK *(Rejected)* | **`WHIR` / `Plonky3` Recursive FRI-STARK (`0x10`)** *(Adopted)* |
+|---|---:|---:|
+| **Cryptographic Assumption** | `BN254` Elliptic Pairings + Trusted SRS | **Pure `SHA3-256` / `Keccak-f[1600]` + Reed-Solomon Proximity** |
+| **Post-Quantum Security** | **`0 bits` (Broken by Shor)** | **`>= 128 bits` (Conjectured / Proven Proximity Bounds)** |
+| **Trusted Setup Ceremony** | Required (Toxic Waste Risk) | **None (`100%` Transparent Public Coins)** |
+| **Serialized Proof Size** | `260 – 868 B` | **`65 – 120 KiB`** *(carried in prunable `ProofWitness`, excluded from `StateRoot`)* |
+| **Pure-Go Verify Time (Pi 5 / Desktop)** | `~2.2 – 4.5 ms` (pairings) | **`~1.4 – 2.6 ms`** *(pure `Keccak` Merkle paths + 31/64-bit field arithmetic!)* |
+| **Shared L1 Consumers** | `Settlement` only | **Both `Settlement.SubmitBatch (#13)` AND `AuthRegistry.RescueWithPoKoS (#14)`!** |
+
+### Bandwidth & Storage Impact on a Raspberry Pi 5 Pillar
+* Even if `Zeno` domains (`d_wasm`, `d_zvm`, `d_btc`) settle **1 batch every `1.0 s` Momentum** (`90 KiB` proof), `90 KiB/s = 0.72 Mbps`—less than **`3%` of a Pi 5's `25 Mbps` uplink**!
+* Inside that single `90 KiB` proof, a `Zeno` domain can verify **1,000+ `ML-DSA-44` user transactions** that would have required **`2.42 MB` (`19.4 Mbps`)** of individual L1 signatures—achieving a **`27x` post-quantum bandwidth compression** (`PQ-04`)!
+* Because `ProofWitness` (like `AccountBlock.Signature`) is excluded from `AccountBlock.ComputeHash()` and `smt-v1` `StateRoot`, non-archival Pillars prune `ProofWitness` blobs after `FinalityRollbackWindow`, adding **`0 GB/year` of permanent NVMe bloat**.
+
+================================================================================
+CHAPTER 06 / 24: DAG-BFT Evaluation: Steelhead, Mahi-Mahi, Mysticeti, Starfish & Bluestreak
+FILE: docs/research/dag-bft-comparison.md | URL: https://0x3639.com/zenon-phase-2/docs/research/dag-bft-comparison
+================================================================================
+
+# Comparative Evaluation: Narwhal/Tusk, Mysticeti, Starfish, Bluestreak, Mahi-Mahi & Steelhead (Post-Quantum Edition)
+
+> **60-Second TL;DR:** Zenon Phase 2 enforces three simultaneous consensus requirements: **(1) Mandatory Asynchronous Liveness (`Whitepaper §IV-B`)**, **(2) Sovereign Raspberry Pi 5 Validation (`<= 25 Mbps` up, `<= 15 Mbps` control wire)**, and **(3) 100% Post-Quantum Security (`0` `BLS12-381` signatures or threshold coins)**. Evaluating all modern DAG-BFT families selects **Source-Native `Steelhead` (`Profile B`, `3Δ` `~350 ms` fast path)** backed by **Source-Native `Mahi-Mahi` (`Profile C-AS`, `5Δ` asynchronous progress)** using **`FN-DSA-512` (`666 B`)** vertex signatures, **`50 B` ordered parent bitmaps**, and a **Post-Quantum `HashRand` / Shamir `AVSS` Common Coin**.
+
+---
+
+## 1. Dense vs. Compact-Dense vs. Sparse DAG Topologies Under Post-Quantum Signatures
+
+![DAG Ancestry Topologies: Raw Dense vs. Compact-Dense vs. Bluestreak Sparse](https://0x3639.com/zenon-phase-2/img/dag/dense-vs-compact-vs-sparse.svg)
+
+Separating **logical causal ancestry** from **wire serialization** (`Frontier` Paper 02 `[R27]` + IOTA **Bluestreak** `ePrint 2026/898` `[R32]`) becomes even more decisive once post-quantum validator signatures replace `64 B` `Ed25519` (`PQ-01`):
+
+| DAG Serialization & PQ Signature Pairing (`10 Hz` rounds) | Vertex Wire Size | Ingress at `N = 30` Pillars | Ingress at `N = 100` Pillars | Ingress at `N = 400` (`4 Hz`) | Fits Pi 5 (`100 RX / 25 TX Mbps`)? |
+|---|---:|---:|---:|---:|:---:|
+| Raw Explicit Parents + `ML-DSA-44` (`2,420 B`) | `4.6 – 11.4 KiB` | `11.0 Mbps` | `37.1 Mbps` | `146+ Mbps` | **FAILS (`PQ-01`)** |
+| Compact `50B` Bitmap + `ML-DSA-44` (`2,420 B`) | `2,566 B` | `6.16 Mbps` | `20.53 Mbps` | `32.8 Mbps` | **Marginal / Fails TX Fanout** |
+| **Compact `50B` Bitmap + `FN-DSA-512` (`666 B`)** *(Adopted)* | **`812 B`** | **`1.95 Mbps`** | **`6.50 Mbps`** | **`10.4 Mbps`** | **PASSES (`N = 30..400`)** |
+| **Sparse `Bluestreak` (`<= 2` refs) + `FN-DSA-512` (`666 B`)** | **`~800 B` ord.** | `1.92 Mbps` | `6.40 Mbps` | **`~10.2 Mbps`** *(constant `O(1)` ord.)* | **PASSES (`N = 500–1,000+`)** |
+
+---
+
+## 2. Protocol-by-Protocol Evaluation
+
+### 2.1 Certified Asynchronous DAGs (`Narwhal + Tusk` `[R2]`, `Bullshark` `[R3]`)
+* Requires `2f + 1` Quorum Certificate signatures on *every* vertex in *every* round (`6–9Δ ≈ 3,000 ms` commit latency). Under `FN-DSA-512`, attaching a `67-of-100` QC (`44.6 KiB`) to every vertex at `1,000` vertices/s would consume **`357 Mbps`**!
+* **Verdict:** Retain the **Sentinel/Worker payload dispersal split**, reject per-vertex certification (`MomentumQC` is attached **only once per second** on the projected `Momentum v4` header = `0.36 Mbps`!).
+
+### 2.2 Partially Synchronous Uncertified DAGs (`Mysticeti-C` `[R4]`, `Starfish-Speed` `[R33]`, `Bluestreak` `[R32]`)
+* **`Mysticeti-C`** (`3Δ`), **`Starfish-Speed`** (push pacemaker + inline Reed-Solomon shards cutting missing-parent pulls by `86%` on IOTA), and **`Bluestreak`** (`O(1)` ordinary parent refs for `N = 500–1,000+`) achieve ultra-low latency when the network is synchronous.
+* **Why Insufficient Standalone (`ZDC-MM-ER-01 §9.1`):** All three rely on pre-known deterministic round leaders with **no asynchronous common coin**—an adaptive BGP/DDoS adversary delaying each round's leader stalls commits indefinitely until GST. `Bluestreak` remains our designated `N > 400` research horizon once paired with a weighted PQ async coin proof.
+
+### 2.3 Pure Asynchronous Uncertified DAG: `Mahi-Mahi` (`Profile C-AS` `[R6]`) + PQ `HashRand` Coin (`PQ-02`)
+* **Mahi-Mahi** (`IEEE ICDCS 2025`, `arXiv:2410.08670v2` `[R6]`) advances rounds clocklessly as soon as `>= zeta_E` stake arrives (`1Δ/round`) and overlaps 5-round waves (`Propose → Vote → Boost → Ack → Coin Reveal`).
+* **Post-Quantum Upgrade (`PQ-02`):** Classical Mahi-Mahi uses a `BLS12-381` threshold signature coin, which Shor's algorithm breaks. Phase 2 replaces `BLS12-381` with a **Post-Quantum `HashRand` / Shamir `AVSS` Common Coin (`SHA3-256` Merkle commitments + `ML-KEM-768` encrypted `(f+1, N)` Shamir shares over `GF(2^128)` locked at `Joint-Epoch Freeze e-2`)**:
+  * Nobody knows wave `w`'s coin value during rounds `Propose..Ack`.
+  * In the reveal round, `f + 1` honest Pillars reveal their pre-committed Shamir shares (`32 B` share + `~320 B` `SHA3-256` Merkle path), uniquely reconstructing `Coin_w = SHA3-256(Reconstruct(shares))` with **zero grinding/bias** and **100% post-quantum security**!
+
+### 2.4 Adaptive Shared-DAG Asynchronous Hybrid: `Steelhead` (`Profile B` `[R31]`)
+* Published by the Mysticeti & Mahi-Mahi authors (`arXiv:2609.30163v2` `[R31]` with Lean 4 mechanized proofs), **Steelhead** runs two disjoint reading domains over one uncertified DAG:
+  1. **`LEDGER` Domain:** Commits optimistically in **`3Δ` (`~350 ms`)** via `Mysticeti-C` rules during healthy intervals (`k_j > 1`), emitting **zero coin-reveal shares** on optimistic slots!
+  2. **`CONTROL(scan_id)` Domain:** Runs an asynchronous `Mahi-Mahi` control scan observing whether agreed `LEDGER` output advanced; if an attacker stalls optimistic leaders, `Steelhead` deterministically steps **`k_{j+1} = 1` (`100%` PQ `Mahi-Mahi` coin mode)** at the next interval boundary without wall-clock timeouts or view-change storms.
+
+---
+
+## 3. Summary Decision Matrix (`Zenon Phase 2`)
+
+| Candidate Profile | Healthy Commit | Under Async / BGP Attack | PQ Control Wire (`N=30..100`, `FN-DSA-512` + `50B` Bitmap) | Phase 2 Disposition |
+|---|---|---|---|---|
+| **`Profile B`: PQ `Steelhead`** | **`3Δ` (`~350 ms`)** | **`5Δ` PQ `HashRand` Coin** (`k → 1`) | **`1.95 – 6.50 Mbps`** | **#1 Primary Phase 2B Engine** |
+| **`Profile C-AS`: PQ `Mahi-Mahi`** | `4–5Δ` (`~550–650 ms`) | **`5Δ` PQ `HashRand` Coin** | **`2.10 – 7.10 Mbps`** | **#2 Guaranteed Pure-Async Fallback** |
+| **`Profile C-PS`: `Mysticeti-C` / `Starfish`** | `3–4Δ` | Stalls until GST | `1.95 – 6.50 Mbps` | **Testbed Controls Only** *(ineligible standalone)* |
+| **`Profile P3`: PQ `Bluestreak` Sparse** | `4.5Δ` | Stalls until GST | `~1.9 – 6.4 Mbps` (`O(1)` ord.) | **`N > 400` Horizon** *(awaits weighted PQ async coin)* |
+
+================================================================================
+CHAPTER 07 / 24: First-Principles Capacity & The 5 Concentric Scaling Regimes
+FILE: docs/research/throughput-and-scaling-math.md | URL: https://0x3639.com/zenon-phase-2/docs/research/throughput-and-scaling-math
+================================================================================
+
+# First-Principles Capacity: From Sovereign PQ Pi 5 Core to Unbounded Edge TPS
+
+> **60-Second TL;DR:** Monolithic L1 replication cannot scale to millions of post-quantum transactions per second without evicting residential validators. **Zenon Phase 2** achieves both **Raspberry Pi 5 L1 sovereignty (`<= 25 Mbps`)** and **unbounded global throughput** via **5 concentric physical scaling regimes**:
+> - **Regime 0 (Feeless PQ L1 Block-Lattice):** `200–1,200` PQ txs/s on a `25 Mbps` Pi 5 (`100k–250k` PQ blocks/s on `1 Gbps` enterprise hardware) with `AccountStore[0x09]` PK caching and post-finality witness pruning.
+> - **Regime 1 (Unsharded Proof-First `Zeno` DA):** `~10,400,000 TPS` state-diff ceiling (`12 B/tx` on `1 Gbps` DA mirror; `~90 KiB` pure-hash STARK proof compresses PQ signatures `27x`!).
+> - **Regime 2 (Sharded Sentinel `2D AVID` + DAS):** `400,000,000+ TPS` data-plane ceiling scaling `O(S)` across `SHA3-256` erasure-coded Sentinel cohorts.
+> - **Regime 3 (Recursive Pure-Hash STARK Anchor):** `800M – 8B+ TPS` Validium/Sovereign-DA verification ceiling (`~2 ms` pure-Go `WHIR`/`Plonky3` verify, zero elliptic pairings).
+> - **Regime 4 (Unbounded P2P Edge Channels):** **Strictly Unbounded (`O(Active Channel Pairs)`)**—peer-to-peer `FN-DSA-512` Commit Channels, PQ `PTLC`s, and `SHA-256` Lightning `HTLC`s consume **`0` Pillar bytes and `0` Sentinel bytes per off-chain hop**.
+
+---
+
+## 1. Summary of the 5 Concentric Physical Scaling Regimes (Post-Quantum Grounded)
+
+| Scaling Regime | Active Physical Bound | Post-Quantum First-Principles Equation | Capacity Ceiling |
+|---|---|---|---|
+| **0a. Sovereign PQ L1** *(Pi 5 `RFC-00`: `4c, 8GB, 100/25 Mbps`)* | `25 Mbps` residential uplink & `150 TB/yr` NVMe endurance | PK-cached `FN-DSA-512` (`~970 B` block) or `ML-DSA-44` (`~2,720 B` block); witnesses pruned post-finality | **`200 – 1,200` PQ L1 txs/s** *(feeless via `QSR` Plasma / `Equi-X`)* |
+| **0b. Enterprise PQ L1** *(`16–32c` / `1–10 Gbps` server)* | Multi-core `FN-DSA-512` / `ML-DSA-44` NTT CPU + NVMe IOPS | `32` cores × `~28,000` `FN-DSA-512` verifies/s/core (bounded by `1–2 Gbps` wire) | **`100,000 – 250,000` PQ blocks/s** *(datacenter ceiling only `H08/H10`)* |
+| **1. Unsharded `Zeno` Rollup DA** *(Pure-Hash STARK + `1 Gbps` DA)* | Single-Sentinel `1 Gbps` (`125 MB/s`) state-diff stream (`<1%` Pi 5 Pillar load) | `(125 MB/s) / (12 B/tx compressed ZK state-diff)`; `~90 KiB` `WHIR` STARK verified in `~2 ms` | **`~10,400,000 TPS`** *(data-plane ceiling; prover-gated)* |
+| **2. Sharded Sentinel `2D AVID` + DAS** *(`SHA3-256` Reed-Solomon across `S` cohorts)* | Aggregate Sentinel shard bandwidth (`S × B_shard`) | `(100 shard cohorts × 50 MB/s) / (12 B/tx)` *(scales linearly `O(S)` with Sentinels `H11`)* | **`400,000,000+ TPS`** *(sharded DA ceiling; prover-gated)* |
+| **3. Recursive Pure-Hash STARK Anchor** *(Validium / Sovereign DA)* | L1 pure-Go `WHIR`/`Plonky3` verify CPU (`~1.5–2.5 ms` per proof) | Parallel `Keccak`/`Poseidon2` FRI checks × `(10,000 – 100,000` PQ txs/recursive proof`)` | **`800M – 8B+ TPS`** *(L1 verifier ceiling; zero `BN254` pairings)* |
+| **4. Edge PQ Commit & HTLC Channels** *(Bilateral & multi-hop routed P2P links)* | **`0` bytes of L1 consensus or Sentinel DA per off-chain hop** | `O(Active Peer-to-Peer Channel Pairs × Direct TCP/QUIC Link Speed)` | **Strictly Unbounded Edge TPS** *(scales linearly with users & AI agents)* |
+
+---
+
+## 2. How Proof-First Batching Solves the Post-Quantum Bandwidth Multiplier (`PQ-04`)
+
+A raw post-quantum signature (`666 B` `FN-DSA-512` or `2,420 B` `ML-DSA-44`) is `10x–38x` larger than a `64 B` `Ed25519` signature. Zenon Phase 2 neutralizes this overhead at **three escalating levels**:
+
+1. **Level 1 — Sequential Account-Chain Public-Key Caching (`AccountStore[0x09]`):**
+   Omits the `897 B` (`FN-DSA-512`) or `1,312 B` (`ML-DSA-44`) public key on every transaction after `Height = 1`, cutting L1 wire bytes by **`35%–57%`**.
+2. **Level 2 — SegWit-Style Post-Finality Witness Pruning:**
+   Because `PublicKey`, `Signature`, and `ProofWitness` are excluded from `AccountBlock.ComputeHash()` (`306 B`) and `smt-v1` `StateRoot`, Sovereign Raspberry Pi 5 nodes prune raw witness bytes older than `FinalityRollbackWindow`—keeping permanent NVMe growth at **`~300 B/tx`** (identical to classical Alphanet!).
+3. **Level 3 — Proof-First `Zeno` STARK Compression (`27x` Bandwidth Reduction):**
+   Inside `Zeno` domains (`d_wasm`, `d_zvm`, `d_accounts`), users sign transactions with PQ keys (`ML-DSA-44` / `FN-DSA-512`), and the executor proves `1,000` PQ signatures + state transitions inside **one `~90 KiB` pure-hash `WHIR`/`Plonky3` STARK** (`90 B/tx` amortized witness + `12 B/tx` state diff = **`102 B/tx` total**—**smaller than a raw classical `Ed25519` transaction**!).
+
+---
+
+## 3. Why Regime 4 (P2P Edge Channels) Is Genuinely Unbounded
+
+In **Regimes 0–3**, every transaction still consumes a non-zero slice of shared global capacity (`Global TPS = Shared Capacity / Footprint per Tx`).
+
+In **Regime 4**, that global denominator becomes **zero (`0 bytes/hop` on Pillars and Sentinels)**:
+
+1. **Open Once for `$0` Gas in `<= 1.0 s`:** Two accounts (users, DEX routers, IoT devices, or AI agents) lock `ZNN`, `QSR`, or `zBTC` on Zenon L1 using feeless `QSR` Plasma.
+2. **Stream Unlimited Off-Chain Updates in `1` P2P RTT (`10–50 ms`):**
+   * Counterparties exchange compact `FN-DSA-512` (`666 B`) signed channel state updates `(channelId, seqNonce, balA, balB)` directly over encrypted `X25519MLKEM768` P2P streams—or route multi-hop payments across channel hubs via **`SHA-256` / `SHA3-256` `HTLC`s** (natively compatible with the **Bitcoin Lightning Network** and `128-bit` Grover-safe!).
+   * While Pair #1 exchanges `5,000` micro-payments/sec (e.g., per-token AI inference billing), **10,000,000 other independent pairs** can simultaneously exchange `5,000` updates/sec over their own TCP/QUIC connections. Because **zero bytes** touch Pillars or Sentinels during operation, pairs never contend with one another.
+3. **Settle Net Balances Safely Under Mandatory Asynchronous Liveness:**
+   * After millions of off-chain updates, `1` cooperative L1 transaction settles the final net balance.
+   * If a counterparty disappears or broadcasts a stale state, **Momentum-Mahi's mandatory asynchronous liveness (`Steelhead` / `Mahi-Mahi`)** + feeless Plasma guarantees the honest party can **always** submit the highest-nonce commitment on L1 before the dispute timelock expires—eliminating Bitcoin/Ethereum congestion fee-spike attacks.
+
+*(See [Regime 4 Unbounded Edge Channels](https://0x3639.com/zenon-phase-2/docs/proof-first-and-btc/unbounded-edge-channels) for the normative channel & `PTLC`/`HTLC` wire specification.)*
+
+================================================================================
+CHAPTER 08 / 24: 0x02 PQ Addresses, AuthRegistryContract (#14), H+1 Activation & Wallet KDF
+FILE: docs/post-quantum/addresses-and-key-derivation.md | URL: https://0x3639.com/zenon-phase-2/docs/post-quantum/addresses-and-key-derivation
+================================================================================
+
+# `0x02` PQ Addresses, `AuthRegistryContract` (`#14`), `H+1` Activation & Wallet KDF
+
+> **60-Second TL;DR:** Keep `types.Address` at **exact 20 bytes (`z1...` Bech32)** so all embedded contracts, ABI words, `AccountHeader`s (`60 B`), and `smt-v1` storage keys remain 100% unchanged. Introduce user class byte **`0x02`** (`PQUserAddrByte`) for fresh post-quantum accounts, deploy **`AuthRegistryContract` (`Embedded Contract #14`, collision-free alongside `SettlementContract #13`)** so existing `0x00` addresses with locked `Stake`, `Pillar`, or `Sentinel` positions rotate to a PQ key **in place** with **`ConfirmationMomentumHeight + 1` lock-free activation (`PQ-05`)**, and derive all PQ keys deterministically from existing 24-word `BIP-39` mnemonics.
+
+---
+
+## 1. Preserving the 20-Byte `types.Address` Invariant
+
+In `go-zenon-v1/internal/types/address.go:11-28`, `Address` is a `[20]byte` value type permeated throughout consensus:
+* Every ABI `"address"` parameter across all embedded contracts (`internal/codec/abi/`) unpacks into `[20]byte`.
+* `types.AccountHeader` (`internal/types/account_header.go`) is a fixed `60-byte` tuple `Address[20] || Hash[32] || Height[8]` sorted lexicographically inside `Momentum.Content`.
+* `AccountBlock.ComputeHash()` (`internal/nom/account_block.go:152-153`) places `Address` at bytes `104..124` and `ToAddress` at `124..144` of the fixed `306-byte` preimage.
+
+Zenon's existing **class byte `addr[0]`** cleanly namespaces post-quantum accounts inside the exact 20-byte envelope:
+
+| `addr[0]` | Constant Name | Bech32 Prefix (`HRP = "z"`) | Meaning & Payable Status |
+|:---:|---|---|---|
+| `0x00` | `UserAddrByte` | `z1q...` | Legacy `Ed25519` user address (rotatable in place via `AuthRegistryContract #14`) |
+| `0x01` | `ContractAddrByte` | `z1qxemdedded...` | Canonical Embedded Contract address (`#1..#12` Phase 1, `#13` `Settlement`, `#14` `AuthRegistry`) |
+| **`0x02`** | **`PQUserAddrByte`** | **`z1z...` / `z1y...`** | **Native Post-Quantum user address** (`algID` in `{0x01, 0x02, 0x03, 0x81}`) |
+
+---
+
+## 2. Canonical `0x02` Address Derivation Formula
+
+To prevent cross-algorithm preimage grinding, a `0x02` address hashes a domain-separated ASCII tag, the 1-byte `algID`, and the exact canonical public key encoding:
+
+```text
+DomainTag   = "zenon-pq-addr:v1"                 // 16 ASCII bytes
+Preimage    = DomainTag || [algID] || pqPubKey   // 17 + len(pqPubKey) bytes
+Digest      = FIPS202_SHA3_256(Preimage)         // 32 bytes
+Address[0]  = 0x02
+Address[1:] = Digest[0:19]                       // 19 bytes (152 bits -> 2^76 serial Grover)
+```
+
+| `algID` | Scheme | `len(pqPubKey)` | Exact `Preimage` Length | Allowed on `0x02` Address? |
+|:---:|---|---:|---:|:---:|
+| `0x01` | `ML-DSA-44` (FIPS 204) | `1,312 B` | `1,329 B` | Yes (Phase 2A Day 1) |
+| `0x02` | `FN-DSA-512` (FIPS 206) | `897 B` | `914 B` | Yes (Phase 2A Day 1) |
+| `0x03` | `SLH-DSA-SHAKE-128s` (FIPS 205) | `32 B` | `49 B` | Yes (Phase 2A Day 1) |
+| `0x81` | `Hybrid Ed25519 + ML-DSA-44` | `1,344 B` | `1,361 B` | Yes (Transition Defense-in-Depth) |
+
+---
+
+## 3. In-Place Key Rotation via `AuthRegistryContract` (`Embedded Contract #14`)
+
+### 3.1 Resolving Contract Slot Collision (`PQ-06` Fix)
+In `Zeno-L2`, **`SettlementContract`** already occupies **Embedded Contract `#13`** (`z1qxemdeddedxsettlementxxxxxxxxxxqtmqrx9`). Zenon Phase 2 assigns **`AuthRegistryContract`** to **Embedded Contract `#14`** (`z1qxemdeddedxauthregystryxxxxxxxxx8c2v7m`), gated by `PQAccountsSpork` (`Spork #10`).
+
+### 3.2 Why In-Place Key Rotation Is Mandatory on Zenon
+Four embedded contracts bind high-value state to an immutable `0x00` `types.Address` that **cannot** be moved via `UserSend`:
+1. **`PillarContract`:** `UpdatePillar` rotates `BlockProducingAddress` and `RewardWithdrawAddress`, **never `StakeAddress`** (`15,000 ZNN` locked; revoking destroys the Pillar slot permanently).
+2. **`StakeContract`:** `1–12` month time-locked ZNN stakes can only be cancelled after expiration by the original `Address`.
+3. **`SentinelContract` (`5,000 ZNN + 50,000 QSR`)** and **Governance (`SporkAddress`, `BridgeAdministrator`, `Settlement` Admin)**.
+
+### 3.3 `AuthRegistryContract` (`#14`) ABI & `H+1` Lock-Free Parallel Activation (`PQ-05` Fix)
+
+```json
+[
+  {"type":"function","name":"RotateKey","inputs":[
+    {"name":"algId","type":"uint8"},
+    {"name":"newPublicKey","type":"bytes"},
+    {"name":"newKeyPopSignature","type":"bytes"},
+    {"name":"revokeLegacy","type":"bool"}
+  ]},
+  {"type":"function","name":"RescueWithPoKoS","inputs":[
+    {"name":"targetAddress","type":"address"},
+    {"name":"algId","type":"uint8"},
+    {"name":"newPublicKey","type":"bytes"},
+    {"name":"newKeyPopSignature","type":"bytes"}
+  ]},
+  {"type":"variable","name":"authRecord","inputs":[
+    {"name":"algId","type":"uint8"},
+    {"name":"publicKeyHash","type":"hash"},
+    {"name":"publicKey","type":"bytes"},
+    {"name":"legacyRevoked","type":"bool"},
+    {"name":"effectiveMomentumHeight","type":"uint64"}
+  ]}
+]
+```
+
+*(Note: For `RescueWithPoKoS`, the `~65–110 KiB` pure-hash `WHIR`/`Plonky3` STARK proof is carried in the prunable `AccountBlock.ProofWitness` envelope rather than `block.Data`—see [Day-1 Ed25519-PoKoS Rescue](https://0x3639.com/zenon-phase-2/docs/post-quantum/ed25519-pokos-seed-rescue).)*
+
+#### Closing the Stage-2 Parallel Pre-Verification Race (`PQ-05` Fix)
+If an account submitted `RotateKey` (`Height = k`) and a `newPublicKey`-signed block (`Height = k+1`) inside the **same** `Momentum` / `SubDAG`, lock-free parallel Stage-2 `PreverifyAccountBlock` would race `AuthRegistryContract`'s sequential `ContractReceive` execution!
+
+**Normative `H+1` Rule:**
+* When `AuthRegistryContract` executes `RotateKey` or `RescueWithPoKoS` inside `Momentum` height `H`, it writes `effectiveMomentumHeight = H + 1` (`1.0 s` later under `Momentum v4`).
+* User blocks whose `MomentumAcknowledged.Height >= effectiveMomentumHeight` (or committed in Momentums `>= H + 1`) resolve `ActiveKey = authRecord.publicKey`; blocks in Momentum `H` continue resolving the pre-`H` active key.
+* **Result:** Within every `Momentum` / `SubDAG` batch, **every account's active authentication key is 100% immutable across the entire batch**, preserving lock-free `GOMAXPROCS` Stage-2 parallel verification with zero intra-batch state hazards!
+
+---
+
+## 4. Deterministic `BIP-39` Key Derivation (Zero New Seed Phrases)
+
+To guarantee strict cryptographic domain separation from classical `SLIP-0010` (`"ed25519 seed"`), post-quantum keys derive from the user's **existing 24-word `BIP-39` mnemonic** (`bip39Seed64`) under a dedicated master HMAC key and hardened subtree:
+
+```text
+Master Node:    HMAC-SHA512(Key = "zenon-pq-slip0010:v1", Data = bip39Seed64)
+Derivation:     m / 44' / 73404' / 1' / <algId>' / <accountIndex>'
+```
+
+| `algId'` Segment | Target Scheme | Deterministic Key Extraction from 32-Byte Leaf `SLIP0010Key.Key` |
+|:---:|---|---|
+| `1'` (`0x80000001`) | `ML-DSA-44` | `mldsa.NewPrivateKey(mldsa.MLDSA44(), leaf.Key[0:32])` (Go 1.26 stdlib) |
+| `2'` (`0x80000002`) | `FN-DSA-512` | `SHAKE256("zenon-fndsa512-keygen:v1" \|\| leaf.Key[0:32], 64)` → FIPS 206 deterministic keygen |
+| `3'` (`0x80000003`) | `SLH-DSA-SHAKE-128s` | `SHAKE256("zenon-slhdsa128s-keygen:v1" \|\| leaf.Key[0:32], 48)` → `(SK.seed, SK.prf, PK.seed)` |
+
+================================================================================
+CHAPTER 09 / 24: AccountBlock v2, algID Witness Envelope, PK Caching & Witness Pruning
+FILE: docs/post-quantum/account-blocks-and-pk-caching.md | URL: https://0x3639.com/zenon-phase-2/docs/post-quantum/account-blocks-and-pk-caching
+================================================================================
+
+# `AccountBlock v2`, `algID` Witness Envelope, PK Caching & Witness Pruning
+
+> **60-Second TL;DR:** Activate `AccountBlock.Version = 2` under `PQAccountsSpork` (`Spork #10`) while keeping the **exact `306-byte` `AccountBlock.ComputeHash()` preimage** unchanged across both post-quantum signatures and `Equi-X` client PoW! Prefix `PublicKey` (tag 22) and `Signature` (tag 23) with a 1-byte `algID`, add optional prunable `ProofWitness` (tag 24, `<= 256 KiB`) for `Zeno` `SubmitBatch` and `Ed25519-PoKoS`, cache each account's PQ `PublicKey` once in `AccountStore[0x09]`, and require `PublicKey = nil` on all subsequent blocks—saving **`1,313 B`** per `ML-DSA-44` tx and **`898 B`** per `FN-DSA-512` tx.
+
+---
+
+## 1. Preserving the Exact `306-Byte` `AccountBlock.ComputeHash()` Preimage
+
+In `go-zenon-v1/internal/nom/account_block.go:124-166`, `AccountBlock.Hash` hashes a fixed `306-byte` stack buffer:
+
+```text
+Bytes   0..8   : be_u64(Version)               // 1 -> 2 post-PQAccountsSpork
+Bytes   8..16  : be_u64(ChainIdentifier)       // 1 on Alphanet
+Bytes  16..24  : be_u64(BlockType)             // 1..5
+Bytes  24..56  : PreviousHash[32]
+Bytes  56..64  : be_u64(Height)
+Bytes  64..104 : MomentumAcknowledged[40]      // Hash[32] || be_u64(Height)
+Bytes 104..124 : Address[20]
+Bytes 124..144 : ToAddress[20]
+Bytes 144..176 : Amount[32]
+Bytes 176..186 : TokenStandard[10]
+Bytes 186..218 : FromBlockHash[32]
+Bytes 218..250 : SHA3_256(DescendantHashes)[32]
+Bytes 250..282 : SHA3_256(Data)[32]
+Bytes 282..290 : be_u64(FusedPlasma)
+Bytes 290..298 : be_u64(Difficulty)
+Bytes 298..306 : Nonce[8]                      // SHA3-256 PoW nonce OR SHA3-256(EquiXProof24)[0:8]!
+```
+
+> **[TIP: Unified `ComputeHash()` Reconciliation (`Equi-X` + PQ + STARK Witnesses)]**
+> 1. **`PublicKey` (tag 22)**, **`Signature` (tag 23)**, **`ProofWitness` (tag 24)**, and **`EquiXSolution` (`16 B`, tag 25)** all sit **outside** `ComputeHash()`!
+> 2. When `Equi-X` client PoW is used (`Difficulty > 0` on `Version == 2`), `Nonce[8]` stores the 8-byte `Equi-X` salt hashed inside `ComputeHash()`, while `EquiXSolution[16]` is verified as part of the witness—keeping `ComputeHash()` at **exact `306` bytes** in all modes!
+> 3. When `ProofWitness` (`tag 24`) is non-empty (used exclusively by `Settlement.SubmitBatch` and `AuthRegistry.RescueWithPoKoS`), `block.Data` embeds `proofDigest = SHA3-256(ProofWitness)` (`32 B`), cryptographically binding `ProofWitness` to `block.Hash` and the sender's PQ signature while keeping `ProofWitness` **100% prunable after finality**!
+
+---
+
+## 2. Canonical `algID` Witness Wire Envelope (`Version == 2`)
+
+```text
+PublicKeyWire := []byte{}                       // Omitted when cached in AccountStore[0x09] or AuthRegistry!
+              OR [algID] || RawPublicKeyBytes
+
+SignatureWire := [algID] || RawSignatureBytes
+```
+
+| `algID` | Constant | `len(PublicKeyWire)` (When Present) | `len(SignatureWire)` (Required on User Blocks) | Domain-Separated Signing Context |
+|:---:|---|---:|---:|---|
+| `0x00` | `AlgEd25519` | `33 B` *(or `32 B` in `v1`)* | `65 B` *(or `64 B` in `v1`)* | `block.Hash[:]` (`32 B`) |
+| **`0x01`** | **`AlgMLDSA44`** | **`1,313 B`** | **`2,421 B`** | `block.Hash[:]` with FIPS 204 `ctx = "zenon-ab:v2"` |
+| **`0x02`** | **`AlgFNDSA512`** | **`898 B`** | **`667 B`** | `"zenon-ab:v2" \|\| block.Hash[:]` |
+| **`0x03`** | **`AlgSLHDSA128s`** | **`33 B`** | **`7,857 B`** | `block.Hash[:]` with FIPS 205 `ctx = "zenon-ab:v2"` |
+| `0x81` | `AlgHybridEdMLDSA44` | `1,345 B` | `2,485 B` | Both `Ed25519` AND `ML-DSA-44` (`ctx = "zenon-ab:v2"`) MUST verify |
+
+Any malformed length or failed signature MUST return `vmerr.ErrABSignatureInvalid` (never panicking and never returning `ErrVerifierInternal`).
+
+---
+
+## 3. Sequential Account-Chain Public-Key Caching (`AccountStore[0x09]`)
+
+Each user `AccountStore` (`internal/chain/account_store.go`) adds sub-key `PrefixAccountPubKey = [0x09]` storing `PublicKeyWire` (`[algID] || RawPublicKeyBytes`), mirrored inside the lock-free 256-shard `HotStateCache`:
+
+1. **Resolution Precedence (Deterministic & Lock-Free in Stage 2):**
+   * **Path A (`AuthRegistry` Active Record with `effectiveMomentumHeight <= currentMomentumHeight`):** Resolve `ActiveKey = authRecord.publicKey`; require `len(block.PublicKey) == 0` (`ErrABPublicKeyMustBeCached` otherwise).
+   * **Path B (`AccountStore[0x09]` Populated):** Resolve `ActiveKey = AccountStore[0x09]`; require `len(block.PublicKey) == 0`.
+   * **Path C (`First v2 Block` — Uncached):** Require `len(block.PublicKey) > 0`, verify `block.Address == DeriveAddress(block.PublicKey)`, verify `SignatureWire`, and persist `block.PublicKey` to `AccountStore[0x09]` inside the block's `storage.Patch`.
+2. **Peer-Quarantine Safety (`wrapIfBodyTampered`):**
+   Update `internal/vm/verifier/momentum.go:331` so any uncommitted tampering of `PublicKey`, `Signature`, `ProofWitness`, or `EquiXSolution` inside a `DetailedMomentum` whose `blk.Header() == m.Content[i]` wraps as `vmerr.UncommittedBodyError`—preventing malicious peers from getting valid `Momentum.Hash` headers blacklisted.
+
+---
+
+## 4. Post-Finality Witness Pruning (`0 GB/yr` Extra Sovereign Disk Growth)
+
+Because `PublicKey` (`tag 22`), `Signature` (`tag 23`), and `ProofWitness` (`tag 24`) are **never** folded into `AccountBlock.ComputeHash()`, `Momentum.ChangesHash`, or `smt-v1` `Momentum.StateRoot`:
+* **Sovereign Raspberry Pi 5 Pillars (`WitnessArchive: false` default):** Retain full witnesses for the most recent `14` epochs (`1,209,600` `1s` Momentums) to serve syncing peers, then background-compact witness tags `22..24` out of historical `AccountBlock` records while preserving every `306-byte` header, `Data`, `smt-v1` state root, and `MomentumQC`!
+* **Provisioned Archival Sentinels (`WitnessArchive: true`):** Retain 100% of historical signatures and STARK proofs inside `ManifestV1` coded archive segments (`2D AVID`).
+
+================================================================================
+CHAPTER 10 / 24: Dynamic Plasma Witness Pricing, uint64 SporkMask & 1.0s Cadence Calibration
+FILE: docs/post-quantum/dynamic-plasma-and-dos.md | URL: https://0x3639.com/zenon-phase-2/docs/post-quantum/dynamic-plasma-and-dos
+================================================================================
+
+# Dynamic Plasma Witness Pricing, `uint64` `SporkMask` & `1.0s` Cadence Calibration
+
+> **60-Second TL;DR:** `GetBasePlasmaForAccountBlock` (`internal/pow/plasma.go:269`) currently charges `0` plasma for `PublicKey` and `Signature` and packs spork flags into an 8-bit `uint8` `SporkMask`. **Zenon Phase 2** (1) widens `SporkMask` to **`uint64`** (`PQ-06`), (2) adds a **100% stateless `WitnessPlasma` surcharge** (`17` plasma/excess witness byte + compute weight) covering `PublicKey`, `Signature`, and `ProofWitness`, and (3) calibrates `DynamicPlasma` targets for **`1.0 s` `Momentum v4` cadence (`PQ-09`)**.
+
+---
+
+## 1. Widening `SporkMask` from `uint8` to `uint64` (`PQ-06` Fix)
+
+`go-zenon-v1` already defines 8 Phase 1 Alphanet sporks (`params.go:256-265`). Adding `StateRootSpork` (`#9`), `PQAccountsSpork` (`#10`), `MomentumMahiPQSpork` (`#11`), `ProofFirstZenoSpork` (`#12`), `BitcoinAndEdgeSpork` (`#13`), and `LegacyCryptoSunsetSpork` (`#14`) overflows an 8-bit `SporkMask`.
+
+In Pre-Fork `v1.1`, `type SporkMask uint8` (`internal/pow/plasma.go:45`) is widened to **`type SporkMask uint64`** with monotonic implication closure:
+
+```text
+Bit 0..7  : Existing 8 Alphanet Sporks (Accelerator .. EpochRewardTerms)
+Bit 8     : SporkBitStateRoot          (#9  — Momentum v3 smt-v1 StateRoot)
+Bit 9     : SporkBitPQAccounts         (#10 — AccountBlock v2, 0x02 Addr, AuthRegistry #14, WitnessPlasma, PoKoS)
+Bit 10    : SporkBitMomentumMahiPQ     (#11 — 1.0s Momentum v4, Steelhead/Mahi-Mahi, FN-DSA-512 QC, PQ Coin)
+Bit 11    : SporkBitProofFirstZeno     (#12 — SettlementContract #13 ZK_VALIDITY, Pure-Hash WHIR STARKs)
+Bit 12    : SporkBitBitcoinAndEdge     (#13 — d_btc SPV STARK, PQ PTLC types 3..4, Edge Commit Channels)
+Bit 13    : SporkBitLegacyCryptoSunset (#14 — Disable raw Ed25519 & secp256k1; keep PoKoS open forever)
+```
+
+---
+
+## 2. Stateless Post-Quantum & STARK `WitnessPlasma` Formula
+
+When `SporkBitPQAccounts` is active and `block.Version >= 2` (for non-embedded senders `!types.IsEmbeddedAddress(block.Address)`):
+
+```text
+CanonicalBasePlasma(block) = LegacyBasePlasma(block) + WitnessPlasma(block)
+
+TotalWitnessBytes   = len(block.PublicKey) + len(block.Signature) + len(block.ProofWitness)
+ExcessWitnessBytes  = max(0, TotalWitnessBytes - 96)
+ABWitnessBytePlasma = 17      // Exact 1:4 SegWit witness discount vs. ABByteDataPlasma (68)!
+
+VerifyComputePlasma(algID, hasProofWitness):
+  SigVerifyPlasma:
+    0x00 (Ed25519)            ->      0
+    0x01 (ML-DSA-44)          ->  2,100   (+1.0 QSR fusion unit; ~45 µs)
+    0x02 (FN-DSA-512)         ->  1,050   (+0.5 QSR fusion unit; ~35 µs)
+    0x03 (SLH-DSA-SHAKE-128s) -> 42,000   (+20.0 QSR fusion units; ~1.8 ms Keccak tree)
+    0x81 (Hybrid Ed+MLDSA44)  ->  3,150   (+1.5 QSR fusion units; ~80 µs)
+  StarkVerifyPlasma (iff len(block.ProofWitness) > 0):
+    0x10 (WHIR/Plonky3 STARK) -> 52,500   (+25.0 QSR fusion units; ~2.0 ms pure-Go FRI check)
+
+WitnessPlasma(block) = ExcessWitnessBytes * 17 + SigVerifyPlasma(algID) + StarkVerifyPlasma
+```
+
+### Resulting Feeless `QSR` Fusion & Client PoW Schedule (`1.0x` Base Price)
+
+| Transaction Workload (`AccountBlock v2`) | `TotalWitnessBytes` | Total `CanonicalBase` Plasma | Equivalent Fused `QSR` (`2,100` plasma / QSR) | Client `Equi-X` PoW Time (0-QSR Fallback) |
+|---|---:|---:|---:|---:|
+| **`FN-DSA-512` Repeat Tx (PK Cached)** | **`667 B`** | **`31,757`** | **`~15.2 QSR`** | `~50 ms` |
+| `FN-DSA-512` First Tx (`H = 1` w/ PK) | `1,565 B` | `47,023` | `~22.4 QSR` | `~75 ms` |
+| **`ML-DSA-44` Repeat Tx (PK Cached)** | **`2,421 B`** | **`62,625`** | **`~29.9 QSR`** | `~100 ms` |
+| `ML-DSA-44` First Tx (`H = 1` w/ PK) | `3,734 B` | `84,946` | `~40.5 QSR` | `~135 ms` |
+| **`SLH-DSA-SHAKE-128s` Cold Vault Tx** | **`7,857 B`** | **`194,937`** | **`~92.9 QSR`** | `~310 ms` |
+| **`Zeno` `SubmitBatch` / `PoKoS` (`90 KiB` STARK)** | **`94,581 B`** | **`1,711,245`** | **`~814.9 QSR`** *(amortized `< 0.82 QSR/tx` over 1,000 L2 txs!)* | `~2.4 s` |
+
+> **[INFO: 100% Stateless Verification Invariant Preserved]**
+> `GetBasePlasmaForAccountBlock(blk, sporkMask)` inspects **only** `len(blk.PublicKey)`, `len(blk.Signature)`, `len(blk.ProofWitness)`, and `blk.Signature[0]`—requiring **zero database reads** during mempool admission or parallel Stage-2 pre-verification!
+
+---
+
+## 3. Calibrating `DynamicPlasma` for `1.0 s` `Momentum v4` Cadence (`PQ-09` Fix)
+
+When `SporkBitMomentumMahiPQ` (`Spork #11`) shifts public Momentum cadence `10x` faster from `10.0 s` (`Momentum v3`) to **`1.0 s` (`Momentum v4`)**:
+1. **Per-Momentum Plasma Ceiling & Targets:**
+   * In Phase 2A (`10 s` `Momentum v3`), raise `DefaultMaxBasePlasmaInMomentum` from `4,200,000` → `12,600,000` (`~200` cached `ML-DSA-44` or `~396` cached `FN-DSA-512` blocks per `10 s` = `20–40 TPS`).
+   * At Phase 2B activation (`1.0 s` `Momentum v4`), set per-1s-Momentum `MaxBasePlasmaInMomentum = 4,200,000` (`FusedPlasmaTarget = 1,050,000`, `PowPlasmaTarget = 1,050,000`) and `MaxMomentumContentBytes = 1,048,576` (`1.0 MiB/s = 8.38 Mbps` max burst).
+   * **Result on Sovereign Raspberry Pi 5:** Sustained `1.0x`-price target admits `~67` `ML-DSA-44` or `~132` `FN-DSA-512` L1 blocks **every second** (`67–132 L1 TPS` steady, `400 TPS` burst, `1.0–4.3 Mbps` wire)—fitting effortlessly inside the Pi 5 `25 Mbps` budget while `Zeno` STARK batches and Edge Channels scale throughput without bound!
+2. **Damping Step Scaling:** Scale `PriceChangeDenominator` `10x` (`20 → 200`) so Dynamic Plasma's exponential price response time constant remains identical in wall-clock seconds (`~200 s`) rather than oscillating `10x` faster.
+
+================================================================================
+CHAPTER 11 / 24: Day-1 Ed25519-PoKoS Zero-Knowledge Seed Rescue & Classical Sunset
+FILE: docs/post-quantum/ed25519-pokos-seed-rescue.md | URL: https://0x3639.com/zenon-phase-2/docs/post-quantum/ed25519-pokos-seed-rescue
+================================================================================
+
+# Day-1 `Ed25519-PoKoS` Zero-Knowledge Seed Rescue & Classical Curve Sunset
+
+> **60-Second TL;DR:** Every blockchain migrating off elliptic curves faces a painful trap: untouched hash-protected accounts (`Height = 0` on Zenon `0x00` `z1q...` addresses) expose their classical `Ed25519` public key the instant they broadcast a `UserReceive` or `RotateKey` transaction—AND freezing unmigrated accounts at sunset locks out dormant long-term holders. **Zenon Phase 2 solves both from Day 1 (`Spork #10`, `PQ-05` fix)** by deploying **`AuthRegistry.RescueWithPoKoS`** over the shared pure-Go `WHIR`/`Plonky3` STARK verifier! Any holder of a 24-word `BIP-39` mnemonic can rotate an untouched or dormant `0x00` address to `ML-DSA-44` / `FN-DSA-512` / `SLH-DSA-128s` **without ever revealing their `Ed25519` public key or signing with `Ed25519`**—both before and permanently after `LegacyCryptoSunsetSpork` (`Spork #14`).
+
+---
+
+## 1. Why `BIP-39` + `SLIP-0010` + `RFC 8032` Creates an Unbreakable Quantum Trapdoor
+
+Every standard Zenon wallet (`syrius`, `znn_cli_dart`, `go-zenon-v1/internal/crypto/slip0010.go` + `ed25519.go`) derives a legacy `0x00` account via four deterministic steps:
+
+```text
+Step 1 (BIP-39):    seed64   = PBKDF2_HMAC_SHA512(mnemonic, "mnemonic" || passphrase, 2048)
+Step 2 (SLIP-0010): master   = HMAC_SHA512("ed25519 seed", seed64)
+                    child_0  = HMAC_SHA512(master.ChainCode, 0x00 || master.Key || 0x8000002c) // 44'
+                    child_1  = HMAC_SHA512(child_0.ChainCode, 0x00 || child_0.Key || 0x80011ebc) // 73404'
+                    leaf     = HMAC_SHA512(child_1.ChainCode, 0x00 || child_1.Key || (0x80000000 + idx))
+Step 3 (RFC 8032):  h512     = SHA512(leaf.Key[0:32])
+                    scalar_s = Clamp25519(h512[0:32])
+                    pubKey_A = CompressEdwards([scalar_s] * B)
+Step 4 (Zenon):     addr20   = 0x00 || FIPS202_SHA3_256(pubKey_A)[0:19]
+```
+
+**Where Shor's Algorithm Hits a Brick Wall:**
+* Even if `pubKey_A` was previously exposed on-chain (`Height >= 1`), a quantum computer running Shor's algorithm **only recovers `scalar_s`** (inverting `[scalar_s] * B`).
+* **A quantum computer CANNOT invert `SHA512(leaf.Key[0:32])` to find `leaf.Key`!** Preimage search on 512-bit `SHA-512` requires `> 2^128` sequential Grover evaluations.
+* And if `targetAddress` has `Height == 0` (receive-only cold storage), **not even `pubKey_A` is on-chain**!
+
+---
+
+## 2. Why Enabling `RescueWithPoKoS` on Day 1 (Phase 2A) Fixes `PQ-05`
+
+In earlier drafts, `RescueWithPoKoS` was deferred until the final legacy-sunset spork—forcing untouched `0x00` whales who wanted to claim unreceived `UserSend`s during Phase 2A–2D to publish `pubKey_A` in a classical `BlockTypeUserReceive` first (exposing `pubKey_A` in the mempool and on-chain!).
+
+In **Zenon Phase 2**:
+1. **Shared Pure-Go STARK Verifier (`internal/crypto/zkverify`):** Both `AuthRegistry.RescueWithPoKoS (#14)` and `Settlement.SubmitBatch (#13)` call the **exact same `VerifyWHIRStark` pure-Go verifier** (`~1,200 LoC`, zero CGo, `SHA3-256` / `Keccak-f[1600]` transcript).
+2. **Zero-Exposure Onboarding for Receive-Only `0x00` Accounts:**
+   * Alice holds `100,000 ZNN` in unreceived sends at untouched `z1q_alice` (`Height = 0`).
+   * Using a fresh PQ relayer/fee-payer `0x02` account (derived from the *exact same* 24-word mnemonic! Free via client `Equi-X` PoW!), Alice submits `AuthRegistry.RescueWithPoKoS(z1q_alice, AlgMLDSA44, newPQPubKey, popSig)` with the `~85 KiB` STARK proof in `AccountBlock.ProofWitness`.
+   * At `Momentum H + 1`, `z1q_alice`'s active authentication key is `newPQPubKey` (`legacyRevoked = true`). Alice now claims all unreceived `ZNN` using `ML-DSA-44`—**her `Ed25519` public key is NEVER revealed at any point in history**!
+
+---
+
+## 3. Exact `R_PoKoS` Pure-Hash STARK Relation (`circuitId = 0x01`)
+
+### Public Inputs (`x` — Reconstructed Deterministically by `AuthRegistryContract #14`)
+* `chainIdentifier`: `uint64` (`1` on Alphanet)
+* `targetAddress`: `20-byte` `0x00` Zenon address (`authRecord` MUST NOT already exist in `AuthRegistry`)
+* `newKeyCommitment`: `SHA3-256("zenon-pokos-bind:v1" || [algId] || newPublicKey || senderAddress[20])` (`32 B` — cryptographically binds the STARK to both the destination PQ key and the submitting `AccountBlock.Address`, making mempool front-running mathematically impossible!)
+
+### Private Witness (`w` — Never Leaves User's Device)
+* `leafSeed32`: `32-byte` `SLIP-0010` child key `leaf.Key[0:32]`
+
+### Verified Constraints Inside `WHIR` / `Plonky3` (`KoalaBear` / `Goldilocks` Field + `SHA3-256` Merkle)
+1. Compute `h512 = SHA512(leafSeed32)`.
+2. Clamp `s = h512[0:32]` per RFC 8032 (`s[0] &= 248`, `s[31] &= 127`, `s[31] |= 64`).
+3. Compute fixed-base Edwards25519 scalar multiplication `A = [s]B` over `GF(2^255 - 19)` using precomputed window lookup tables (`~28,000` trace rows) and serialize compressed 32-byte `pubKey_A`.
+4. Assert `0x00 || FIPS202_SHA3_256(pubKey_A)[0:19] == targetAddress`.
+5. Absorb `(chainIdentifier, targetAddress, newKeyCommitment)` into the `SHA3-256` Fiat-Shamir sponge before sampling FRI/WHIR query challenges (`>= 128-bit` post-quantum soundness, `0` grinding bits or `16-bit` PoW grinding).
+
+* **Performance:** `~45,000` Plonky3 rows; client prove time **`~0.7 s` on laptop / mobile (`Syrius`)**; serialized `ProofWitness` **`~78–96 KiB`**; validator pure-Go verify time **`~1.9 ms`**.
+
+---
+
+## 4. Phase 2E Classical Curve Sunset (`Spork #14: LegacyCryptoSunsetSpork`)
+
+Once ecosystem wallets, Pillars, Sentinels, and exchanges complete PQ rotation (or immediately upon any credible CRQC milestone):
+1. `accountBlockVerifier` rejects `Version == 1` and `algID == 0x00` (`Ed25519`) across **100% of accounts**.
+2. `PtlcContract` rejects `Create` for classical `pointType` in `{0, 1, 2}`, and `Pillar.RegisterLegacy` (`secp256k1`) is disabled.
+3. **`AuthRegistry.RescueWithPoKoS` remains enabled permanently**, guaranteeing zero-confiscation sovereign recovery for every 24-word `BIP-39` holder decades into the post-quantum era.
+
+================================================================================
+CHAPTER 12 / 24: System Model, Quantized M=2,048 Quorums, Joint-Epoch Freeze & PQ Consensus Crypto
+FILE: docs/consensus/system-model-and-pq-crypto.md | URL: https://0x3639.com/zenon-phase-2/docs/consensus/system-model-and-pq-crypto
+================================================================================
+
+# System Model, Quantized `M=2,048` Quorums, `Joint-Epoch Freeze` & Post-Quantum Consensus Cryptography
+
+> **60-Second TL;DR:** Reconciling `ZDC-MM-ER-01 §2` (`C07, C08, H04, H05`) with Post-Quantum Audit Findings **`PQ-01`** and **`PQ-02`**, **Zenon Phase 2** eliminates `Ed25519` and `BLS12-381` from consensus completely:
+> 1. **Exact Quantized Virtual Shares (`M_shares = 2,048`):** Both consensus quorums (`zeta_E = floor(2*W/3) + 1`) and asynchronous coin thresholds (`T_coin = floor((W-1)/3) + 2`) operate over the **identical integer share vector `s_i`** (`C07` closed).
+> 2. **`FN-DSA-512` (`666 B`) + Epoch `XMSS-SHAKE` Validator Keys (`PQ-01`):** Keeps `1,000` DAG vertices/s (`N=100, 10 Hz`) at **`6.50 Mbps`** inside the Sovereign Raspberry Pi 5 `25 Mbps` cap.
+> 3. **Post-Quantum `HashRand` / Shamir `AVSS` Common Coin (`PQ-02`):** Replaces Shor-broken `BLS12-381` threshold coins with `SHA3-256` Merkle-committed `(T_coin, M_shares)` Shamir shares encrypted via Go 1.26 stdlib **`ML-KEM-768`** at **`Joint-Epoch Freeze (e-2)`** (`C08` closed)—unique (`1-bit`), unbiasable, and 100% post-quantum secure.
+
+---
+
+## 1. Epoch Committee, Distinct-Subject Quorums & Asynchronous Fault Model
+
+### 1.1 Deterministic Epoch Committee (`P_E`)
+Time is partitioned into sequential epochs `E in {0, 1, 2, ...}` (`EpochDuration = 86,400 s` = `86,400` `1.0 s` `Momentum v4` blocks). At the certified `EpochTerminalDescriptor(E - 1)`, every node deterministically derives `CommitteeManifest(E)`:
+* Active Pillars `P_E = {P_0, ..., P_{N-1}}` sorted canonically by 20-byte identity (`u16` index, zero floating-point math).
+* Quantized integer virtual shares `s_i` (`sum(s_i) = M_shares = 2,048`) derived via deterministic largest-remainder allocation from ZNN voting weights `w_i > 0`:
+  ```text
+  F_E    = floor((M_shares - 1) / 3)       // = 682 max Byzantine shares (< 1/3)
+  zeta_E = M_shares - F_E                  // = 1,366 supermajority quorum shares (>= 2/3 + 1)
+  T_coin = F_E + 1                         // = 683 coin reconstruction threshold
+  ```
+* **Subject-Binding Rule (`HR-02`):** Each Pillar `P_i`'s shares `s_i` MUST be counted **at most once** per `(subject, context)`, never unioning support across conflicting equivocation digests.
+* **Strict Separation of Authorities (`C07, C09`):** Consensus voting (`zeta_E`), PQ `AVSS` coin shares (`T_coin` out of `2,048`), and `2D AVID` erasure-coded custody rank (`distinct verified slot indices >= k`) are tracked independently and never conflated.
+
+### 1.2 Mandatory Asynchronous Liveness
+* **Safety:** Holds **unconditionally under full asynchrony (`Delta` unbounded)**, independent of local wall clocks.
+* **Liveness:**
+  * **Healthy Interval (`Steelhead` `LEDGER` `k_j > 1`):** Commits in **`3 Delta` (`~350 ms` WAN)** with `FN-DSA-512` vertex signatures only (`0` coin-reveal bytes).
+  * **Adversarial Asynchronous Regime (`Delta` unbounded, targeted leader DDoS / BGP delay):** Terminates with **probability `1` in `O(1)` expected waves (`5 Delta` per wave)** via `Steelhead`'s `CONTROL(scan_id)` pivot to `k = 1` (or pure `Mahi-Mahi` `Profile C-AS`) powered by the PQ `HashRand` / Shamir `AVSS` Common Coin.
+
+---
+
+## 2. Normative Post-Quantum Consensus Cryptographic Suite (`H05`, `PQ-01`, `PQ-02`)
+
+| Consensus Role | Standard & Audited Implementation | Wire Footprint | Why Selected |
+|---|---|---|---|
+| **DAG Vertex & `MomentumQC` Auth (`0x02`)** | **`FN-DSA-512`** (NIST FIPS 206; audited Thomas Pornin integer-NTT verifier in Go & Rust `fn-dsa`) | `897 B` PK *(in manifest)* / **`666 B` Sig** | `3.6x` smaller than `ML-DSA-44`; `100%` integer NTT (`mod 12289`) verify in `~35 µs`; fits Pi 5 `25 Mbps` cap (`PQ-01`). |
+| **Zero-Lattice Emergency Consensus (`0x04`)** | **Epoch-Bound `XMSS-SHAKE_20_256`** (NIST SP 800-208 over `internal/crypto/keccak.go`) | `64 B` Root *(in manifest)* / `2,820 B` Sig | `2^20 = 1,048,576` one-time round leaves per 24h epoch (`1` leaf per monotonic round `r`); **100% pure Keccak (`0` lattice assumptions)**. |
+| **PQ Asynchronous Common Coin** | **`HashRand` + `ML-KEM-768` Shamir `AVSS`** (FIPS 202 `SHA3-256` + Go 1.26 stdlib `crypto/mlkem`) | `32 B` share + `~256 B` Merkle path *(coin rounds only)* | Unique (`1-bit`) Lagrange reconstruction over `GF(2^128)`; replaces Shor-broken `BLS12-381` (`PQ-02`). |
+| **Validator & Sentinel P2P Transport** | **Hybrid `X25519MLKEM768` + `ML-DSA-44` `peer.ID`** (Go 1.26 stdlib `crypto/tls` + `crypto/mldsa`) | `~1.1 KiB` per TCP/QUIC handshake | Closes Harvest-Now-Decrypt-Later (`HNDL`) and `secp256k1` MITM peer spoofing; retires `RLPx`. |
+
+---
+
+## 3. Post-Quantum Asynchronous Common Coin: `HashRand` / Shamir `AVSS` (`PQ-02` + `C07` + `C08` Fix)
+
+### 3.1 Why Concatenated PQ Multi-Signatures Cannot Serve as a Common Coin
+Unlike `BLS12-381` (which is unique per message, though broken by Shor), lattice and hash multi-signatures (`FN-DSA`, `ML-DSA`) depend on *which* `2f + 1` subset of signers is aggregated—giving an adversary `binom(100, 67) > 2^88` subset combinations to grind and bias wave leader election!
+
+### 3.2 Construction: Pre-Committed `SHA3-256` Merkle + `ML-KEM-768` Shamir `AVSS`
+During Epoch `E - 2` (finalized prior to the **`Joint-Epoch Freeze`** cutoff for Epoch `E`), the committee executes a batched Asynchronous Verifiable Secret Sharing (`AVSS` / `HashRand` `[R51]`) ceremony preparing `B_waves = 32,768` wave beacons for Epoch `E`:
+
+1. **Dealer Phase (Epoch `E - 2`):**
+   * Each Pillar `P_d` samples random degree-`(T_coin - 1)` polynomials `f_{d, w}(X)` over `GF(2^128)` for wave batch `w in [0 .. B_waves)`, evaluates virtual-share points `y_{d, w, m} = f_{d, w}(alpha_m)` for `m in [1 .. 2048]`, commits to the `SHA3-256` Merkle root `Root_d` over all `(w, m, SHA3-256(salt || y_{d, w, m}))` leaves, and encrypts each recipient Pillar `P_j`'s bundle of shares using **`ML-KEM-768` (`crypto/mlkem`) + `AES-256-GCM`**.
+   * **Non-Interactive Reed-Solomon Degree Check (`2D` Ligero/FRI Row Check):** `P_d` attaches a `~18 KiB` `SHA3-256` proximity proof attesting that all `B_waves` committed rows have degree `<= T_coin - 1`—guaranteeing **unique Lagrange interpolation** with zero elliptic curves!
+   * Once `>= zeta_E` weight of dealer commitments `D_agreed` are finalized on the DAG before Epoch `E - 1`'s cutoff, `CoinManifest(E) = D_agreed` is frozen.
+2. **Online Reveal & `1-Bit` Unique Reconstruction (Epoch `E`, Coin Reveal Round `r_reveal`):**
+   * On scheduled coin reveal rounds (and **only** when `Steelhead` `CONTROL` or `k = 1` requires a coin), Pillar `P_j` includes its summed share `Y_{w, m} = sum_{d in D_agreed} y_{d, w, m}` (`16 B` per virtual share + Merkle opening against `CoinManifest(E)`).
+   * Any node observing `>= T_coin = 683` valid virtual shares interpolates the **unique** constant term `S_w = sum_{d in D_agreed} f_{d, w}(0)` in `< 0.15 ms` and derives:
+     ```text
+     Coin_w     = FIPS202_SHA3_256("ZNN/pq-coin/v1" || be_u64(ChainId) || be_u64(E) || be_u64(w) || S_w)
+     Leader(w)  = ShareOwner(be_u64(Coin_w[0:8]) mod 2048)
+     ```
+3. **Security Proof Sketch:**
+   * **Unpredictability:** `< 1/3` Byzantine stake holds `<= F_E = 682 < T_coin` shares; because at least one dealer `d* in D_agreed` is honest (since `|D_agreed| >= 1,366 > 682`), `f_{d*, w}(0)` is information-theoretically uniform in `GF(2^128)` (up to `ML-KEM-768` IND-CCA2 + `SHA3-256` preimage security) until the first honest validator enters `r_reveal`!
+   * **Uniqueness (`0` Grinding):** The `SHA3-256` Reed-Solomon degree proof binds every share to a unique degree-`<= 682` polynomial; **every** valid `683`-share subset reconstructs the **exact same `S_w` and `Coin_w`**!
+
+---
+
+## 4. Certified `EPOCH_CLOSED` Cutoff & `Joint-Epoch Freeze` (`C08` & `HR-09` Fix)
+
+If `AVSS(E + 1)` fails to finalize before the scheduled cutoff of Epoch `E` (e.g., severe multi-hour internet partition exhausting `B_waves` margin), committee `P_E`, quantized shares `s_i`, reserve beacon bank `B_reserve`, **and all `Pillar` / `Stake` unbonding withdrawals remain frozen in `Joint-Epoch Extension`**—forbidding collateral exit until `CoinManifest(E + 1)` is certified so no unbonded validator ever holds active consensus or coin shares (`C08` closed).
+
+================================================================================
+CHAPTER 13 / 24: Sentinel D1 Ingress Sidecar, SHA3-256 2D AVID (R6/R5) & 25 Mbps Shaper
+FILE: docs/consensus/sentinel-workers-and-routing.md | URL: https://0x3639.com/zenon-phase-2/docs/consensus/sentinel-workers-and-routing
+================================================================================
+
+# Layer 1: Sentinel `D1` Sidecar, `SHA3-256` `2D AVID` Coded Custody & `25 Mbps` Shaper
+
+> **60-Second TL;DR:** Preserves `Momentum-Mahi v5 §5` (`C09, C10, H06, H07, H12, M01`) and upgrades all dissemination signatures to post-quantum (`PQ-10`): **`2D AVID` (`R6`)** Reed-Solomon + `SHA3-256` row/column Merkle commitments are **already 100% post-quantum secure**; Sentinel `D1` `WorkerBatchProto` assembler signatures upgrade to **`ML-DSA-44` (`0x01`)** (`1` sig per `<= 256 KiB` batch = `< 1%` overhead); Pillar `CustodyCert` receipts use **`FN-DSA-512` (`0x02`, `666 B`)** over equal-slot indices (`rank >= k`); and `go-zenon-v1`'s root shaper strictly enforces **`25 Mbps` TX / `100 Mbps` RX** on Sovereign Raspberry Pi 5 nodes.
+
+---
+
+## 1. Separating Transport (`T`), Availability (`A`), and Retention (`R`)
+
+| Plane | Role in `Zenon Phase 2` | Security & Post-Quantum Invariant |
+|---|---|---|
+| **`T` — `Q1` Sentinel Transport (`D1` + `10%` `D0` Bypass)** | Provisioned public-IP Sentinels (`~200 Mbps` VPS/bare-metal) assemble & relay PQ-verified `WorkerBatch`es over `X25519MLKEM768` streams so `25 Mbps` Pi 5 Pillars avoid duplicate payload fanout. | **Zero Consensus Trust (`SSEL-02`):** Sentinels cannot vote, finalize, or censor (`10%` Pillar `D0` direct client quota is always reserved). |
+| **`A` — Native Execution Possession (`H06` Fix)** | Before an honest Pillar strong-links a vertex referencing `BatchDigest`, it MUST hold & validate the full `WorkerBatch` bytes (or a verified `2D AVID` custody certificate). | Referencing a vertex never relies on unverified lazy pulls from child vertices (`H06` closed). |
+| **`R` — Coded Archival (`R6 2D AVID` / `R5 RedStuff`)** | Executed `ManifestV1` segments (`10–60 s`) are dispersed across independent storage slots with **2D codeword consistency (`C10`)** and **distinct-slot rank `>= k` (`C09`)**. | `SHA3-256` row/column Merkle roots + `GF(2^8)` / `GF(2^16)` Reed-Solomon = **100% Post-Quantum (`128-bit` Grover)**. |
+
+---
+
+## 2. Canonical `go-libp2p` Protocol Registry (`M01` Fix) & PQ `WorkerBatchProto`
+
+All streams run over **`X25519MLKEM768`** (`crypto/tls` / PQ-Noise) with `ML-DSA-44` `peer.ID` identities:
+
+```text
+/znn/dag/vertex/v2       // Compact PQ Meta-DAG vertices (FN-DSA-512 + 50B parent bitmap)
+/znn/dag/map/v2          // Protected Class-0 unicast GET_MAP / MAP_REPLY parent recovery
+/znn/dag/batch/v2        // Authenticated WorkerBatch chunks (D1 Sentinel & D0 Pillar)
+/znn/archive/manifest/v2 // Content-addressed 2D AVID ManifestV1 historical segments
+```
+
+### `WorkerBatchProto` With Summary Binding (`H06` + `PQ-10`)
+
+```protobuf
+syntax = "proto3";
+package znn.dag.v2;
+
+message BlockSummaryProto {
+  bytes address = 1;            // 20B: AccountBlock.Address (0x00, 0x01, or 0x02)
+  uint64 height = 2;            // 8B:  AccountBlock.Height
+  bytes block_hash = 3;         // 32B: AccountBlock.Hash (exact 306B SHA3-256 preimage)
+  uint32 flags = 4;             // bit 0: IsSend, bit 1: ToEmbedded, bit 2: HasProofWitness
+  bytes from_block_hash = 5;    // 32B iff IsReceive, else empty
+  uint64 priority_ratio = 6;    // Quantized DynamicPlasma priority (includes WitnessPlasma)
+}
+
+message WorkerBatchProto {
+  uint32 version = 1;           // 2 (Zenon Phase 2 PQ)
+  uint64 chain_identifier = 2;
+  uint64 epoch = 3;
+  bytes assembler_address = 4;  // 20B Sentinel or Pillar origin
+  uint64 reservation_nonce = 5; // Bound to §5 Canonical Credit Ticket
+  repeated bytes raw_blocks = 6;// Canonical AccountBlockProto v2 bytes (<= 256 KiB)
+  bytes batch_digest = 7;       // SHA3-256("ZNN/batch/v2" || chain_id || epoch || assembler || nonce || blocks_root || summaries_root)
+  bytes pq_signature_wire = 8;  // [algID] || RawSig (0x01 ML-DSA-44 = 2,421B or 0x02 FN-DSA-512 = 667B)
+}
+```
+
+**Mandatory Derivation Rule:** Every Pillar receiving `WorkerBatchProto` MUST decode `raw_blocks`, recompute `summaries_root` deterministically, run parallel Stage-2 PQ signature / `Equi-X` / `WitnessPlasma` pre-verification, and verify `batch_digest` + `pq_signature_wire` (`ctx = "zenon-batch:v2"`) before marking the batch `Possessed`.
+
+---
+
+## 3. Verifiable Coded Custody (`C09` & `C10` Closed + `PQ-10`)
+
+1. **Decoupled Equal-Slot Custody Assignment (`C09` Fix):**
+   * Shards are **never** weighted `1-per-Pillar` by consensus stake. Each blob is encoded across `M_slots = 100` fixed-index storage slots assigned to independent bonded Sentinel/Pillar operators.
+   * A `CustodyCertProto` (`4–13 B` slot bitmap + concatenated `FN-DSA-512` `666 B` slot signatures, `~44.6 KiB` for `67` slots) is valid **iff** the verified distinct slot indices have **reconstruction rank `>= k + f_slot_margin`** (`>= 67` slots for `k = 34`).
+2. **2D Reed-Solomon Codeword Consistency (`C10` Fix):**
+   * Encoders commit `SHA3-256` row roots `R_1..R_{n_r}` and column roots `C_1..C_{n_c}` (`2D AVID` `R6` `[R35]` / `RedStuff` `R5` `[R38]`). Custodians re-encode their assigned row & column locally before signing (`ctx = "zenon-avid:v2"`), making inconsistent codewords mathematically uncertifiable.
+
+---
+
+## 4. Progressive Censorship-Free Routing (`H07` Fix) & `25 Mbps` Root Shaper (`H12` Fix)
+
+1. **Progressive Non-Exclusive Routing (`H07`):**
+   * `t = 0 ms`: `Syrius` / Sentinels route `(Address, Height)` to `Rank_1 = HomePillar(Address, E)` (integer `SHA3-256` prefix-sum stake selection).
+   * `t = 250 ms`: Expand to `Rank_2 .. Rank_5` (`4` independent Pillars).
+   * `t = 600 ms`: Direct **`D0` Bypass** to `>= f_max + 1` Pillars using the mandatory **`10%` reserved `D0` Pillar admission quota**, guaranteeing eventual inclusion whenever at least 1 honest Pillar is reachable.
+2. **Node-Wide Sliding-Window Shaper & Five-State Byte Credits (`H12`):**
+   * `internal/protocol/budget.go` enforces **`25 Mbps` TX / `100 Mbps` RX** node-wide (`<= 15 Mbps` control plane; `2–6 Mbps` protected `Class 0` recovery floor).
+   * Five-state byte accounting (`Reserved → Certified → Executed → Released | Expired`) enforces `B_reserved + B_certified <= W_avail` atomically, capping Sovereign Pi 5 RSS at `<= 6.5 GB` even under prolonged asynchronous attacks.
+
+================================================================================
+CHAPTER 14 / 24: Source-Native Steelhead (Profile B) + Mahi-Mahi (Profile C-AS) PQ Meta-DAG
+FILE: docs/consensus/uncertified-meta-dag.md | URL: https://0x3639.com/zenon-phase-2/docs/consensus/uncertified-meta-dag
+================================================================================
+
+# Layer 2: Source-Native `Steelhead` (`Profile B`) + `Mahi-Mahi` (`Profile C-AS`) Post-Quantum Meta-DAG
+
+> **60-Second TL;DR:** Combines `ZDC-MM-ER-01` (`C01–C05, H01, H04, H09, M02` `[R29]`) with Post-Quantum Consensus Upgrades **`PQ-01`** (`FN-DSA-512` `666 B` vertex signatures) and **`PQ-02`** (PQ `HashRand` / Shamir `AVSS` coin shares):
+> - **Healthy Intervals (`Steelhead` `LEDGER` `k_j > 1`):** Commits in **`3 Delta` (`~350 ms` WAN)** with `FN-DSA-512` signatures + `50 B` ordered parent bitmaps (`0` coin-share bytes).
+> - **Asynchronous Attack (`Steelhead` `CONTROL(scan_id)` pivot → `k_{j+1} = 1`, or pure `Mahi-Mahi` `Profile C-AS`):** Automatically engages overlapping 5-round waves + **PQ `HashRand` / Shamir `AVSS` Common Coin**, guaranteeing **probability `1` termination in `5 Delta` per wave** with zero `BLS12-381` pairings and **`1.95–6.50 Mbps` wire load (`N = 30..100`)**.
+
+---
+
+## 1. Dual-Profile Asynchronous Engine Seam
+
+1. **Primary Engine (`Profile B` — Source-Native `Steelhead` `[R31]`):**
+   * Runs two strictly isolated reading domains (`LEDGER` and `CONTROL(scan_id)`) over one shared uncertified post-quantum DAG.
+   * Default period `k_0 = 4`: `3` optimistic `Mysticeti-C` rounds per `1` asynchronous `Mahi-Mahi` coin round; deterministically steps to **`k_{j+1} = 1`** (`100%` PQ `Mahi-Mahi` mode) at interval boundaries whenever `CONTROL(scan_id = j)` observes zero agreed `LEDGER` progress!
+2. **Guaranteed Pure-Async Fallback (`Profile C-AS` — Source-Native `Mahi-Mahi` `[R6]`):**
+   * Constant `period = 1` overlapping 5-round asynchronous waves (`Propose → Vote → Boost → Ack → PQ Coin Reveal`). Ships directly if `Profile B`'s adaptation logic fails any `G1–G10` qualification gate—**never** sacrificing mandatory asynchronous liveness.
+
+---
+
+## 2. Lossless Compact Post-Quantum Vertex Wire Schema (`H09` + `PQ-01` + `PQ-02`)
+
+```protobuf
+syntax = "proto3";
+package znn.dag.v2;
+
+message PQCoinShareBundleProto {
+  uint64 wave_id = 1;
+  repeated bytes gf128_summed_shares = 2; // 16B per owned virtual share (s_i shares)
+  bytes avss_merkle_multiproof = 3;       // Compact SHA3-256 multiproof against CoinManifest(epoch)
+}
+
+message CompactDagVertexProto {
+  // Fixed authenticated header prefix:
+  uint32 network_id = 1;                  // ChainIdentifier (1 = Alphanet)
+  uint64 epoch = 2;
+  uint64 round = 3;                       // 0-indexed canonical round r >= 0 (H04 fixed)
+  uint32 authority_index = 4;             // u16 canonical index in CommitteeManifest(epoch)
+  uint32 semantic_version = 5;            // 7 (PQ Profile B Steelhead) or 8 (PQ Profile C-AS Mahi)
+  uint64 timestamp_unix_ms = 6;
+  bytes payload_batches_root = 7;         // 32B SHA3-256 Merkle root over possessed WorkerBatch digests
+  bytes committee_hash = 8;               // 32B SHA3-256 of Epoch CommitteeManifest
+
+  // Lossless Compact Ancestry (reconstructs exact source-ordered VertexRef[] list):
+  uint32 order_mode = 9;                  // 0 = Regular increasing index; 1 = Ordered exception (MAP_REPLY)
+  bytes strong_parent_bitmap = 10;        // ceil(N / 8) bytes MSB-first (4B at N=30; 13B at N=100; 50B at N=400)
+  bytes ordered_parent_root = 11;         // 32B: SHA3-256("IZ/parents/v2" || count || (u16 idx, 32B digest)[])
+  bytes reference_order_root = 12;        // 32B: SHA3-256("IZ/reforder/v2" || ref_count || (kind, pos)[])
+  repeated bytes weak_links = 13;         // Source-ordered 32B digests for rounds r' < r - 1
+
+  // Post-Quantum Asynchronous Common Coin Share (populated ONLY on scheduled coin reveal rounds):
+  PQCoinShareBundleProto pq_coin_reveal = 14;
+
+  bytes vertex_id = 15;                   // 32B domain-separated SHA3-256 semantic digest
+  bytes pq_signature_wire = 16;           // [0x02] || FN-DSA-512 (667B) or [0x04] || XMSS-SHAKE (2,821B)
+}
+```
+
+### Exact Sovereign Raspberry Pi 5 Bandwidth Verification (`PQ-01` Proof)
+* **Non-Coin Round Vertex Size (`N = 100` Pillars):** `~96 B` prefix + `13 B` bitmap + `64 B` roots + `667 B` `FN-DSA-512` sig = **`840 B`**.
+* **Steady-State DAG Ingress (`10` rounds/s, `N = 30` vs. `N = 100`):**
+  * At `N = 30` (`300` vertices/s): `300 * 831 B * 8 = 1.99 Mbps` (`2.29 Mbps` w/ `1.15x` framing).
+  * At `N = 100` (`1,000` vertices/s): `1,000 * 840 B * 8 = 6.72 Mbps` (`7.73 Mbps` w/ `1.15x` framing)—well inside the **`100 Mbps` RX / `15 Mbps` control ceiling** on a Raspberry Pi 5!
+* **Decode, Quarantine & Clock Rules (`EC04, H04, M02`):**
+  1. Rounds are strictly `0`-indexed integers (`r = 0` binds `EpochTerminalDescriptor(E - 1)`).
+  2. Nodes reconstruct the exact ordered `ParentEntry[]` list and verify `ordered_parent_root` and `reference_order_root` before invoking the consensus engine—pulling unicast `MAP_REPLY` inside protected `Class 0` recovery (`2–6 Mbps`) whenever any parent is missing or `order_mode == 1`.
+  3. Future-dated vertices (`LocalClockMs() + 2000 < ts <= LocalClockMs() + 30000`) enter `FutureTimestampQuarantine` and promote deterministically once valid, never permanently blacklisting a valid `vertex_id`.
+
+---
+
+## 3. Reconciled Commit, Adaptation & Order-Then-Execute Rules (`C01–C05`, `H01`)
+
+1. **Repaired Optimistic `Mysticeti-C` Rules (`C01, C02, LiDO-DAG`):**
+   * **Direct Commit (`3 Delta`):** Slot `(r, L)` commits `v` when `>= zeta_E` (`1,366 / 2,048`) distinct share weight at `r + 2` holds `HasCert(x, v)`.
+   * **Explicit Negative `DirectSkip` (`C02`):** Slot `(r, L)` skips **only** when `>= zeta_E` verified `r + 1` vertices prove absence of `L` or mathematical impossibility of `>= zeta_E` support—never on local silence (`KnownCandidates == empty`).
+   * **Maturity Offset `r' >= r + 3` (`C01`) + `LiDO-DAG` Round-Jump Guard:** Indirect anchor search starts strictly at `r + 3` (guaranteeing quorum intersection with `r + 2` certificates), and round-jumping validators emit intermediate vertices for undecided `j - 2` slots.
+2. **Asynchronous `Steelhead` Pivot (`C03`):**
+   * Disjoint `CONTROL(scan_id = j)` evaluates asynchronous Mahi-Mahi pivots using the **PQ `HashRand` / Shamir `AVSS` Common Coin (`Coin_w`)**; zero `LEDGER` progress forces `k_{j+1} = 1` (`100%` overlapping-wave PQ `Mahi-Mahi` commits).
+3. **Order-Then-Execute Baseline (`F1` — `C04, C05, H01` Closed):**
+   * Canonical L1 state mutates strictly after DAG ordering (`F1`), eliminating `2 Delta` equivocation-sort conflicts. Instant `1-RTT` (`10–50 ms`) finality is served cleanly at the edges by **[Regime 4 Unbounded P2P Commit & HTLC Channels](https://0x3639.com/zenon-phase-2/docs/proof-first-and-btc/unbounded-edge-channels)**.
+
+================================================================================
+CHAPTER 15 / 24: ZDC-MM-ER-01 3-Horizon Adapter, Serial Oracle (F0 == F1) & 1.0s Momentum v4
+FILE: docs/consensus/virtual-momentum-projection.md | URL: https://0x3639.com/zenon-phase-2/docs/consensus/virtual-momentum-projection
+================================================================================
+
+# Layer 3: `ZDC-MM-ER-01` 3-Horizon Adapter, Serial Oracle (`F0 == F1`) & `1.0s` Post-Quantum `Momentum v4`
+
+> **60-Second TL;DR:** Projects committed Meta-DAG `LEDGER` cuts through `ZDC-MM-ER-01`'s 3-horizon crash-safe adapter (`HR-01..HR-12`, `C06, H02, H03, H15, H16`) into deterministic **`1.0 s` `Momentum v4` blocks (`0` reorgs)** sealed by a **`2f + 1` `FN-DSA-512` `MomentumQC` (`14–44 KiB`)**—maintaining 100% compatibility with `Zeno`'s `Momentum v3` `smt-v1` `StateRoot`, `ZVM`'s Paris Engine API integer Unix-second timestamps, `SettlementContract (#13)`, and `AuthRegistryContract (#14)`.
+
+---
+
+## 1. Three-Horizon Crash-Safe Adapter Contract (`ZDC-MM-ER-01 §3.2–3.8`)
+
+`go-zenon-v1` connects consensus to `MomentumVM` exclusively through five deterministic adapter methods:
+
+```text
+1. ingest(native_bytes)           // Durable WAL intake; continues safely even during execution backpressure
+2. native_progress()              // Emits disjoint LEDGER vs CONTROL(scan_id) events
+3. derive_next(state, cursor)     // Pure function -> CanonicalOutputUnit | PENDING(missing_deps)
+4. drain_prefix()                 // Stages contiguous LEDGER units past durable_executed_ordinal
+5. ack_persisted(cursor, digest)  // Called ONLY after atomic Pebble WriteBatch(Sync: true)!
+```
+
+* **Witness-Excluded Semantic Digest (`HR-12`):** `unit_semantic_digest` commits to `(namespace, epoch, ordinal, prev_digest, ordered_vertex_ids, payload_batch_digests)`, excluding non-unique QC witness bytes so all honest Pillars derive identical `Momentum.Hash` headers.
+* **Three-Horizon Atomic Persistence (`H03, HR-01`):** `ordered_ordinal >= staged_ordinal >= durable_executed_ordinal`. A crash at any instruction replays cleanly from `(checkpoint, WAL journal)` without double-applying patches or skipping cuts.
+
+---
+
+## 2. `1.0 s` Public `Momentum v4` Projection & `10x` Epoch Scaling (`H15, H16`)
+
+1. **Coalesced `1.0 s` Cadence (`ZVM` Paris Engine API Safe — `H16`):**
+   * Internal `Steelhead` `LEDGER` cuts commit every `~350 ms`, exposing sub-second BFT pre-confirmations via `ledger.getCommittedCutStatus`.
+   * Public `Momentum v4` blocks emit as soon as `floor(StakeWeightedLowerMedian(Cut_Anchors.timestamp_unix_ms) / 1000) >= parent.TimestampUnix + 1`—guaranteeing **strictly increasing integer Unix-second timestamps** (`TimestampUnix > parent.TimestampUnix`, zero `-38003` EVM Engine API errors!).
+2. **`10x` Height-Constant Scaling (`H15`):**
+   * On `SporkBitMomentumMahiPQ` (`Spork #11`) activation, `MomentumsPerEpoch` scales `10x` (`8,640 → 86,400` heights = `24h`), preserving exact wall-clock durations for staking locks, Pillar rewards, `AuthRegistry` `H+1` (`1.0 s`) key rotation, and `Zeno` upgrade delays.
+
+---
+
+## 3. Algorithm 1: Serial-Equivalent `ProjectVirtualMomentum` (`C06, H02, H03`)
+
+```text
+ALGORITHM 1: ProjectVirtualMomentum(parentStore, coalescedUnits[], nextHeight) -> DetailedMomentum (v4)
+-------------------------------------------------------------------------------------------------------
+1. SUB-DAG-ONLY AUTHOR BITMAP (CLOSES C06):
+   SubDAG = coalescedUnits[].ordered_vertices
+   equivAuthors = { a | exists u1 != u2 in SubDAG with u1.round == u2.round and u1.author == a }
+                  union { proof.author | proof in SubDAG.embedded_equivocation_proofs }
+   authorBits   = CanonicalBitset({ u.author | u in SubDAG and u.author not in equivAuthors })
+
+2. DEDUPLICATE & CONTIGUITY FILTER:
+   Extract possessed VerifiedWorkerBatches in exact SubDAG order; keep first b per (b.Address, b.Height)
+   unconfirmed in parentStore; retain contiguous per-Address height prefixes with valid W_ack.
+
+3. KAHN CAUSAL TOPO-SORT & SERIAL ORACLE EQUIVALENCE (CLOSES H02 & PQ-05):
+   // Active PQ keys in AuthRegistry (#14) with effectiveMomentumHeight <= nextHeight are immutable
+   // across this entire Momentum batch — Stage-2 parallel PQ + STARK pre-verification is 100% lock-free!
+   Build causal dependency graph (h -> h+1 and Send -> Receive); pop ReadyQueue in canonical 60B
+   AccountHeader.Bytes() min-heap order. Parallel 256-striped AccountPool (F1) MUST match Serial Oracle F0
+   byte-for-byte on StatePatch, ChangesHash, smt-v1 StateRoot, and Settlement (#13) input ordinals!
+
+4. DETERMINISTIC EMBEDDED CONTRACT AUTO-RECEIVE (#1..#14):
+   Execute bounded FIFO Mailbox auto-receives & Update cranks across all 14 embedded contracts
+   (including SettlementContract #13 and AuthRegistryContract #14) at TimestampUnix.
+
+5. ATOMIC PEBBLE COMMIT (CLOSES H03):
+   Compute ChangesHash, fold smt-v1 StateRoot, assemble Momentum v4, and commit
+   (Momentum v4 + AccountBlocks + StatePatch + smt-v1 NodeTree + durable_executed_ordinal)
+   in ONE atomic pebble.Batch(Sync: true) BEFORE calling adapter.ack_persisted()!
+```
+
+---
+
+## 4. Exact Post-Quantum `MomentumProto` Schema (`v3` & `v4`)
+
+* **`Momentum Version = 3` (`Spork #9: StateRootSpork` — Phase 2A):** Byte-for-byte identical to `Zeno-L2` (`digitalSloth/go-zenon`), appending `state_root` (`tag 14`, `32 B` `smt-v1` root) while signing `public_key` (`tag 10`) + `signature` (`tag 11`) with the slot Pillar's PQ key (`ML-DSA-44` or `FN-DSA-512` once rotated via `Pillar.UpdatePillar`).
+* **`Momentum Version = 4` (`Spork #11: MomentumMahiPQSpork` — Phase 2B):** Replaces single-leader signatures with `MomentumPQQCProto` (`tag 19`) outside `ComputeHash()`:
+
+```protobuf
+message MomentumPQQCProto {
+  uint64 epoch = 1;
+  uint32 sig_alg_id = 2;               // 0x02 = FN-DSA-512 (default) or 0x04 = XMSS-SHAKE
+  bytes signer_bitmap = 3;             // Active P_E bitset (>= zeta_E = 1,366 / 2,048 shares)
+  repeated bytes raw_signatures = 4;   // Ordered 666B FN-DSA-512 sigs over ("zenon-mom-qc:v4" || Momentum.Hash)
+}
+
+message MomentumProto {
+  uint64 version = 1;                  // 1=Origin, 2=DynamicPlasma, 3=StateRootSpork, 4=MomentumMahiPQSpork
+  uint64 chain_identifier = 2;
+  HashProto hash = 3;
+  HashProto previous_hash = 4;
+  uint64 height = 5;
+  uint64 timestamp = 6;                // Strict integer Unix seconds (ZVM Paris Engine API safe)
+  bytes data = 7;
+  repeated AccountHeaderProto content = 8;
+  HashProto changes_hash = 9;
+  bytes public_key = 10;               // Used in v1..v3 (supports [algID] || PQPubKey in Phase 2A); empty in v4
+  bytes signature = 11;                // Used in v1..v3 (supports [algID] || PQSig in Phase 2A); empty in v4
+  uint64 next_fusion_price = 12;
+  uint64 next_work_price = 13;
+
+  // Version >= 3 (Phase 2A+ — Frozen smt-v1 SHA3-256 Sparse Merkle Root):
+  HashProto state_root = 14;
+
+  // Version == 4 (Phase 2B+ — Post-Quantum Momentum-Mahi Meta-DAG Projection):
+  uint64 dag_epoch = 15;
+  uint64 terminal_unit_ordinal = 16;
+  HashProto unit_semantic_digest = 17; // Witness-excluded cut digest (HR-12)
+  bytes author_bitmap = 18;            // SubDAG-only participating Pillars (C06)
+  MomentumPQQCProto seal_qc = 19;      // ~14 KiB (N=30) to ~44.6 KiB (N=100), verified in ~0.35 ms on 4 cores!
+}
+```
+
+================================================================================
+CHAPTER 16 / 24: Proof-First Architecture: smt-v1 StateRoot, Settlement (#13) & Pure-Hash STARKs
+FILE: docs/proof-first-and-btc/proof-first-architecture.md | URL: https://0x3639.com/zenon-phase-2/docs/proof-first-and-btc/proof-first-architecture
+================================================================================
+
+# Proof-First Architecture: `smt-v1` StateRoot, `SettlementContract` (`#13`) & Pure-Hash STARKs
+
+> **60-Second TL;DR:** *"Consensus orders. Executors compute. Settlement anchors."*
+> In **Zenon Phase 2**, Layer 1 transitions from a replay-bound embedded ledger into a **post-quantum Proof-First verification surface**:
+> 1. **Stateless State Verification (`Momentum v3+`):** Every `Momentum` commits a 32-byte `SHA3-256` Sparse Merkle Tree (`smt-v1`) `StateRoot`, enabling **`1.2 KB` stateless inclusion/absence proofs** (`ledger.getProof`) with zero RPC trust.
+> 2. **Zero Elliptic Pairings on L1 (`PQ-03` Fix):** Instead of `Zeno` `R1`'s quantum-vulnerable `BN254` Groth16/PLONK wrapper, `SettlementContract (#13)` verifies **recursive pure-hash `WHIR` / `Plonky3` FRI-STARKs (`SHA3-256` / `Keccak-f[1600]`, `~65–120 KiB` in prunable `ProofWitness`, `~1.5–2.5 ms` in pure Go, zero trusted setup)**!
+> 3. **Post-Quantum Signature Batch Compression (`PQ-04`):** A single `~90 KiB` `Zeno` batch STARK proves **1,000+ `ML-DSA-44` / `FN-DSA-512` user signatures (`2.42 MB` raw)**—compressing post-quantum signature bandwidth by **`27x`** (`~90 B/tx` amortized)!
+
+---
+
+## 1. Why Proof-First Solves Dual-Ledger Programmability & Post-Quantum Bloat Together
+
+Programmability fails on dual-ledger architectures whenever execution lands on the wrong layer (`[R36]`):
+* Executing smart contracts on individual user account-chains destroys shared-state atomicity.
+* Executing WASM or EVM bytecode inside `Momentum` consensus forces every Sovereign Raspberry Pi 5 Pillar to re-execute heavy global VM workloads.
+
+**The Proof-First Separation of Duties:**
+
+```mermaid
+flowchart LR
+    U["User / Wallet (Syrius)<br/>PQ AccountBlock v2"] -->|"CallL2 / Deposit"| S["Zenon L1: Settlement (#13)<br/>Assigns Ordinal & Input Chain"]
+    S -->|"1.2 KB smt-v1 Proof"| EX["Off-Chain zeno-stf Worker (Rust)<br/>Applies Batch -> Witness + Roots"]
+    EX --> PR["Off-Chain zkVM Prover<br/>Recursive WHIR / Plonky3 Pure-Hash STARK"]
+    PR -->|"SubmitBatch + <=256 KiB ProofWitness"| V["Zenon L1: VerifyWHIRStark (~2 ms)<br/>Accept == Instant Finality (S1)!"]
+```
+
+1. **Zenon L1 Owns Canonical Input Ordering & Asset Custody:** Users submit ordinary feeless `AccountBlock v2` transactions (`CallL2`, `Deposit`, `DeployContractChunk`, `BuyStorage`). `SettlementContract (#13)` assigns monotonic `(domainId, ordinal)` indices and folds `(canonical_input_bytes, MomentumHeight, MomentumTimestamp, MomentumHash)` into the domain's **running `SHA3-256` input hash chain**—making executor censorship or reordering impossible.
+2. **Off-Chain Executors Own Computation:** Pillar-operated `zeno-executor` nodes execute the Rust `zeno-stf` state transition off-chain and generate a **pure-hash `WHIR` / `Plonky3` STARK receipt**.
+3. **`SettlementContract (#13)` Owns Instant Validity Finality (`S1`):** `SubmitBatch` verifies one proof in `~2 ms` pure Go. **Acceptance equals immediate cryptographic finality**—no 7-day optimistic challenge windows, no fraud-proof bisection games, and no watcher committees!
+
+---
+
+## 2. Frozen `smt-v1` State Tree (`common/trie`) & `1.2 KB` Stateless Client Proofs
+
+Both `go-zenon-v1` (`Spork #9: StateRootSpork`, `Momentum v3+`) and `zeno-stf` pass the frozen **`smt-v1-test-vectors.json`** conformance suite (`[R36, R37]`):
+
+* **Full-Depth-256 Binary Sparse Merkle Tree (`MSB-first`):**
+  ```text
+  EmptyHash                 = [32]byte{0}                        // Constant zero at all 256 levels
+  LeafHash(path, value)     = FIPS202_SHA3_256(path[32] || value)
+  InternalHash(left, right) = EmptyHash                          if left == 0 and right == 0
+                              FIPS202_SHA3_256(left[32] || right[32]) otherwise
+  ```
+* **Strict Adapter Separation:**
+  * **L1 `NodeTree` Adapter:** Hashes raw DB keys (`path = SHA3-256(dbKey)`) and folds empty values (`len(v) == 0`) to deletions for history-independence.
+  * **L2 `zeno-stf` `CompactTree` Adapter:** Uses `path = SHA3-256(cid || local_key)` directly and preserves `len(v) == 0` as a present-empty leaf distinct from `EmptyHash`.
+* **100% Post-Quantum Security (`R3` Closed):** Because `smt-v1` uses `FIPS-202 SHA3-256` throughout (accelerated inside `SP1` / `OpenVM` / `Plonky3` via raw `Keccak-f[1600]` precompiles), every state root and `1.2 KB` client proof already enjoys **`128-bit` post-quantum Grover security**.
+
+---
+
+## 3. Closing `PQ-03`: Native Pure-Hash `WHIR` / `Plonky3` Verification vs. `BN254` Wrapping
+
+### Why `Zeno` `R1`'s `BN254` Groth16 / PLONK Wrapper Was Replaced
+In `Zeno` `R1`, final STARK proofs were wrapped into `BN254` Groth16 (`~260 B`) solely because `AccountBlock.Data` was capped at `16,384 bytes`. Under Shor's algorithm, `BN254` has **`0` quantum security bits**—recovering the verifying key's discrete-log trapdoor lets an adversary forge `SubmitBatch` proofs for any domain (`d_wasm`, `d_zvm`, `d_btc`) and steal all custodied assets!
+
+### Canonical `ProofWitness` Envelope & `VerifyWHIRStark` (`internal/crypto/zkverify`)
+1. **`AccountBlock.Data` Stays Compact (`<= 15 KiB`):** `SubmitBatch` encodes the deterministic `BatchCommitment` (`303 B` header + asset flows + **`proofDigest = SHA3-256(ProofWitness)[32]`**) inside `block.Data` (`< 2 KiB`).
+2. **Prunable `AccountBlock.ProofWitness` (`<= 256 KiB`, Protobuf Tag `24`):** Carries `[proofAlgID = 0x10] || WHIRStarkReceiptBytes` (`~65–120 KiB`), priced statlessly by `WitnessPlasma` (`17` plasma/B + `52,500` compute plasma).
+3. **Five Public Inputs Verified Deterministically by `SettlementContract (#13)`:**
+   * `vkeyDigest[32]`: Registered pure-hash circuit commitment (`vk_root` + guest program image digest) from `VerifierRegistry`.
+   * `preStateRoot[32]`: Must equal the domain's current `postStateRoot`.
+   * `postStateRoot[32]`: New `smt-v1` domain root.
+   * `inputChainValue[32]`: Must equal `Settlement`'s on-chain running `SHA3-256` input hash chain at `endOrdinal`.
+   * `batchOutputDigest[32]`: `SHA3-256(outboxRoot || assetFlowSummary || submitterAddress[20])`.
+4. **Shared L1 Verifier:** The exact same `VerifyWHIRStark(vkeyDigest, publicInputsDigest, proofBytes)` function verifies **both** `Settlement.SubmitBatch (#13)` **and** `AuthRegistry.RescueWithPoKoS (#14)` in **`~1.5–2.5 ms` pure Go** (`CGO_ENABLED=0`)!
+
+================================================================================
+CHAPTER 17 / 24: Zeno Multi-Domain Execution (d_wasm, d_zvm, d_accounts), zeno-stf & Economics
+FILE: docs/proof-first-and-btc/zeno-domains-wasm-and-zvm.md | URL: https://0x3639.com/zenon-phase-2/docs/proof-first-and-btc/zeno-domains-wasm-and-zvm
+================================================================================
+
+# `Zeno` Multi-Domain Execution (`d_wasm`, `d_zvm`, `d_accounts`), `zeno-stf` & Prover Economics
+
+> **60-Second TL;DR:** `SettlementContract` (`Embedded Contract #13`) splits into a **domain-agnostic custody/verifier core** and thin per-domain input handlers (`[R36]`). Adding a new execution environment requires **zero VM changes in `go-zenon-v1`**—only a deterministic Rust `zeno-stf` module + registered `WHIR`/`Plonky3` verifying key! Phase 2C launches three flagship `ZK_VALIDITY` domains: **`d_wasm`** (deterministic WASM smart contracts), **`d_zvm`** (EVM compatibility rollup), and **`d_accounts`** (Proof-First post-quantum signature batching & account abstraction).
+
+---
+
+## 1. Multi-Domain `zeno-stf` Architecture (`DT-2`–`DT-6`)
+
+```text
+zeno-stf/ (Rust — compiled twice: native Pillar worker + RV64IM zkVM guest)
+  core/             codec, smt-v1 CompactTree, driver, commitments, Runtime trait
+  runtime-wasm/     wasmi integer WASM Core 1.0 MVP, gas table, host imports
+  runtime-zvm/      revm EVM execution (1.0s Momentum v4 integer-second safe!)
+  runtime-accounts/ PQ batch account-abstraction & signature compression (27x)
+  runtime-btc/      Bitcoin SHA-256d SPV ChainVerifier + BridgeLedger (d_btc)
+  worker/           native binary supervised by zeno-executor (Go)
+  guest/            zkVM guest entry point -> emits recursive WHIR/Plonky3 STARK
+```
+
+* **Strict Determinism Rules (`zeno-stf/core`):** Zero floating-point ops, zero wall-clock or OS randomness reads, zero non-deterministic map iteration, and `100%` byte-equality across Go/Rust conformance vectors (`serialization-conformance-v1.json`, `smt-v1-test-vectors.json`, `execution-conformance-v1.json`).
+* **Domain Isolation:** Every state root, input chain, outbox counter, and asset vault is keyed by `(domainId, asset)`—a bug in one domain's guest can **never** touch another domain's custody (`§3`).
+
+---
+
+## 2. Proposer Rotation (`S2`) & Permissionless Prover Fallback (`S3`)
+
+Following `Zeno` Phase 2 (`IMP-03` `[R36]`):
+1. **Round-Robin Pillar Primary (`S2`):** Each epoch and domain assigns a deterministic round-robin primary Pillar executor. Proofs cryptographically bind `submitterAddress[20]` inside `batchOutputDigest` so mempool front-runners cannot steal a prover's reward.
+2. **Active-Member Fallback (`T` Momentums):** If the oldest unbatched input waits `> T` (`e.g., 15` `1s` Momentums), any active registered Pillar executor may submit the valid proof; timed-out primaries leave the rotation until they submit again.
+3. **Permissionless Escape Hatch (`S3` after `T_2 > T` Momentums):** After `T_2` (`e.g., 120` `1s` Momentums), **any user or third-party prover anywhere on the internet** holding a valid `WHIR`/`Plonky3` STARK proof may call `SubmitBatch` directly over `D0`—eliminating complex forced-withdrawal games (`16+` core CPU / single consumer RTX GPU proves a standard batch locally with zero Ethereum `PROVE`/`ZKC` token dependency!).
+
+---
+
+## 3. Defense-in-Depth Bug Containment (`Settlement` Core Invariants)
+
+A validity proof guarantees the guest program ran faithfully, **not** that a complex guest VM is bug-free. `SettlementContract (#13)` retains five hard L1 circuit breakers on every `SubmitBatch` and `ReleaseWithdrawals`:
+
+1. **Per-`(domainId, asset)` Solvency Conservation:**
+   ```text
+   ESCROW (ZNN, QSR, ZTS):  totalReleased + pendingWithdrawalReserve <= totalDeposited
+   MINTED (zBTC):           authorizedForeignRelease <= burnedSupply <= provenForeignLocks
+   ```
+2. **Per-Batch Withdrawal & Mint Caps:** `MaxBatchWithdrawal` bounds `ZNN`/`QSR` outflows per batch (`IMP-01` leaves user-issued tokens bounded solely by asset conservation); `MaxBatchMint` bounds newly minted `zBTC` per batch.
+3. **Mandatory Runtime-Upgrade Exit Window:** Any verifying-key rotation (`RegisterVerifyingKey`) waits `MinRuntimeUpgradeDelay` (`>= 7` epochs), giving dissenting users guaranteed time to exit to L1 under the old key before new code takes effect.
+4. **Post-Quantum Governance (`SLH-DSA-SHAKE-128s` Multisig):** Administrator actions require a time-locked PQ governance multisig; emergency `PAUSE_RELAY` freezes unverified outflows without touching user roots.
+
+---
+
+## 4. Sustainable Proving Economics (`DT-8` & `Q-2` Resolution)
+
+* **Feeless L1 Submission + Micro-Proving Credit:** Submitting inputs on L1 uses Zenon's feeless `QSR` Plasma; contract developers prepay `ZNN` for bytecode deployment (`znnPerByteOfBytecode`) and persistent state quota (`BuyStorage`), plus a bounded per-cycle proving fee settled inside the domain (`30%` of protocol `ZNN` fees **burned permanently**, `70%` credited directly to the `submitterAddress` prover!).
+
+================================================================================
+CHAPTER 18 / 24: Trust-Minimized Bitcoin L2 (d_btc): Plain-English Guide, SPV STARKs, BitVM2 & BIP-360 Covenants
+FILE: docs/proof-first-and-btc/trust-minimized-btc-bridge.md | URL: https://0x3639.com/zenon-phase-2/docs/proof-first-and-btc/trust-minimized-btc-bridge
+================================================================================
+
+# Trust-Minimized Bitcoin L2 Interoperability (`BTC` ↔ `zBTC`)
+
+> **[TIP: TL;DR — How Zenon Scales Bitcoin (In Plain English)]**
+> * **The Core Idea:** Bitcoin is the world's safest digital vault (~10-minute blocks, ~7 transactions/sec, on-chain miner fees), while **Zenon Phase 2** is a **feeless**, post-quantum, asynchronously live express highway (`~350 ms` internal BFT commits, `1.0 s` Momentums, unbounded edge TPS). Together, **`zBTC`** lets you move, trade, and program real Bitcoin instantly with **zero Zenon L1 transaction fees** (powered by regenerating `QSR` Plasma or lightweight `Equi-X` client PoW)—**without handing custody to a centralized company or exchange**. *(Standard Bitcoin L1 miner fees apply only when locking or withdrawing directly on the Bitcoin blockchain.)*
+> * **Bringing Bitcoin In (`BTC → zBTC`):** You lock BTC in a Bitcoin deposit output. Zenon verifies Bitcoin's `SHA-256d` Proof-of-Work math directly inside `Zeno`'s `d_btc` pure-hash STARK (`SPV`) and mints `1:1 zBTC` to your Zenon wallet. No middleman has to "approve" your deposit.
+> * **Getting Real Bitcoin Back (`zBTC → BTC`):** Zenon gives users **three exit lanes** matched to transaction size and quantum horizon:
+>   1. **Express Atomic Swaps (`HTLC` / `PTLC` + Lightning):** Instant wallet-to-wallet trades (`1–10 s`) with **zero bridge vault custody** (`SHA-256` `HTLC`s are already **100% post-quantum secure**!).
+>   2. **Threshold Validator Vault (Capped Retail Reserve):** Fast direct L1 BTC withdrawals co-signed by `>67%` of staked Zenon Pillars.
+>   3. **Institutional Fortress Vault (`BitVM2` Today → `BIP-360 P2MR + OP_CAT` STARK Covenants Post-CRQC):** Backed by `d_btc` validity proofs where **even if 100% of Zenon Pillars colluded, just 1 honest watcher blocks a theft on Bitcoin (`C12` closed)**—upgrading to **0-operator keyless post-quantum covenants** as Bitcoin activates `BIP-360` + `OP_CAT` (`PQ-08`)!
+> * **Bitcoin Protects Zenon (`Checkpoints`):** Every ~15 minutes, Zenon embeds a **full 256-bit cryptographic seal** of its `MomentumHash` and `smt-v1` `StateRoot` into Bitcoin (`H14` closed). Once buried under `6+` Bitcoin blocks, rewriting Zenon's history would require out-mining Bitcoin itself.
+
+---
+
+## Plain-English Visual Guide: How the Architecture Works
+
+Most crypto bridges in the past failed because **they worked like an unregulated bank**: users sent real BTC to 5-of-8 human keyholders. Zenon Phase 2 replaces middlemen with **verifiable cryptography** across **Deposits**, **Withdrawals**, and **Bitcoin Checkpoints**.
+
+### The Big Picture: The Armored Vault & The Express Highway
+
+![The Big Picture: Bitcoin's Security Vault + Zenon's High-Speed Highway](https://0x3639.com/zenon-phase-2/img/btc-bridge/01-big-picture-overview.svg)
+
+---
+
+### Flow 1: Bringing Bitcoin In (`BTC → zBTC`) — Certified Math, Not Custodians
+
+![Step 1: Bringing Bitcoin In (BTC to zBTC Deposit Flow)](https://0x3639.com/zenon-phase-2/img/btc-bridge/02-deposit-peg-in.svg)
+
+1. **You lock BTC on Bitcoin:** Send BTC to a deposit script tagged with your Zenon address (`z1...`).
+2. **Bitcoin miners seal it:** Wait `K_conf` confirmations (`6` blocks retail; `12–36` blocks institutional `H13`).
+3. **Any courier relays the public receipt:** Any Sentinel or `Syrius` wallet submits the public `80-byte` Bitcoin headers + Merkle branch to Zenon. Bitcoin's `SHA-256d` PoW + Merkle hashes are **already 100% post-quantum secure**!
+4. **Proven `1:1 zBTC` Mint:** `Zeno`'s `d_btc` STF verifies PoW chainwork, `K_conf`, and replay non-membership inside a **pure-hash `WHIR`/`Plonky3` STARK**, minting `1:1 zBTC`.
+
+---
+
+### Flow 2: Getting Real Bitcoin Back (`zBTC → BTC`) — Three Exit Lanes
+
+![Step 2: Getting Real Bitcoin Back (Three Exit Lanes)](https://0x3639.com/zenon-phase-2/img/btc-bridge/03-withdraw-three-lanes.svg)
+
+| Exit Lane | Latency | Best For | Trust & Quantum Model |
+|---|---|---|---|
+| **Lane A · Atomic Swaps (`SHA-256 HTLC` / Lightning)** | `1–10 s` | Everyday exits & Lightning payments | **Zero vault custody & 100% Post-Quantum today** (`SHA-256` 32B preimage = `128-bit` Grover security). |
+| **Lane B · Capped Pillar Vault** | `~10 min` | Medium direct BTC withdrawals | Honest `> 2/3` staked Pillars (`FROST` Taproot pre-CRQC; sunset/migrated before `BIP-361`). |
+| **Lane C · Fortress Vault (`BitVM2` → `BIP-360 P2MR` Covenant)** | Instant front / PoW settle | Large institutional & treasury reserves | **`1-of-N` honest watcher (`BitVM2`)** today (`C12` closed) → **0-operator post-quantum STARK covenant (`PQ-08`)**. |
+
+---
+
+### Flow 3: Carving Zenon's History into Bitcoin Stone (Checkpoints)
+
+![Step 3: Locking Zenon's History into Bitcoin Stone (Checkpoints)](https://0x3639.com/zenon-phase-2/img/btc-bridge/04-bitcoin-checkpoints.svg)
+
+Every `900` `Momentum v4` blocks (`15 minutes`), Zenon anchors the full untruncated `95-byte` tuple `("ZNN_CKPT_P2" || ChainId || Epoch || Height || MomentumHash[32] || StateRoot[32])` (`H14` closed) onto Bitcoin—requiring both `>= 6` Bitcoin PoW blocks and a valid post-quantum `MomentumPQQC` (`FN-DSA-512`) so fake third-party tweaks are deterministically ignored.
+
+---
+
+## Technical Specification: `C11`, `C12`, `H13`, `H14` & Post-Quantum Covenant Endgame (`PQ-08`)
+
+1. **No Throwaway `Phase A` (`C11` Closed):** Bridge vaults activate strictly atop Phase 2B's proven asynchronous `Momentum v4` (`MaxReorgDepth = 0`), ensuring time-locked challenges can never be censored past deadlines.
+2. **Tiered Confirmation & Reorg Quarantine (`H13` Closed):** `K_conf = 6 / 12 / 36` BTC blocks by amount; `ProveBitcoinReorg` triggers `Settlement` `PAUSE_RELAY` automatically if a heavier BTC branch ever orphans a credited UTXO.
+3. **Closing the `100%` Corrupt Pillar Attack (`C12` Closed):** Lane C (`BitVM2` Clementine vault `[R10]`) verifies **both** Zenon's `MomentumPQQC` **and** `d_btc`'s recursive execution validity proof showing `authorizedForeignRelease <= burnedSupply <= provenForeignLocks` against real `SHA-256d` Bitcoin PoW headers—so even `100%` colluding Pillars cannot mint unbacked `zBTC` to drain BTC!
+4. **Post-Quantum Bitcoin Vault Migration (`PQ-08` — `BIP-360 P2MR` + `OP_CAT` STARK Covenants):**
+   * Taproot (`P2TR`) exposes a `secp256k1` Schnorr key on-chain (`BIP-360` long-exposure risk).
+   * As Bitcoin activates **`BIP-360` (`Pay-to-Merkle-Root`, SegWit v2)** + **`OP_CAT` (`BIP-347`)**:
+     * `d_btc` vaults migrate from `P2TR` to **keyless `P2MR` (`OP_2 <32B-MAST-root>`)** outputs—eliminating all elliptic curves on Bitcoin!
+     * Tapscript verifies Zenon's **`WHIR`/`FRI` pure-hash STARK + `FN-DSA-512`/`XMSS` `MomentumPQQC` Merkle queries directly via `OP_CAT`** (`Wildlife / Circle STARK-in-Tapscript`), deleting bonded `BitVM2` operators completely for **0-trust, 100% post-quantum Bitcoin L2 finality**!
+
+================================================================================
+CHAPTER 19 / 24: Regime 4 Unbounded Edge Channels: FN-DSA-512 Commit Channels, PQ PTLCs & Lightning Mesh
+FILE: docs/proof-first-and-btc/unbounded-edge-channels.md | URL: https://0x3639.com/zenon-phase-2/docs/proof-first-and-btc/unbounded-edge-channels
+================================================================================
+
+# Regime 4 Unbounded Edge Channels: `FN-DSA-512` Commit Channels, PQ `PTLC`s & Lightning `HTLC` Mesh
+
+> **60-Second TL;DR:** In **Regime 4**, peer-to-peer channels between accounts achieve **strictly unbounded global throughput (`O(Active Channel Pairs)`)** with **`1-RTT` (`10–50 ms`) latency**, **`$0` fees**, and **`100%` post-quantum security (`PQ-07` fix)**:
+> - During off-chain operation, **zero bytes** touch Zenon Pillars or Sentinels—so 10,000,000 independent account/agent pairs can stream thousands of micro-payments per second concurrently with **0% consensus load**.
+> - Sunsetting Shor-broken `[k]G` discrete-log `PTLC`s (`pointType 0..2`) does **not** sacrifice multi-hop routing or Lightning interoperability: **`SHA-256` / `SHA3-256` `HTLC`s** connect natively to **Bitcoin Lightning (`BOLT-11`)** at `128-bit` quantum security, while **`PtlcContract` PQ types `3` (`ML-DSA-44`) & `4` (`FN-DSA-512`)** power compact `32-byte`-locked Zenon Commit Channels!
+
+---
+
+## 1. Plain-English Walkthrough: Why Edge Channels Have No Global Ceiling
+
+```mermaid
+sequenceDiagram
+    participant A as Account A (User / AI Agent)
+    participant B as Account B (Merchant / Router / GPU Node)
+    participant L1 as Zenon Phase 2 L1 (Momentum-Mahi v4)
+
+    A->>L1: 1. Open Channel (Feeless QSR Plasma, <= 1.0s Finality)
+    Note over A,B: Off-Chain P2P Stream Over Encrypted X25519MLKEM768 Link (0 L1 Bytes!)
+    A->>B: Update #1 (seq=1, A=99.99, B=0.01, FN-DSA-512 sig_A)
+    B-->>A: Countersign #1 (FN-DSA-512 sig_B) — Final in 1 RTT (~15 ms)!
+    Note over A,B: ... 1,000,000+ micro-payments / state ticks stream at wire speed ...
+    A->>B: Update #1,000,000 (seq=1000000, A=42.00, B=58.00)
+    B->>L1: 2. Cooperative Settle (1 Feeless AccountBlock -> Net Balances Applied!)
+```
+
+### Why Edge Channels Work `100x` Better on Zenon Than on Bitcoin or Ethereum
+1. **Zero Open/Close Gas Friction:** On Bitcoin or Ethereum L1, opening or force-closing a channel costs `$2–$50+`, pricing out micro-channels and enabling **"congestion pinning / fee-spike attacks"** where an attacker floods L1 mempools so honest channel partners cannot confirm dispute transactions before timelocks expire.
+2. **Feeless + Mandatory Asynchronous Liveness = Unbreakable Dispute Safety:** On Zenon Phase 2, channel open/close/dispute blocks are **feeless (`QSR` Plasma)**, reserve a **`10%` `D0` direct Pillar bypass**, and run atop **mandatory asynchronous liveness (`Steelhead` / `Mahi-Mahi`)**—guaranteeing an honest counterparty can *always* land the latest `seqNonce` proof within seconds even under active network DDoS!
+
+---
+
+## 2. Normative Post-Quantum Channel & Escrow Primitives (`PQ-07` Fix)
+
+### 2.1 `PtlcContract` Post-Quantum Signature Locks (`PointType` `3` & `4`)
+In `go-zenon-v1/internal/vm/contracts/ptlc/ptlc.go`, classical `pointType`s `0` (`Ed25519`), `1` (`BIP-340`), and `2` (`secp256k1 [k]G`) are broken by Shor's algorithm. `SporkBitBitcoinAndEdge` (`Spork #13`) adds two post-quantum `pointType`s while keeping `ptlcInfo` storage records at a fixed **`32-byte` lock commitment**:
+
+| `pointType` | Constant | On-Chain `pointLock` (`32 B`) | Redeem Witness (`block.Data`) | Quantum Security |
+|:---:|---|---|---|---|
+| `3` | `PointTypeMLDSA44` | `SHA3-256("zenon-ptlc-pk:v2" \|\| [0x01] \|\| pk[1312])` | `pk[1312] \|\| sig[2420]` (`ctx = "zenon-ptlc:v2"`) | `128-bit` (FIPS 204) |
+| **`4`** | **`PointTypeFNDSA512`** | **`SHA3-256("zenon-ptlc-pk:v2" \|\| [0x02] \|\| pk[897])`** | **`pk[897] \|\| sig[666]` (`1,563 B` — fits 10x inside `16 KiB`!)** | **`128-bit` (FIPS 206)** |
+
+### 2.2 Multi-Hop Routing & Bitcoin Lightning Compatibility via `HtlcContract`
+* **`SHA-256` / `SHA3-256` `HtlcContract` (`internal/vm/contracts/htlc/htlc.go`):** Uses 32-byte preimages `H = SHA-256(r)`, which retain **full `128-bit` post-quantum security** against Grover's algorithm and interoperate **1:1 with every live Bitcoin Lightning Network node (`BOLT-11`) today**!
+* **Unlinkable PQ Multi-Hop Upgrade (Optional ZK-HTLC in `Zeno`):** For users desiring correlation-free multi-hop privacy without `[k]G` elliptic adaptors, hop routers lock to `H_i = SHA3-256(r || hopSalt_i)` certified by a tiny `WHIR` STARK proving `H_1` and `H_2` share secret `r`—restoring full PTLC privacy with pure `SHA3-256`!
+
+---
+
+## 3. Off-Chain `ZenonCommitStateProto` Wire Envelope (`1,420 Bytes` Round-Trip)
+
+```protobuf
+syntax = "proto3";
+package znn.edge.v2;
+
+message ZenonCommitStateProto {
+  bytes channel_id = 1;           // 32B: SHA3-256("zenon-chan:v2" || chain_id || party_a || party_b || open_tx_hash)
+  uint64 sequence_nonce = 2;      // Strictly monotonic u64; highest sequence_nonce wins disputes!
+  bytes token_standard = 3;       // 10B ZTS (ZNN, QSR, zBTC, or any ZTS)
+  bytes balance_a = 4;            // 32B Uint256 (conservation: balance_a + balance_b == locked_total)
+  bytes balance_b = 5;            // 32B Uint256
+  bytes htlc_merkle_root = 6;     // 32B SHA3-256 root over active in-flight routed HTLCs
+  uint64 dispute_window_sec = 7;  // Default 3,600s (3,600 Momentum v4 blocks)
+  bytes sig_party_a_fndsa = 8;    // 666B FN-DSA-512 signature over ("zenon-chan-state:v2" || state_hash)
+  bytes sig_party_b_fndsa = 9;    // 666B FN-DSA-512 signature over ("zenon-chan-state:v2" || state_hash)
+}
+```
+
+* **Per-Update Size & CPU:** `~1,480 bytes` total (`666 B × 2` signatures + `148 B` state); verifies in **`~70 µs`** on a mobile phone or Raspberry Pi (`> 14,000` signed channel updates/sec **per CPU core per pair**!).
+
+================================================================================
+CHAPTER 20 / 24: Unified 5-Stage Master Spork Roadmap & Sovereign Raspberry Pi 5 Hardware Envelope
+FILE: docs/roadmap/master-five-stage-roadmap.md | URL: https://0x3639.com/zenon-phase-2/docs/roadmap/master-five-stage-roadmap
+================================================================================
+
+# Unified 5-Stage Master Spork Roadmap & Sovereign Hardware Envelope
+
+> **60-Second TL;DR:** **Zenon Phase 2** upgrades [`0x3639/go-zenon-v1`](https://github.com/0x3639/go-zenon-v1) (and [`0x3639/zenon-rs`](https://github.com/0x3639/zenon-rs)) from Alphanet Phase 1 across **1 rolling pre-fork binary release (`v1.1`) + 5 additive, collision-free Spork stages (`Phase 2A` → `2E`)**—with **zero chain halts**, **zero throwaway consensus engines (`C11` closed)**, **zero rollout blocking between L1 consensus and `Zeno` provers**, and **full Sovereign Raspberry Pi 5 validation (`H08` & `PQ-01` closed)**.
+
+---
+
+## 1. Visual 5-Stage Upgrade Pipeline (`Pre-Fork v1.1` → `Phase 2E`)
+
+```mermaid
+flowchart TD
+    P0["Stage 0 · Pre-Fork v1.1 (Rolling Binary Release — Zero Consensus Fork)<br/>• Widen SporkMask uint8 -> uint64 (PQ-06)<br/>• Activate go-libp2p X25519MLKEM768 + Retire RLPx (Closes HNDL Today)<br/>• Deploy 25/100 Mbps Root Shaper + Q1 Sentinel Sidecar + Offline smt-v1 Prebuilder"]
+    P2A["Phase 2A · Sporks #9 & #10 (StateRoot + PQ Accounts + Day-1 PoKoS)<br/>• Momentum v3: Frozen SHA3-256 smt-v1 StateRoot (~1.2 KB Stateless Proofs)<br/>• AccountBlock v2: 0x02 PQ Addresses, ML-DSA-44, FN-DSA-512, SLH-DSA-128s, PK Cache<br/>• AuthRegistry (#14): H+1 Lock-Free Rotation + Day-1 RescueWithPoKoS (Pure-Hash STARK)"]
+    P2B["Phase 2B · Spork #11 (Momentum-Mahi Post-Quantum Meta-DAG)<br/>• 2+ Epochs Non-Authoritative Shadow Mesh Over /znn/dag/vertex/v2<br/>• Momentum v4 (1.0s, 0 Reorgs): Source-Native Steelhead (3Δ) + Mahi-Mahi (5Δ Async)<br/>• FN-DSA-512 (666B) Vertices & MomentumPQQC + 50B Bitmap + PQ HashRand/AVSS Coin"]
+    P2C["Phase 2C · Spork #12 (Proof-First Zeno Mainnet & PQ Batch Compression)<br/>• SettlementContract (#13) in ZK_VALIDITY Mode (Skip Mainnet Attestation DT-1)<br/>• Pure-Hash WHIR/Plonky3 STARKs (<= 256 KiB Prunable ProofWitness, ~2 ms, Zero BN254)<br/>• Launch d_wasm, d_zvm (EVM), and d_accounts (27x PQ Signature Batch Compression)"]
+    P2D["Phase 2D · Spork #13 (Trust-Minimized Bitcoin d_btc & Unbounded Edge)<br/>• d_btc SHA-256d SPV Proven in PQ-STARK -> Feeless zBTC<br/>• PtlcContract PQ Types 3 & 4 + SHA-256 Lightning HTLCs + FN-DSA-512 Commit Channels<br/>• BitVM2 Institutional Vaults (1-of-N) -> BIP-360 P2MR + OP_CAT STARK Covenants"]
+    P2E["Phase 2E · Spork #14 (Classical Elliptic-Curve Sunset)<br/>• Reject Raw Ed25519 (0x00), secp256k1, PTLC Types 0..2, and Pillar.RegisterLegacy<br/>• Keep AuthRegistry.RescueWithPoKoS Open Permanently for Dormant BIP-39 Holders"]
+
+    P0 --> P2A --> P2B --> P2C --> P2D --> P2E
+    P2A -.->|"Can Activate Independently of 2B!"| P2C
+```
+
+---
+
+## 2. Collision-Free Master Spork & Version Registry (`PQ-06` Closed)
+
+| Stage | `SporkMask` Bit (`uint64`) | Spork Name | `Momentum` Ver. | `AccountBlock` Ver. | Embedded Contracts Added |
+|---|:---:|---|:---:|:---:|---|
+| **Phase 1 *(Live)*** | `Bits 0..7` | `Accelerator` .. `EpochRewardTerms` | `v1 / v2` (`10s`) | `v1` | `#1 .. #12` |
+| **Stage 0 `v1.1`** | *(None)* | Binary Hardening + `X25519MLKEM768` + Shaper | `v2` (`10s`) | `v1` | *(None)* |
+| **Phase 2A** | `Bits 8, 9` | `#9 StateRootSpork` + `#10 PQAccountsSpork` | **`v3` (`10s`)** | **`v1, v2`** | **`#14 AuthRegistryContract`** |
+| **Phase 2B** | `Bit 10` | `#11 MomentumMahiPQSpork` | **`v4` (`1.0s`)** | `v1, v2` | *(Consensus `AVSS` Manifest)* |
+| **Phase 2C** | `Bit 11` | `#12 ProofFirstZenoSpork` | `v4` (`1.0s`) | `v1, v2` | **`#13 SettlementContract`** |
+| **Phase 2D** | `Bit 12` | `#13 BitcoinAndEdgeSpork` | `v4` (`1.0s`) | `v1, v2` | *(`d_btc` + `PTLC` types `3..4`)* |
+| **Phase 2E** | `Bit 13` | `#14 LegacyCryptoSunsetSpork` | `v4` (`1.0s`) | **`v2` only** | *(Raw curves disabled; `PoKoS` forever)* |
+
+*(Note on Independent Sequencing: Because `SettlementContract (#13)` depends only on `Momentum v3` `smt-v1` `StateRoot` + `ProofWitness`, Phase 2C can activate either after Phase 2B atop `1.0 s` `Momentum v4` or earlier atop `10 s` `Momentum v3` without changing a single byte of contract code.)*
+
+---
+
+## 3. Sovereign vs. Provisioned Hardware Envelopes (`H08` & `PQ-01` Closed)
+
+| Node Role | Reference Hardware Target | Network Envelope | Disk & Endurance | Role & Trust |
+|---|---|---|---|---|
+| **Sentry / Light `Syrius`** *(Mobile, Desktop, Agent)* | `1–2 vCPU` · `512 MB – 2 GB RAM` | `< 1 Mbps` | `< 500 MB` (own chain + `1.2 KB` `smt-v1` proofs + channel state) | End-user wallet; runs **Regime 4 Unbounded P2P Edge Channels**. |
+| **Sovereign Pillar Validator** *(`RFC-00` Mandatory Floor)* | **Raspberry Pi 5** (`4× Cortex-A76`, `8 GB RAM`, `<= 6.5 GB` RSS, `<= 12 W` DC) | **`100 Mbps` RX / `25 Mbps` TX** (`1.95–6.50 Mbps` PQ DAG control wire) | **`1 TB` NVMe** (`<= 150 TB/yr` writes; historical witnesses pruned post-finality) | **Full Consensus & Proof-First Validator** (`200–1,200` PQ L1 txs/s + `~2 ms` STARK batch verify). |
+| **Provisioned Sentinel Node** *(`Q1` Sidecar + `2D AVID`)* | `8–16 Cores` · `16–32 GB RAM` | **`200 Mbps – 1 Gbps`** VPS / bare-metal | `2–4 TB NVMe` (retains full `ManifestV1` PQ/STARK witness archives & DA shards) | **Untrusted Public-IP Relay & Archival Service** (`0` voting power). |
+| **`Zeno` Executor / Prover** *(`d_wasm`, `d_zvm`, `d_btc`)* | `16–32 Cores` · `64 GB RAM` + optional consumer RTX GPU | `500 Mbps – 1 Gbps` | `2–4 TB NVMe` (domain `CompactTree` + `zeno-stf` witness staging) | **Opt-In Off-Chain Prover** (`70%` domain fee share; open `S3` fallback). |
+
+================================================================================
+CHAPTER 21 / 24: 0x3639/go-zenon-v1 Master Implementation Blueprint (Go 1.26, zenon-rs, syrius, zeno-stf)
+FILE: docs/roadmap/go-zenon-v1-master-blueprint.md | URL: https://0x3639.com/zenon-phase-2/docs/roadmap/go-zenon-v1-master-blueprint
+================================================================================
+
+# `0x3639/go-zenon-v1` Master Implementation Blueprint (`Go 1.26`)
+
+> **60-Second TL;DR:** Maps the entire **Zenon Phase 2** architecture onto [`0x3639/go-zenon-v1`](https://github.com/0x3639/go-zenon-v1)'s strictly acyclic `L0–L9` package graph (`CGO_ENABLED=0`), leveraging **Go 1.26's standard library (`crypto/mldsa` and `crypto/mlkem`)**, pure-integer `FN-DSA-512` NTT verification, pure-Keccak `SLH-DSA-SHAKE-128s`, a shared pure-Go `WHIR`/`Plonky3` STARK verifier (`internal/crypto/zkverify`), `ZDC-MM-ER-01`'s 3-horizon consensus adapter, `SettlementContract (#13)`, and `AuthRegistryContract (#14)`.
+
+---
+
+## 1. Unified `L0–L9` Acyclic Package Map (`0x3639/go-zenon-v1`)
+
+```text
+Layer 0:  internal/common          (uint64 SporkMask, Sporks #9..#14, ResourceManifest, CommitteeManifest)
+          internal/crypto          (Go 1.26 crypto/mldsa, crypto/mlkem, fndsa512_ntt.go, slhdsa.go,
+                                    slip0010_pq.go, avss_hashrand.go, zkverify/whir_sha3.go)
+Layer 1:  internal/types           (0x02 PQUserAddrByte, Settlement #13, AuthRegistry #14)
+          internal/trie/smtcore    (Frozen smt-v1 depth-256 SHA3-256 Sparse Merkle Tree core)
+          internal/storage         (Pebble v2 VersionedStore + HotStateCache PK slot + 3-horizon batch)
+Layer 2:  internal/codec           (Protobuf tags 22..25 on AccountBlock v2; tags 14..19 on Momentum v3/v4)
+          internal/nom             (Unchanged 306B AccountBlock.ComputeHash; Momentum v3 & v4)
+          internal/wallet          (m/44'/73404'/1'/alg'/idx' KDF + PoKoS client prover wrapper)
+          internal/p2p             (go-libp2p X25519MLKEM768, ML-DSA-44 peer.ID, /znn/dag/*/v2, RLPx sunset)
+Layer 3:  internal/pow             (Stateless WitnessPlasma + uint64 SporkMask + ~50 µs Equi-X verifier)
+Layer 4:  internal/chain           (AccountStore[0x09] PK cache, Serial Oracle F0, 256-striped F1, NodeTree)
+Layer 5:  internal/consensus       (ZDC-MM-ER-01 3-horizon adapter + PQ Steelhead [B] + PQ Mahi-Mahi [C-AS])
+Layer 6:  internal/vm              (Kahn replay; AuthRegistry #14 [H+1 + PoKoS]; Settlement #13 [WHIR STARK];
+                                    PTLC types 3..4; Stage-2 lock-free PQ + STARK preverifier)
+Layer 7:  internal/protocol        (25/100 Mbps sliding-window shaper, 5-state byte credits, Class-0 recovery)
+Layer 8:  internal/pillar          (FN-DSA-512 DAG worker, 50B bitmap codec, PQ HashRand/AVSS dealer/revealer)
+          internal/rpc             (ledger.getProof, ledger.getStateRoot, embedded.auth.*, embedded.settlement.*)
+Layer 9:  internal/node, cmd/*     (znnd, znnd-sentinel-d1, znnd state-tree prebuild, cmd/libznn PQ exports)
+```
+
+---
+
+## 2. Core Go 1.26 Post-Quantum & Pure-Hash STARK Interfaces (`internal/crypto/`)
+
+```go title="internal/crypto/pq_wire.go"
+package crypto
+
+import (
+	"crypto/ed25519"
+	"crypto/mldsa"
+)
+
+const (
+	AlgEd25519         uint8 = 0x00 // Sunset in Spork #14
+	AlgMLDSA44         uint8 = 0x01 // FIPS 204 (Go 1.26 stdlib crypto/mldsa)
+	AlgFNDSA512        uint8 = 0x02 // FIPS 206 (Integer NTT mod 12289 — Meta-DAG + Compact Accounts)
+	AlgSLHDSA128s      uint8 = 0x03 // FIPS 205 (Pure Keccak SHAKE256 — Governance & Cold Vaults)
+	AlgXMSSShake20     uint8 = 0x04 // SP 800-208 (Epoch-bound pure-Keccak validator fallback)
+	AlgProofWHIRSha3   uint8 = 0x10 // Pure-hash WHIR/Plonky3 FRI-STARK (Settlement #13 & PoKoS #14)
+	AlgHybridEdMLDSA44 uint8 = 0x81 // Transition defense-in-depth
+
+	MLDSA44PubKeySize  = 1312
+	MLDSA44SigSize     = 2420
+	FNDSA512PubKeySize = 897
+	FNDSA512SigSize    = 666
+	SLHDSA128sPubSize  = 32
+	SLHDSA128sSigSize  = 7856
+	MaxProofWitnessLen = 262_144 // 256 KiB hard ceiling on AccountBlock.ProofWitness
+)
+
+func VerifyMLDSA44(rawPub, msg, rawSig []byte, domainCtx string) bool {
+	if len(rawPub) != MLDSA44PubKeySize || len(rawSig) != MLDSA44SigSize {
+		return false
+	}
+	pk, err := mldsa.NewPublicKey(mldsa.MLDSA44(), rawPub)
+	if err != nil {
+		return false
+	}
+	return mldsa.Verify(pk, msg, rawSig, &mldsa.Options{Context: domainCtx}) == nil
+}
+```
+
+```go title="internal/crypto/zkverify/whir_sha3.go"
+package zkverify
+
+// VerifyWHIRStark verifies a transparent, post-quantum WHIR / Plonky3 FRI-STARK receipt
+// using FIPS-202 SHA3-256 Merkle commitments and KoalaBear/Goldilocks extension fields.
+// Shared by SettlementContract.SubmitBatch (#13) and AuthRegistry.RescueWithPoKoS (#14).
+// Pure Go (CGO_ENABLED=0), zero floating-point ops, never panics on malformed bytes.
+func VerifyWHIRStark(vkeyCommitment [32]byte, publicInputsDigest [32]byte, proofWire []byte) bool
+```
+
+---
+
+## 3. Engine-Neutral Consensus Seam (`internal/consensus/engine/seam.go`)
+
+Replaces `seam.go`'s placeholder Narwhal structs with the `ZDC-MM-ER-01` 3-horizon adapter (`Ingest`, `DeriveNext`, `DrainPrefix`, `AckPersisted`, `Recover`), feeding `PublicMomentumProjector.ProjectOneSecondMomentum` (`1.0 s` `Momentum v4` sealed by `MomentumPQQCProto` and gated by `SerialOracle F0 == StripedAccountPool F1`).
+
+---
+
+## 4. Cross-Client & Ecosystem Parity (`zenon-rs`, `syrius`, `zeno-stf`)
+
+1. **`0x3639/zenon-rs` (Rust Node):** Uses audited RustCrypto `ml-dsa`, `slh-dsa`, `ml-kem`, Thomas Pornin's pure-integer `fn-dsa` verifier, and `plonky3`/`whir` verifier crates—tested continuously in the 6-node mixed `go-zenon-v1 + zenon-rs` adversarial fuzzer across live Sporks `#9..#14`.
+2. **`syrius` (Dart/Flutter Wallet):** Inherits Go 1.26's constant-time `crypto/mldsa`, `FN-DSA-512` signer, `0x02` address KDF, and `PoKoS` prover directly via `cmd/libznn` C-ABI exports—zero handwritten Dart lattice math.
+3. **`Zeno` (`zeno-stf` + `zeno-executor`):** Outputs compressed recursive `WHIR`/`Plonky3` STARK proofs (`AlgProofWHIRSha3 = 0x10`) directly—eliminating the `gnark` `BN254` Groth16 Docker/60GB-RAM wrapper step completely!
+
+================================================================================
+CHAPTER 22 / 24: Bend 2.0.40 + Lean 4.34.0 Proofs, Fuzzing & Qualification Gates (G1–G10)
+FILE: docs/roadmap/formal-verification-and-fuzzing.md | URL: https://0x3639.com/zenon-phase-2/docs/roadmap/formal-verification-and-fuzzing
+================================================================================
+
+# `Bend 2.0.40 + Lean 4.34.0` Proofs, Fuzzing & Conjunctive Qualification Gates (`G1–G10`)
+
+> **60-Second TL;DR:** Extending `ZDC-MM-ER-01`'s 8-gate qualification ladder (`H17`) with 2 dedicated Post-Quantum & Pure-Hash STARK gates (**`G9` & `G10`**), **no Spork in Zenon Phase 2 may activate on mainnet without passing all 10 conjunctive machine-checked and physical Raspberry Pi 5 qualification gates**.
+
+---
+
+## 1. Conjunctive 10-Gate Mainnet Qualification Ladder (`G1–G10`)
+
+| Gate | Falsifiable Pass Criterion | Scope |
+|:---:|---|---|
+| **`G1`** | **Pinned Commits & Cross-Language Golden Wire Vectors:** Byte-identical Go (`go-zenon-v1`) and Rust (`zenon-rs`, `zeno-stf`) serialization & domain-context vectors across `AccountBlock v2`, `Momentum v3/v4`, `CompactDagVertex v2`, and `smt-v1`. | All Layers |
+| **`G2`** | **Exhaustive Small-State Model Checking (`n = 4, 7`):** Exhaustive permutation check of `DirectSkip` non-vacuity (`C02`), `r + 3` indirect maturity (`C01`), and `Steelhead` `LEDGER` vs. `CONTROL(scan_id)` isolation (`HR-07`). | `Profile B`, `C-AS` |
+| **`G3`** | **Lossless `50B` Ordered Parent Bitmap Parity (`EC04`):** `100%` identical vote traversals and `CanonicalOutputUnit` digests vs. uncompressed source engine under `15%` delayed parents & equivocations (`H09`). | `Profile B`, `C-AS` |
+| **`G4`** | **Asynchronous Prefix Liveness & PQ `HashRand`/`AVSS` Coin (`PQ-02`, `C03`):** Verified positive conditional wave progress `epsilon > 0` under adaptive leader censorship and `1-bit` unique Lagrange reconstruction of `Coin_w`. | `Profile B`, `C-AS` |
+| **`G5`** | **Quantized `M = 2,048` Skewed-Stake & `2D AVID` Rank (`C07, C09, C10`):** Verified under `A100` (`k_min = 9`), `C200`, and `B400` stake distributions and malicious 2D Reed-Solomon codeword injection. | Consensus & DA |
+| **`G6`** | **3-Horizon Crash Recovery & `Joint-Epoch Freeze` (`H03, C08, HR-01`):** `SIGKILL` fault injection around WAL intake, atomic Pebble `WriteBatch(Sync: true)`, `AckPersisted`, and stalled-`AVSS` epoch freeze with `0` state divergence. | Storage & Adapter |
+| **`G7`** | **Serial Oracle Equivalence (`F0 == F1`) & `H+1` Lock-Free Rotation (`H02, PQ-05`):** `256`-striped parallel `AccountPool` matches `SerialOracle` byte-for-byte across concurrent `AuthRegistry.RotateKey`, `PoKoS`, and `Settlement` calls. | VM & Projection |
+| **`G8`** | **Physical Raspberry Pi 5 WAN Qualification (`H08, PQ-01`):** `>= 3` voting Pi 5 (`8 GB`) nodes over shaped `100/25 Mbps` (`100–250 ms` RTT) sustaining 24h mixed PQ load (`FN-DSA-512` DAG + `ML-DSA-44` user txs + `WHIR` STARK verify) within `<= 6.5 GB` RSS, `<= 150 TB/yr` NVMe writes, and `<= 12 W` power. | Hardware Gate |
+| **`G9`** | **Post-Quantum Fuzzing & Determinism Gate (`PQ-01..10`):** `10^8` differential fuzz iterations across Go & Rust for `ML-DSA-44`, `FN-DSA-512` integer NTT (`0` FPU instructions verified via disassembly!), `SLH-DSA-128s`, `AccountStore[0x09]` rollback `Pop()`, and `WitnessPlasma` monotonicity (`0` panics). | Post-Quantum L1 |
+| **`G10`** | **Pure-Hash `WHIR`/`Plonky3` STARK Soundness & Conformance (`PQ-03`):** Independent cryptographic audit + mutation testing of `VerifyWHIRStark` (`>= 128-bit` proximity parameters) across `Settlement.SubmitBatch (#13)` and `AuthRegistry.RescueWithPoKoS (#14)`. | Proof-First ZK |
+
+---
+
+## 2. Extended `Bend 2.0.40 + Lean 4.34.0` Formal Proof Suites (`test/bend/`)
+
+Building atop `go-zenon-v1`'s `300` Lean-checked laws:
+1. **Suite 12 (`dag_decider_pq`):** `direct_skip_non_vacuous` (`C02`), `indirect_maturity_r_plus_3` (`C01`), `steelhead_domain_isolation` (`HR-07`), and `avss_unique_interpolation` (`PQ-02`).
+2. **Suite 13 (`adapter_and_projection`):** `witness_excluded_unit_identity` (`HR-12`), `canonical_subdag_author_bitmap` (`C06`), and `kahn_serial_parallel_equivalence` (`H02`).
+3. **Suite 14 (`smt_v1_and_credits`):** `smt_v1_zero_empty_soundness`, `five_state_credit_conservation` (`H12`), and `settlement_asset_conservation` (`ESCROW` & `MINTED`).
+4. **Suite 15 (`pq_witness_and_auth`):**
+   * `pk_cache_idempotence_and_rollback`: Once `AccountStore[0x09]` or `AuthRegistry` activates, every valid block enforces `len(PublicKey) == 0`, and `VersionedStore.Pop()` restores exact pre-height auth state.
+   * `h_plus_1_batch_key_immutability` (`PQ-05`): Proves every account's active verification key is constant across all blocks within any single `Momentum` height `H`.
+   * `legacy_lockout_monotonicity`: Once `legacyRevoked == true` (or `SporkBitLegacyCryptoSunset` activates), no `Ed25519` (`0x00`) witness is ever accepted.
+   * `witness_plasma_monotonicity`: Larger `PublicKey + Signature + ProofWitness` bytes strictly increase `CanonicalBasePlasma`, bounding worst-case verifier CPU and wire bytes.
+
+================================================================================
+CHAPTER 23 / 24: Unified Audit Ledgers: All 31 Frontier IDs (MM4-HR-001) + HR-01–12 + All 10 PQ-01–10 Findings
+FILE: docs/roadmap/audit-disposition-ledgers.md | URL: https://0x3639.com/zenon-phase-2/docs/roadmap/audit-disposition-ledgers
+================================================================================
+
+# Unified Audit Disposition Ledgers (`41+` Tracked Findings)
+
+> **60-Second TL;DR:** This master ledger tracks **every single hostile-review and cross-stack audit finding** resolved in **Zenon Phase 2 (`ZNN-SPEC-PHASE2-v1`)**:
+> 1. **Part A (`PQ-01` – `PQ-10`):** All **10 Post-Quantum × Meta-DAG × Proof-First `Zeno` cross-stack findings** uncovered when unifying `zenon-post-quantum`, `Momentum-Mahi v5`, and `Zeno-L2`.
+> 2. **Part B (`C01` – `C12`, `H01` – `H17`, `M01` – `M02`, `HR-01` – `HR-12`):** All **31 findings** from `TminusZ`'s `ZDC-FRONTIER-MM4-HR-001` + all **12 adapter invariants** from `ZDC-MM-ER-01` (`Neon` Rounds 1–3).
+
+---
+
+## Part A: Cross-Stack Post-Quantum × Consensus × Proof-First Audit (`PQ-01` – `PQ-10`)
+
+| ID | Severity | Cross-Stack Collision / Vulnerability | Normative `Zenon Phase 2` Resolution |
+|:---:|:---:|---|---|
+| **`PQ-01`** | **CRITICAL** | `ML-DSA-44` (`2,420 B`) on `1,000` DAG vertices/s (`N=100, 10 Hz`) consumes `20.5 Mbps` RX and overflows the Sovereign Raspberry Pi 5 `25 Mbps` TX cap on empty headers alone. | Mandate **`FN-DSA-512` (`666 B`)** (plus epoch-bound pure-Keccak `XMSS-SHAKE` fallback) for Meta-DAG `VertexSig` and `MomentumPQQC` (`1.95–6.50 Mbps` at `N=30..100`, [PQ DAG §2](https://0x3639.com/zenon-phase-2/docs/consensus/uncertified-meta-dag)). |
+| **`PQ-02`** | **CRITICAL** | Shor's algorithm breaks `BLS12-381` `ThresholdCoin`, while concatenated PQ multi-sigs allow adversaries to grind `binom(N, 2f+1)` subsets to bias leaders and destroy mandatory async liveness. | Replace `BLS12-381` DKG with **Post-Quantum `HashRand` / Shamir `AVSS` (`SHA3-256` Merkle + `ML-KEM-768` + RS degree check)** over `M = 2,048` shares locked at `Joint-Epoch Freeze`—unique (`1-bit`) and 100% PQ-safe ([PQ Crypto §3](https://0x3639.com/zenon-phase-2/docs/consensus/system-model-and-pq-crypto)). |
+| **`PQ-03`** | **CRITICAL** | `Zeno` `R1` wraps STARK receipts in `BN254` Groth16/PLONK solely to fit `16 KiB` `AccountBlock.Data`; Shor recovers the `BN254` trapdoor and forges `SubmitBatch` proofs, draining L2 custody. | Ban elliptic pairings on Zenon L1; verify **transparent pure-hash `WHIR` / `Plonky3` FRI-STARKs (`SHA3-256`, `~65–120 KiB`, `~2 ms` pure Go)** via prunable `AccountBlock.ProofWitness <= 256 KiB` ([Proof-First §3](https://0x3639.com/zenon-phase-2/docs/proof-first-and-btc/proof-first-architecture)). |
+| **`PQ-04`** | **HIGH** | Raw L1 PQ signatures (`667–2,421 B`) were not amortized by Proof-First batching. | `Zeno` domains (`d_wasm`, `d_zvm`, `d_accounts`) verify 1,000+ PQ signatures inside one `~90 KiB` `WHIR` STARK (`27x` compression = `~90 B/tx`), plus L1 post-finality witness pruning ([Scaling Math §2](https://0x3639.com/zenon-phase-2/docs/research/throughput-and-scaling-math)). |
+| **`PQ-05`** | **HIGH** | Same-Momentum `AuthRegistry.RotateKey` + `newKey` blocks race `ContractReceive` and break lock-free Stage-2 parallel `PreverifyAccountBlock`; Phase-3-only `PoKoS` forced untouched `0x00` whales to expose `Ed25519` keys. | `RotateKey` activates strictly at **`ConfirmationMomentumHeight + 1`** (`1.0 s`); **`RescueWithPoKoS` activates on Day 1 (Phase 2A)** using shared `VerifyWHIRStark` so untouched `0x00` accounts never expose `Ed25519` keys ([AuthRegistry §3](https://0x3639.com/zenon-phase-2/docs/post-quantum/addresses-and-key-derivation), [PoKoS §2](https://0x3639.com/zenon-phase-2/docs/post-quantum/ed25519-pokos-seed-rescue)). |
+| **`PQ-06`** | **HIGH** | `uint8` `SporkMask` overflows past 8 sporks; `AuthRegistry` collided with `SettlementContract (#13)`; Narwhal `Momentum v3` collided with `StateRootSpork` (`Momentum v3`). | Widen `SporkMask` to **`uint64`**; assign `Settlement = #13`, `AuthRegistry = #14`; sequence `Momentum v3` (`smt-v1`) → `Momentum v4` (`1.0 s` PQ Meta-DAG, [5-Stage Roadmap §2](https://0x3639.com/zenon-phase-2/docs/roadmap/master-five-stage-roadmap)). |
+| **`PQ-07`** | **HIGH** | Sunsetting Shor-broken `secp256k1` `[k]G` PTLCs (`pointType 0..2`) risked breaking Regime 4 Unbounded Edge Channels. | Add `PtlcContract` PQ types `3` (`ML-DSA-44`) & `4` (`FN-DSA-512`) (`32 B` `SHA3-256(pk)` lock) + off-chain `FN-DSA-512` Commit Channels + `128-bit` Grover-safe `SHA-256` Lightning `HTLC`s ([Edge Channels §2](https://0x3639.com/zenon-phase-2/docs/proof-first-and-btc/unbounded-edge-channels)). |
+| **`PQ-08`** | **HIGH** | Upgrading legacy TSS bridge to `15-of-22` `ML-DSA` Guardians reintroduced trusted multisig custody, while Bitcoin `P2TR` (`BitVM2`) faces post-CRQC Shor exposure. | Run `zBTC` on **`d_btc` `SHA-256d` SPV PQ-STARK** + `HTLC` swaps + `BitVM2` (`1-of-N`) today, migrating vaults to keyless **Bitcoin `BIP-360 P2MR` + `OP_CAT` STARK covenants** post-CRQC ([BTC Bridge §4](https://0x3639.com/zenon-phase-2/docs/proof-first-and-btc/trust-minimized-btc-bridge)). |
+| **`PQ-09`** | **MEDIUM** | `DynamicPlasma` `12.6M` limit was calibrated for `10 s` Momentums rather than `1.0 s` `Momentum v4`. | Calibrate `Momentum v4` (`1.0 s`) to `4,200,000` base plasma/s (`67–132` PQ L1 TPS steady, `1.0 MiB` cap) and scale `PriceChangeDenominator` `10x` (`20 → 200`, [Dynamic Plasma §3](https://0x3639.com/zenon-phase-2/docs/post-quantum/dynamic-plasma-and-dos)). |
+| **`PQ-10`** | **MEDIUM** | Sentinel `D1` batch summaries and `2D AVID` custody certs used classical `Ed25519` / `BLS12-381`. | Upgrade `WorkerBatchProto` signatures to `ML-DSA-44`/`FN-DSA-512` and `CustodyCert` slot signatures to `FN-DSA-512` over `SHA3-256` `2D AVID` roots ([Sentinels §2–3](https://0x3639.com/zenon-phase-2/docs/consensus/sentinel-workers-and-routing)). |
+
+---
+
+## Part B: Frontier Hostile Review (`ZDC-FRONTIER-MM4-HR-001` `31/31` IDs) & `ZDC-MM-ER-01` (`HR-01–12`)
+
+### 1. Critical Findings (`C01` – `C12`)
+
+| ID | Summary | Disposition | Exact `Zenon Phase 2` Resolution & Gate |
+|:---:|---|:---:|---|
+| **`C01`** | Immature `r' >= r + 2` indirect anchor missed `r + 2` cert quorum intersection. | **REPAIRED** | Indirect anchor restricted strictly to `r' >= r + 3` ([PQ DAG §3](https://0x3639.com/zenon-phase-2/docs/consensus/uncertified-meta-dag), `Suite 12`, `Gate G2`). |
+| **`C02`** | `DirectSkip` evaluated vacuously `true` on empty local candidate sets. | **REPAIRED** | Requires `>= zeta_E` explicit `r + 1` negative parent evidence; silence never triggers `SKIP` ([PQ DAG §3](https://0x3639.com/zenon-phase-2/docs/consensus/uncertified-meta-dag), `Gate G2`). |
+| **`C03`** | Non-overlapping 5-round custom hybrid lacked async `2/3` support & termination proof. | **REPAIRED** | Replaced by **source-native `Steelhead` (`Profile B`)** + **overlapping-wave `Mahi-Mahi` (`Profile C-AS`)** (`epsilon > 0`, `Gate G4`). |
+| **`C04`** | `2 Delta` FastPath `Send` could lose to earlier-sorting equivocator in `Algorithm 1`. | **SCOPED** | Baseline enforces **Order-Then-Execute (`F1`)**; `1-RTT` instant UX served by Regime 4 Edge Channels ([PQ DAG §3](https://0x3639.com/zenon-phase-2/docs/consensus/uncertified-meta-dag)). |
+| **`C05`** | Unvalidated summary-only `2 Delta` votes did not prove contextual validity. | **REPAIRED** | Full contextual execution in `F1` + mandatory `batch_digest` commitment over `summaries_root` ([Sentinels §2](https://0x3639.com/zenon-phase-2/docs/consensus/sentinel-workers-and-routing)). |
+| **`C06`** | Out-of-cut equivocation gossip in `AuthorBitmap` risked `Momentum.Hash` splits. | **REPAIRED** | `AuthorBitmap` inspects strictly vertices & `EquivocationProof`s **inside canonical `SubDAG`** ([Projection §3](https://0x3639.com/zenon-phase-2/docs/consensus/virtual-momentum-projection), `Suite 13`). |
+| **`C07`** | `(70,10,10,10)` stake weights broke 1-share-per-Pillar coin secrecy/threshold. | **REPAIRED** | Both consensus quorum (`1,366`) and PQ `AVSS` coin threshold (`683`) share the identical **`M = 2,048` quantized integer share map** ([PQ Crypto §1, §3](https://0x3639.com/zenon-phase-2/docs/consensus/system-model-and-pq-crypto), `Gate G5`). |
+| **`C08`** | Failed DKG fallback lacked joint-epoch stake freeze against exited Pillars. | **REPAIRED** | **`Joint-Epoch Freeze`** locks committee & all `Pillar`/`Stake` withdrawals until `CoinManifest(E+1)` finalizes ([PQ Crypto §4](https://0x3639.com/zenon-phase-2/docs/consensus/system-model-and-pq-crypto), `Gate G6`). |
+| **`C09`** | Stake-weighted DA receipts allowed 1 whale Pillar to sign `< k` shards. | **REPAIRED** | Decoupled `M_slots = 100` equal-index operator custody slots requiring distinct-index rank `>= k + margin` ([Sentinels §3](https://0x3639.com/zenon-phase-2/docs/consensus/sentinel-workers-and-routing), `Gate G5`). |
+| **`C10`** | 1D Reed-Solomon + Merkle allowed inconsistent codewords `(a, b, a+b+1)`. | **REPAIRED** | Mandated **`2D AVID` (`R6`) / `RedStuff` (`R5`)** row/column re-encoding verification prior to slot signature ([Sentinels §3](https://0x3639.com/zenon-phase-2/docs/consensus/sentinel-workers-and-routing)). |
+| **`C11`** | Throwaway `2s` `Phase A` DPoS+QC lacked a view-change safety proof. | **RETIRED** | `Phase A` deleted; Phase 2A keeps unchanged `10s` `LegacyDposV1` (`Momentum v3`), cutting straight to Phase 2B (`Momentum v4`, [Roadmap §1](https://0x3639.com/zenon-phase-2/docs/roadmap/master-five-stage-roadmap)). |
+| **`C12`** | `BitVM2` checking only `MomentumQC` let `>2/3` corrupt Pillars mint fake `zBTC` & drain BTC. | **REPAIRED** | Vault verifies **both** `MomentumPQQC` **and** `d_btc` `ZK_VALIDITY` SPV proof (`authorizedRelease <= burned <= provenBitcoinPoWLocks`, [BTC Bridge §4](https://0x3639.com/zenon-phase-2/docs/proof-first-and-btc/trust-minimized-btc-bridge)). |
+
+### 2. High, Medium & Adapter Findings (`H01` – `H17`, `M01` – `M02`, `HR-01` – `HR-12`)
+
+| ID(s) | Summary | Exact `Zenon Phase 2` Resolution |
+|:---:|---|---|
+| **`H01`** | FastPath cross-epoch lock transfer. | Closed by `Order-Then-Execute (F1)` baseline + `EpochTerminalDescriptor` (`HR-09`). |
+| **`H02`** | Kahn topo-sort serial equivalence. | Normative `SerialOracle (F0) == StripedAccountPool (F1)` byte-equality gate (`Gate G7`). |
+| **`H03`** | Crash between DAG commit and state write. | 3-horizon persistence; single `pebble.Batch(Sync: true)` *before* `AckPersisted` (`Gate G6`). |
+| **`H04`** | `0`-indexed vs `1`-indexed round convention. | Strictly `0`-indexed rounds `r >= 0` across all schemas and coin domains. |
+| **`H05`** | Unaudited custom crypto risk. | Go 1.26 stdlib `crypto/mldsa` & `crypto/mlkem` + audited Pornin `FN-DSA` integer NTT + audited `WHIR`/`Plonky3` (`Gates G9, G10`). |
+| **`H06`** | Unverified lazy payload pulls on strong vote. | Mandatory full `WorkerBatchProto` + `summaries_root` possession before strong-linking. |
+| **`H07`** | Fixed 4-Pillar home routing censorship. | Progressive routing (`Rank 1` → `Rank 2..5` → open `D0` broadcast w/ `10%` Pillar `D0` reserve). |
+| **`H08`** | Datacenter Pillar spec evicted sovereign nodes. | Raspberry Pi 5 (`4c, 8GB, 1 TB NVMe, 100/25 Mbps`) enforced as mandatory validator floor (`Gate G8`). |
+| **`H09`** | Explicit parent hashes (`177 Mbps` at `N=400`). | Lossless `50B` `IZ/parents/v2` bitmap + `OrderedParentRoot` (`1.95–6.50 Mbps` w/ `FN-DSA-512`, `Gate G3`). |
+| **`H10, H11`** | Conflated raw blocks/s, split payments & DA ceilings. | Separated Pi 5 L1 payments/s, datacenter L1 ceilings, prover-gated DA bounds (Regimes 1–3), and `0`-byte Unbounded Edge Channels (Regime 4). |
+| **`H12`** | Unbounded global uncommitted memory/bandwidth. | Node-wide `25/100 Mbps` sliding-window shaper + `Class 0` recovery pool + 5-state byte credits (`Suite 14`). |
+| **`H13`** | Bitcoin deep-reorg liability. | Tiered `K_conf = 6 / 12 / 36` + `MaxBatchMint` + `ProveBitcoinReorg` auto-`PAUSE_RELAY`. |
+| **`H14`** | Truncated `44B` Bitcoin checkpoint (`64b` collision). | Untruncated `95B` full-256-bit checkpoint commitment + mandatory `MomentumPQQC` check. |
+| **`H15, H16`** | `Zeno-L2` `smt-v1`/`Momentum v3` & `ZVM` `1s` Unix timestamps. | Byte-exact `smt-v1` & `Momentum v3` parity + coalesced `1.0 s` integer-second `Momentum v4` (`MomentumsPerEpoch = 86,400`). |
+| **`H17`** | Paper spec vs. qualified implementation. | Conjunctive 10-Gate Qualification Ladder (`G1–G10`) required prior to mainnet Spork activation. |
+| **`M01, M02`** | Protocol ID naming & clock-skew blacklisting. | Unified `/znn/dag/{vertex,map,batch}/v2` IDs + `FutureTimestampQuarantine` retry heap. |
+| **`HR-01..12`** | `ZDC-MM-ER-01` 3-horizon adapter invariants. | Adopted verbatim (`SemanticDigest` excludes witnesses, `LEDGER`/`CONTROL` isolation, pin GC, `EPOCH_CLOSED`, `Class 0` recovery). |
+
+================================================================================
+CHAPTER 24 / 24: LLM Hostile Review Protocol & Master Sourced Bibliography ([R1]–[R55])
+FILE: docs/roadmap/llm-hostile-review-and-references.md | URL: https://0x3639.com/zenon-phase-2/docs/roadmap/llm-hostile-review-and-references
+================================================================================
+
+# LLM Hostile Review Protocol & Master Sourced Bibliography (`[R1]`–`[R55]`)
+
+> **Single-File Full Ingestion URL:** [`https://0x3639.com/zenon-phase-2/llms-full.txt`](pathname:///llms-full.txt)
+> **Structured Agent Index URL:** [`https://0x3639.com/zenon-phase-2/llms.txt`](pathname:///llms.txt)
+
+---
+
+## 1. Multi-Agent Hostile Re-Audit Prompt (`Zenon Phase 2`)
+
+Attach [`llms-full.txt`](pathname:///llms-full.txt) to Claude Opus, GPT-5/o3, Gemini Pro, or DeepSeek-R1 with the prompt below to verify cross-layer safety, post-quantum soundness, and hardware budgets before coding each stage:
+
+```text
+You are an adversarial distributed-systems, post-quantum cryptography, and ZK proof auditor reviewing
+Zenon Phase 2 (ZNN-SPEC-PHASE2-v1). Ingest the complete 24-chapter specification in llms-full.txt and
+attempt to construct concrete mathematical countermodels or byte-budget violations against:
+
+1. Consensus Safety & Mandatory Asynchronous Liveness:
+   - Steelhead (Profile B) LEDGER vs CONTROL(scan_id) isolation + Mahi-Mahi (Profile C-AS) fallback.
+   - Post-Quantum HashRand / Shamir AVSS Common Coin (SHA3-256 + ML-KEM-768 + RS degree check) over
+     quantized M = 2,048 virtual shares and Joint-Epoch Freeze (C07, C08, PQ-02).
+2. Post-Quantum L1 & Parallel Execution:
+   - AccountBlock v2 306B hash preservation, AccountStore[0x09] PK caching, AuthRegistry (#14) H+1
+     lock-free Stage-2 parallel pre-verification, stateless WitnessPlasma, and Day-1 Ed25519-PoKoS (PQ-05).
+3. Proof-First Zeno & Pure-Hash STARKs:
+   - smt-v1 SHA3-256 StateRoot, Settlement (#13) conservation guards, and replacing BN254 Groth16/PLONK
+     with <= 256 KiB prunable WHIR/Plonky3 FRI-STARK ProofWitness (PQ-03, PQ-04).
+4. Sovereign Raspberry Pi 5 Envelope & Bitcoin / Edge Channels:
+   - Verify <= 25 Mbps TX / <= 100 Mbps RX / <= 6.5 GB RSS / <= 150 TB/yr NVMe under FN-DSA-512 (666B)
+     + 50B parent bitmaps (PQ-01), d_btc BitVM2 -> BIP-360 P2MR covenants (C12, PQ-08), and Regime 4
+     Unbounded Edge Channels (PQ-07).
+
+Report only concrete falsifiable defects with exact chapter/section citations, counterexample traces,
+and minimal specification fixes.
+```
+
+---
+
+## 2. Master Sourced Bibliography (`[R1]`–`[R55]`)
+
+### Zenon Core, `go-zenon-v1`, `Zeno-L2`, `Frontier` & Post-Quantum Repositories
+* **`[R1]` The Zenon Team.** *"Network of Momentum — Leaderless BFT Dual Ledger Architecture (v0.1)."* March 2020.
+* **`[R14]` Zenon Community.** *"The Road to Phase 1 | Network of Momentum."* Oct 2026 — [https://roadmap.zenon.foo/](https://roadmap.zenon.foo/)
+* **`[R15]`–`[R19]` TminusZ & DigitalSloth.** *Commons Essays & Commit Channels v1.5* — [`TminusZ/zenon-developer-commons`](https://github.com/TminusZ/zenon-developer-commons)
+* **`[R20]` `0x3639/go-zenon-v1`.** *Clean-Room Go 1.26+ Full Node & Pillar Validator (`pebble/v2`, 300 Bend + Lean Laws).* — [https://github.com/0x3639/go-zenon-v1](https://github.com/0x3639/go-zenon-v1)
+* **`[R21]` `0x3639/zenon-rs`.** *Rust Network of Momentum Node Implementation.* — [https://github.com/0x3639/zenon-rs](https://github.com/0x3639/zenon-rs)
+* **`[R22]` `zenon-network/go-zenon`.** *Legacy Alphanet Reference Node.* — [https://github.com/zenon-network/go-zenon](https://github.com/zenon-network/go-zenon)
+* **`[R25]` C. LeMahieu.** *"Nano: A Feeless Distributed Cryptocurrency Network (Block-Lattice)."* 2018.
+* **`[R26]`–`[R30]` TminusZ (with Neon reviews).** *Frontier Series (`Architectural Renaissance RFC-00–05`, `DAG Engineering Vol. I`, `Architectural Discrimination Vol. II`, `Architecture of Dissemination Vol. III`, `Hostile Review ZDC-FRONTIER-MM4-HR-001`, `Reconciliation ZDC-MM-ER-01`, `Impulse-Z`).* Dec 2026 — [`docs/research/frontier`](https://github.com/TminusZ/zenon-developer-commons/tree/main/docs/research/frontier)
+* **`[R36]`–`[R37]` DigitalSloth (`Zeno-L2`).** *`zeno-docs` (Phase 1 & Phase 2 `ZK_VALIDITY`, `R1–R9`, `bridges.md`, `state-root.md`, `smt-v1-test-vectors.json`), `zeno-executor`, and `digitalSloth/go-zenon` (`2835c436`).* — [https://github.com/Zeno-L2](https://github.com/Zeno-L2)
+* **`[R41]` `0x3639/zenon-post-quantum`.** *Post-Quantum Cryptography Architecture & NIST Signature Specification for Zenon.* — [https://github.com/0x3639/zenon-post-quantum](https://github.com/0x3639/zenon-post-quantum)
+* **`[R42]` `0x3639/zenon-consensus-upgrade`.** *Momentum-Mahi v5 Consensus Upgrade Specification.* — [https://github.com/0x3639/zenon-consensus-upgrade](https://github.com/0x3639/zenon-consensus-upgrade)
+
+### DAG-BFT Consensus & Coded Dissemination Literature
+* **`[R2]`–`[R6]`** **Danezis et al.** *Narwhal & Tusk* (`EuroSys '22`); **Spiegelman et al.** *Bullshark* (`CCS '22`); **Babel et al.** *Mysticeti* (`NDSS '25`, `arXiv:2310.14821`); **Jovanovic et al.** *Mahi-Mahi* (`ICDCS '25`, `arXiv:2410.08670v2`).
+* **`[R31]` de Angeli, Jovanovic, Kokoris-Kogias, Legner, Sonnino.** *Steelhead: Interleaving Partially Synchronous and Asynchronous Commit Rules on a Shared DAG* (`arXiv:2609.30163v2`, Sep 2026).
+* **`[R32]`–`[R34]`** **Polyanskii, Vorobyev, Müller (IOTA).** *Bluestreak* (`ePrint 2026/898`) & *Starfish / Starfish-Speed* (`ePrint 2025/567`, `IIP-12`); **Qiu, Xiao, Shao.** *LiDO-DAG Mechanized Mysticeti Proofs* (`IEEE S&P '26`).
+* **`[R35]`, `[R38]`, `[R40]`** **Locher & Pignolet.** *2D AVID* (`SPAA '26`, `arXiv:2608.24636`); **Danezis et al.** *Walrus / RedStuff* (`CCS '26`, `arXiv:2505.05370`); **Evans, Mohnblatt, Angeris.** *ZODA* (`ePrint 2025/034`).
+
+### Post-Quantum Cryptography, Pure-Hash STARKs & Bitcoin Covenants
+* **`[R43]` NIST FIPS 203 (`ML-KEM`), FIPS 204 (`ML-DSA`), FIPS 205 (`SLH-DSA`), Draft FIPS 206 (`FN-DSA` / Falcon) & SP 800-208 (`XMSS`).** 2024–2026 — [https://csrc.nist.gov/projects/post-quantum-cryptography](https://csrc.nist.gov/projects/post-quantum-cryptography)
+* **`[R44]` Go Standard Library (`Go 1.26+`).** *`crypto/mldsa` (FIPS 204) & `crypto/mlkem` (FIPS 203) & `crypto/tls` (`X25519MLKEM768`).* — [https://pkg.go.dev/crypto/mldsa](https://pkg.go.dev/crypto/mldsa)
+* **`[R45]` T. Pornin.** *`fn-dsa`: Deterministic Fixed-Point Signing & Pure-Integer NTT Verification for FN-DSA (Falcon).* — [https://github.com/pornin/c-fn-dsa](https://github.com/pornin/c-fn-dsa)
+* **`[R46]` G. Arnon, A. Chiesa, G. Fenzi, E. Yogev.** *"WHIR: Reed-Solomon Proximity Testing with Super-Fast Verification."* *EUROCRYPT / IACR ePrint `2024/1586`* — [https://eprint.iacr.org/2024/1586](https://eprint.iacr.org/2024/1586)
+* **`[R47]` Polygon Zero / Succinct / Axiom.** *`Plonky3`: Modular High-Speed Pure-Hash STARK Toolkit (`KoalaBear`, `BabyBear`, `Goldilocks`, `Keccak-f[1600]`).* — [https://github.com/Plonky3/Plonky3](https://github.com/Plonky3/Plonky3)
+* **`[R48]` Mysten Labs & Anza (Solana).** *Post-Quantum Seed Migration (`Ed25519-PoKoS`: Zero-Knowledge Proof of Knowledge of SLIP-0010/RFC-8032 Seed) & `Quantumglow`.* 2025–2026.
+* **`[R49]` H. Beast, E. Heilman, I. Foxen Duke.** *`BIP-360`: Pay-to-Merkle-Root (`P2MR`, Quantum-Resistant SegWit v2)* & **J. Lopp et al.**, *`BIP-361`: Post-Quantum Migration and Legacy Signature Sunset*; plus *`BIP-347` (`OP_CAT`)* & StarkWare *STARK Verification in Bitcoin Script*. 2025–2026.
+* **`[R50]`–`[R55]`** **Tor / tevador**, *`Equi-X`* (`[R7, R8]`); **RFC 9591**, *`FROST`* (`[R9]`); **Citrea**, *`Clementine BitVM2`* (`ePrint 2025/776` `[R10]`); **Babylon**, *Bitcoin Timestamping* (`[R12]`); **S. Das, Z. Xiang, L. Ren**, *`HashRand`: Asynchronous Random Beacon from Hash Functions Only* (`CCS / ePrint 2022/1075` `[R51]`).
+
