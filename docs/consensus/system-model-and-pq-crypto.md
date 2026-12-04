@@ -7,7 +7,7 @@ sidebar_position: 1
 
 # System Model, Quantized `M=2,048` Quorums, `Joint-Epoch Freeze` & Post-Quantum Consensus Cryptography
 
-> **60-Second TL;DR:** Reconciling `ZDC-MM-ER-01 §2` (`C07, C08, H04, H05`) with Post-Quantum Audit Findings **`PQ-01`** and **`PQ-02`**, **Zenon Phase 2** eliminates `Ed25519` and `BLS12-381` from consensus completely:
+> **60-Second TL;DR:** Reconciling `ZDC-MM-ER-01 §2` (`C07, C08, H04, H05`) with Post-Quantum Audit Findings **`PQ-01`** and **`PQ-02`**, **Zenon Phase 1** eliminates `Ed25519` and `BLS12-381` from consensus completely:
 > 1. **Exact Quantized Virtual Shares (`M_shares = 2,048`):** Both consensus quorums (`zeta_E = floor(2*W/3) + 1`) and asynchronous coin thresholds (`T_coin = floor((W-1)/3) + 2`) operate over the **identical integer share vector `s_i`** (`C07` closed).
 > 2. **`FN-DSA-512` (`666 B`) + Epoch `XMSS-SHAKE` Validator Keys (`PQ-01`):** Keeps `1,000` DAG vertices/s (`N=100, 10 Hz`) at **`6.50 Mbps`** inside the Sovereign Raspberry Pi 5 `25 Mbps` cap.
 > 3. **Post-Quantum `HashRand` / Shamir `AVSS` Common Coin (`PQ-02`):** Replaces Shor-broken `BLS12-381` threshold coins with `SHA3-256` Merkle-committed `(T_coin, M_shares)` Shamir shares encrypted via Go 1.26 stdlib **`ML-KEM-768`** at **`Joint-Epoch Freeze (e-2)`** (`C08` closed)—unique (`1-bit`), unbiasable, and 100% post-quantum secure.

@@ -7,7 +7,7 @@ sidebar_position: 3
 
 # `Bend 2.0.40 + Lean 4.34.0` Proofs, Fuzzing & Conjunctive Qualification Gates (`G1–G10`)
 
-> **60-Second TL;DR:** Extending `ZDC-MM-ER-01`'s 8-gate qualification ladder (`H17`) with 2 dedicated Post-Quantum & Pure-Hash STARK gates (**`G9` & `G10`**), **no Spork in Zenon Phase 2 may activate on mainnet without passing all 10 conjunctive machine-checked and physical Raspberry Pi 5 qualification gates**.
+> **60-Second TL;DR:** Extending `ZDC-MM-ER-01`'s 8-gate qualification ladder (`H17`) with 2 dedicated Post-Quantum & Pure-Hash STARK gates (**`G9` & `G10`**), **no Spork in Zenon Phase 1 may activate on mainnet without passing all 10 conjunctive machine-checked and physical Raspberry Pi 5 qualification gates**.
 
 ---
 

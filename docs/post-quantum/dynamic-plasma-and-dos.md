@@ -7,13 +7,13 @@ sidebar_position: 3
 
 # Dynamic Plasma Witness Pricing, `uint64` `SporkMask` & `1.0s` Cadence Calibration
 
-> **60-Second TL;DR:** `GetBasePlasmaForAccountBlock` (`internal/pow/plasma.go:269`) currently charges `0` plasma for `PublicKey` and `Signature` and packs spork flags into an 8-bit `uint8` `SporkMask`. **Zenon Phase 2** (1) widens `SporkMask` to **`uint64`** (`PQ-06`), (2) adds a **100% stateless `WitnessPlasma` surcharge** (`17` plasma/excess witness byte + compute weight) covering `PublicKey`, `Signature`, and `ProofWitness`, and (3) calibrates `DynamicPlasma` targets for **`1.0 s` `Momentum v4` cadence (`PQ-09`)**.
+> **60-Second TL;DR:** `GetBasePlasmaForAccountBlock` (`internal/pow/plasma.go:269`) currently charges `0` plasma for `PublicKey` and `Signature` and packs spork flags into an 8-bit `uint8` `SporkMask`. **Zenon Phase 1** (1) widens `SporkMask` to **`uint64`** (`PQ-06`), (2) adds a **100% stateless `WitnessPlasma` surcharge** (`17` plasma/excess witness byte + compute weight) covering `PublicKey`, `Signature`, and `ProofWitness`, and (3) calibrates `DynamicPlasma` targets for **`1.0 s` `Momentum v4` cadence (`PQ-09`)**.
 
 ---
 
 ## 1. Widening `SporkMask` from `uint8` to `uint64` (`PQ-06` Fix)
 
-`go-zenon-v1` already defines 8 Phase 1 Alphanet sporks (`params.go:256-265`). Adding `StateRootSpork` (`#9`), `PQAccountsSpork` (`#10`), `MomentumMahiPQSpork` (`#11`), `ProofFirstZenoSpork` (`#12`), `BitcoinAndEdgeSpork` (`#13`), and `LegacyCryptoSunsetSpork` (`#14`) overflows an 8-bit `SporkMask`.
+`go-zenon-v1` already defines 8 Phase 0 Alphanet sporks (`params.go:256-265`). Adding `StateRootSpork` (`#9`), `PQAccountsSpork` (`#10`), `MomentumMahiPQSpork` (`#11`), `ProofFirstZenoSpork` (`#12`), `BitcoinAndEdgeSpork` (`#13`), and `LegacyCryptoSunsetSpork` (`#14`) overflows an 8-bit `SporkMask`.
 
 In Pre-Fork `v1.1`, `type SporkMask uint8` (`internal/pow/plasma.go:45`) is widened to **`type SporkMask uint64`** with monotonic implication closure:
 
@@ -74,7 +74,7 @@ WitnessPlasma(block) = ExcessWitnessBytes * 17 + SigVerifyPlasma(algID) + StarkV
 
 When `SporkBitMomentumMahiPQ` (`Spork #11`) shifts public Momentum cadence `10x` faster from `10.0 s` (`Momentum v3`) to **`1.0 s` (`Momentum v4`)**:
 1. **Per-Momentum Plasma Ceiling & Targets:**
-   * In Phase 2A (`10 s` `Momentum v3`), raise `DefaultMaxBasePlasmaInMomentum` from `4,200,000` → `12,600,000` (`~200` cached `ML-DSA-44` or `~396` cached `FN-DSA-512` blocks per `10 s` = `20–40 TPS`).
-   * At Phase 2B activation (`1.0 s` `Momentum v4`), set per-1s-Momentum `MaxBasePlasmaInMomentum = 4,200,000` (`FusedPlasmaTarget = 1,050,000`, `PowPlasmaTarget = 1,050,000`) and `MaxMomentumContentBytes = 1,048,576` (`1.0 MiB/s = 8.38 Mbps` max burst).
+   * In Phase 1A (`10 s` `Momentum v3`), raise `DefaultMaxBasePlasmaInMomentum` from `4,200,000` → `12,600,000` (`~200` cached `ML-DSA-44` or `~396` cached `FN-DSA-512` blocks per `10 s` = `20–40 TPS`).
+   * At Phase 1B activation (`1.0 s` `Momentum v4`), set per-1s-Momentum `MaxBasePlasmaInMomentum = 4,200,000` (`FusedPlasmaTarget = 1,050,000`, `PowPlasmaTarget = 1,050,000`) and `MaxMomentumContentBytes = 1,048,576` (`1.0 MiB/s = 8.38 Mbps` max burst).
    * **Result on Sovereign Raspberry Pi 5:** Sustained `1.0x`-price target admits `~67` `ML-DSA-44` or `~132` `FN-DSA-512` L1 blocks **every second** (`67–132 L1 TPS` steady, `400 TPS` burst, `1.0–4.3 Mbps` wire)—fitting effortlessly inside the Pi 5 `25 Mbps` budget while `Zeno` STARK batches and Edge Channels scale throughput without bound!
 2. **Damping Step Scaling:** Scale `PriceChangeDenominator` `10x` (`20 → 200`) so Dynamic Plasma's exponential price response time constant remains identical in wall-clock seconds (`~200 s`) rather than oscillating `10x` faster.

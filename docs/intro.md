@@ -1,11 +1,11 @@
 ---
 id: intro
-title: "Zenon Phase 2: Master Executive Overview (ZNN-SPEC-PHASE2-v1)"
+title: "Zenon Phase 1: Master Executive Overview (ZNN-SPEC-PHASE1-v1)"
 sidebar_label: Executive Overview
 sidebar_position: 1
 ---
 
-# Zenon Phase 2 (`ZNN-SPEC-PHASE2-v1`)
+# Zenon Phase 1 (`ZNN-SPEC-PHASE1-v1`)
 
 > **For Humans & AI Coding Agents:** Every chapter in this master portal opens with a **60-second TL;DR**, followed by **byte-exact wire layouts, formal state-machine invariants, hardware/bandwidth proofs, and source-grounded implementation maps** against [`0x3639/go-zenon-v1`](https://github.com/0x3639/go-zenon-v1), [`0x3639/zenon-rs`](https://github.com/0x3639/zenon-rs), [`Zeno-L2`](https://github.com/Zeno-L2), and [`syrius`](https://syrius.zenon.foo/).
 >
@@ -15,11 +15,11 @@ sidebar_position: 1
 
 ## 60-Second Plain-English TL;DR
 
-Alphanet (**Phase 1**, launched November 2021) proved Zenon's feeless dual-ledger account-chain model (`Block-Lattice`), Dynamic Plasma (`QSR` fusion / PoW), and multi-core `pebble/v2` engine (`go-zenon-v1`), while leaving consensus on a temporary 10-second single-leader DPoS chain secured by quantum-vulnerable elliptic curves (`Ed25519` and `secp256k1`).
+Alphanet (**Phase 0**, launched November 2021 on legacy [`zenon-network/go-zenon`](https://github.com/zenon-network/go-zenon)) proved Zenon's feeless dual-ledger account-chain model (`Block-Lattice`) and `QSR` Plasma / PoW anti-spam economics, while running on single-threaded `goleveldb` storage, legacy DevP2P `RLPx` networking, fixed static Plasma limits, and a temporary 10-second single-leader DPoS chain secured by quantum-vulnerable elliptic curves (`Ed25519` and `secp256k1`).
 
-**Zenon Phase 2 (`ZNN-SPEC-PHASE2-v1`)** completes the 2020 Network of Momentum vision in **one collision-free, five-stage upgrade** across four unified architectural pillars—achieving **zero elliptic curves at terminal state**, **mandatory asynchronous liveness**, **Proof-First programmability**, **trust-minimized Bitcoin settlement**, and **unbounded peer-to-peer edge throughput**:
+**Zenon Phase 1 (`ZNN-SPEC-PHASE1-v1`)** completes the 2020 Network of Momentum vision. **Implementation begins at `Phase 1.0` by upgrading mainnet from `go-zenon` to [`0x3639/go-zenon-v1`](https://github.com/0x3639/go-zenon-v1)**—immediately unlocking a **`10x+` execution, sync, and `pebble/v2` storage speedup**, deploying **`DynamicPlasmaSpork`** and **`Libp2pSpork`** (hardened with Go 1.26 post-quantum `X25519MLKEM768` transport and a `25/100 Mbps` node shaper), and installing the `ConsensusSwitcher` seam (`uint64 SporkMask`). Atop that `go-zenon-v1` foundation, five collision-free Spork stages (`Phase 1A` → `1E`) deliver four unified architectural pillars—achieving **zero elliptic curves at terminal state**, **mandatory asynchronous liveness**, **Proof-First programmability**, **trust-minimized Bitcoin settlement**, and **unbounded peer-to-peer edge throughput**:
 
-![Zenon Phase 2 Unified Four-Pillar Architecture](/img/phase2/00-zenon-phase2-four-pillars.svg)
+![Zenon Phase 1 Unified Four-Pillar Architecture](/img/phase1/00-zenon-phase1-four-pillars.svg)
 
 1. **Pillar I — Post-Quantum Accounts, Identity & Dynamic Plasma (`AccountBlock v2` + Day-1 `PoKoS`):**
    Upgrades user accounts to an algorithm-agile NIST post-quantum stack (**`0x01` `ML-DSA-44`** via Go 1.26 stdlib `crypto/mldsa`, **`0x02` `FN-DSA-512`** integer NTT, and **`0x03` `SLH-DSA-SHAKE-128s`** pure Keccak) while keeping `types.Address` at **20 bytes** (`0x02` PQ class byte), caching public keys in `AccountStore[0x09]` (`-35%` to `-57%` witness bytes), pricing witnesses statlessly in Dynamic Plasma (`17` plasma/excess byte), rotating locked `Stake`/`Pillar`/`Sentinel` keys in place via **`AuthRegistryContract` (`Embedded #14`)**, and enabling **Day-1 `Ed25519-PoKoS` STARK seed rescue** so untouched `0x00` holders migrate from existing 24-word `BIP-39` mnemonics with **zero `Ed25519` public-key exposure**.
@@ -36,22 +36,23 @@ Alphanet (**Phase 1**, launched November 2021) proved Zenon's feeless dual-ledge
 
 Designing consensus (`Momentum-Mahi`), programmable execution (`Zeno`), and post-quantum cryptography (`zenon-post-quantum`) in isolation previously produced **ten concrete cross-stack protocol collisions (`PQ-01` through `PQ-10`)**—three of which were existential security or hardware-budget failures:
 
-| Cross-Stack Collision | Isolated Failure Mode | Unified `Zenon Phase 2` Architecture |
+| Cross-Stack Collision | Isolated Failure Mode | Unified `Zenon Phase 1` Architecture |
 |---|---|---|
 | **`PQ-01` DAG Vertex Bandwidth vs. Pi 5** | Putting `2,420 B` `ML-DSA-44` signatures on `1,000` DAG vertices/s (`N=100, 10 Hz`) consumes `20.5 Mbps` RX and overflows the Pi 5 `25 Mbps` TX cap before a single user tx is sent. | Use **`FN-DSA-512` (`666 B`)** (and epoch-bound `XMSS-SHAKE`) on Meta-DAG vertices + `50 B` parent bitmaps (`1.95–6.50 Mbps`), reserving `ML-DSA-44` as the wallet/hardware-signer default. |
 | **`PQ-02` Asynchronous Coin Under Shor** | `BLS12-381` `ThresholdCoin` is broken by Shor's algorithm, while concatenated PQ multi-sigs allow adversaries to grind `binom(N, 2f+1)` subsets to bias leaders and kill async liveness. | Replace `BLS12-381` DKG with **PQ `HashRand` / Shamir `AVSS` (`SHA3-256` + `ML-KEM-768`)** locked at `Joint-Epoch Freeze (e-2)`—unique (`1-bit`), unbiasable, and 100% PQ-safe. |
 | **`PQ-03` `Zeno` `BN254` Pairing Blindspot** | Wrapping `Zeno` STARKs in `BN254` Groth16/PLONK (solely to fit `16 KiB` `AccountBlock.Data`) lets a quantum attacker recover the `BN254` trapdoor and forge fake `SubmitBatch` proofs to drain L2 custody. | Ban elliptic pairings on Zenon L1; verify **pure-hash `WHIR` / `Plonky3` FRI-STARKs (`~65–120 KiB`, `~2 ms` pure Go, zero trusted setup)** via a prunable `<= 256 KiB` `ProofWitness` envelope. |
-| **`PQ-05` `AuthRegistry` vs. Parallel Verify** | Same-Momentum `RotateKey` + `newKey` blocks race `ContractReceive` execution and break lock-free Stage-2 parallel `PreverifyAccountBlock`. | Enforce **`ConfirmationMomentumHeight + 1` (`1.0 s`)** key activation + enable **`RescueWithPoKoS` on Day 1 (Phase 2A)** so untouched `0x00` whales never expose `Ed25519` keys. |
+| **`PQ-05` `AuthRegistry` vs. Parallel Verify** | Same-Momentum `RotateKey` + `newKey` blocks race `ContractReceive` execution and break lock-free Stage-2 parallel `PreverifyAccountBlock`. | Enforce **`ConfirmationMomentumHeight + 1` (`1.0 s`)** key activation + enable **`RescueWithPoKoS` on Day 1 (Phase 1A)** so untouched `0x00` whales never expose `Ed25519` keys. |
 | **`PQ-06` Spork, Version & Contract IDs** | `uint8` `SporkMask` overflows past 8 sporks; `AuthRegistry` collided with `SettlementContract` (`#13`); Narwhal `Momentum v3` collided with `StateRootSpork` (`Momentum v3`). | Widen `SporkMask` to **`uint64`**; assign `Settlement = #13`, `AuthRegistry = #14`; sequence `Momentum v3` (`smt-v1`) → `Momentum v4` (`1.0 s` PQ Meta-DAG). |
 
 *(See [Unified 41-Item Audit Disposition Ledgers](/docs/roadmap/audit-disposition-ledgers) for all 31 Frontier `MM4-HR-001` IDs, `HR-01–12`, and `PQ-01–10`.)*
 
 ---
 
-## Master Phase 1 → Phase 2 Comparison Matrix
+## Master Phase 0 → Phase 1 Comparison Matrix
 
-| Architectural Dimension | Phase 1 Alphanet (`LegacyDposV1`) | Zenon Phase 2 (`ZNN-SPEC-PHASE2-v1`) |
+| Architectural Dimension | Phase 0 Alphanet (`zenon-network/go-zenon`) | Zenon Phase 1 (`0x3639/go-zenon-v1` · `ZNN-SPEC-PHASE1-v1`) |
 |---|---|---|
+| **Node Engine (`Phase 1.0` Start)** | Legacy Go + `goleveldb`, coarse locks, static Plasma, `RLPx` | **`go-zenon-v1` (`Go 1.26`):** **`10x+` speed** (`pebble/v2`, 4-stage parallel sync) + **`DynamicPlasmaSpork`** + **`Libp2pSpork`** |
 | **Consensus Engine** | Single-leader 10s DPoS slots (`30` block reorgs) | **Source-Native `Steelhead` (`3Δ` `~350 ms`) + `Mahi-Mahi` (`5Δ` async)** (`1.0 s` `Momentum v4`, `0` reorgs) |
 | **Asynchronous Liveness** | None (halts/splits on `> 30` slot partition) | **Mandatory (`P = 1` termination)** via PQ `HashRand`/`AVSS` Common Coin |
 | **User Account Crypto** | Classical `Ed25519` (`0` quantum bits — Shor) | **`0x01` `ML-DSA-44`**, **`0x02` `FN-DSA-512`**, **`0x03` `SLH-DSA-SHAKE-128s`** + Day-1 `Ed25519-PoKoS` |

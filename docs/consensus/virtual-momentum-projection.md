@@ -74,8 +74,8 @@ ALGORITHM 1: ProjectVirtualMomentum(parentStore, coalescedUnits[], nextHeight) -
 
 ## 4. Exact Post-Quantum `MomentumProto` Schema (`v3` & `v4`)
 
-* **`Momentum Version = 3` (`Spork #9: StateRootSpork` — Phase 2A):** Byte-for-byte identical to `Zeno-L2` (`digitalSloth/go-zenon`), appending `state_root` (`tag 14`, `32 B` `smt-v1` root) while signing `public_key` (`tag 10`) + `signature` (`tag 11`) with the slot Pillar's PQ key (`ML-DSA-44` or `FN-DSA-512` once rotated via `Pillar.UpdatePillar`).
-* **`Momentum Version = 4` (`Spork #11: MomentumMahiPQSpork` — Phase 2B):** Replaces single-leader signatures with `MomentumPQQCProto` (`tag 19`) outside `ComputeHash()`:
+* **`Momentum Version = 3` (`Spork #9: StateRootSpork` — Phase 1A):** Byte-for-byte identical to `Zeno-L2` (`digitalSloth/go-zenon`), appending `state_root` (`tag 14`, `32 B` `smt-v1` root) while signing `public_key` (`tag 10`) + `signature` (`tag 11`) with the slot Pillar's PQ key (`ML-DSA-44` or `FN-DSA-512` once rotated via `Pillar.UpdatePillar`).
+* **`Momentum Version = 4` (`Spork #11: MomentumMahiPQSpork` — Phase 1B):** Replaces single-leader signatures with `MomentumPQQCProto` (`tag 19`) outside `ComputeHash()`:
 
 ```protobuf
 message MomentumPQQCProto {
@@ -95,15 +95,15 @@ message MomentumProto {
   bytes data = 7;
   repeated AccountHeaderProto content = 8;
   HashProto changes_hash = 9;
-  bytes public_key = 10;               // Used in v1..v3 (supports [algID] || PQPubKey in Phase 2A); empty in v4
-  bytes signature = 11;                // Used in v1..v3 (supports [algID] || PQSig in Phase 2A); empty in v4
+  bytes public_key = 10;               // Used in v1..v3 (supports [algID] || PQPubKey in Phase 1A); empty in v4
+  bytes signature = 11;                // Used in v1..v3 (supports [algID] || PQSig in Phase 1A); empty in v4
   uint64 next_fusion_price = 12;
   uint64 next_work_price = 13;
 
-  // Version >= 3 (Phase 2A+ — Frozen smt-v1 SHA3-256 Sparse Merkle Root):
+  // Version >= 3 (Phase 1A+ — Frozen smt-v1 SHA3-256 Sparse Merkle Root):
   HashProto state_root = 14;
 
-  // Version == 4 (Phase 2B+ — Post-Quantum Momentum-Mahi Meta-DAG Projection):
+  // Version == 4 (Phase 1B+ — Post-Quantum Momentum-Mahi Meta-DAG Projection):
   uint64 dag_epoch = 15;
   uint64 terminal_unit_ordinal = 16;
   HashProto unit_semantic_digest = 17; // Witness-excluded cut digest (HR-12)

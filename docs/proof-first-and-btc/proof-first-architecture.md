@@ -8,7 +8,7 @@ sidebar_position: 1
 # Proof-First Architecture: `smt-v1` StateRoot, `SettlementContract` (`#13`) & Pure-Hash STARKs
 
 > **60-Second TL;DR:** *"Consensus orders. Executors compute. Settlement anchors."*
-> In **Zenon Phase 2**, Layer 1 transitions from a replay-bound embedded ledger into a **post-quantum Proof-First verification surface**:
+> In **Zenon Phase 1**, Layer 1 transitions from a replay-bound embedded ledger into a **post-quantum Proof-First verification surface**:
 > 1. **Stateless State Verification (`Momentum v3+`):** Every `Momentum` commits a 32-byte `SHA3-256` Sparse Merkle Tree (`smt-v1`) `StateRoot`, enabling **`1.2 KB` stateless inclusion/absence proofs** (`ledger.getProof`) with zero RPC trust.
 > 2. **Zero Elliptic Pairings on L1 (`PQ-03` Fix):** Instead of `Zeno` `R1`'s quantum-vulnerable `BN254` Groth16/PLONK wrapper, `SettlementContract (#13)` verifies **recursive pure-hash `WHIR` / `Plonky3` FRI-STARKs (`SHA3-256` / `Keccak-f[1600]`, `~65–120 KiB` in prunable `ProofWitness`, `~1.5–2.5 ms` in pure Go, zero trusted setup)**!
 > 3. **Post-Quantum Signature Batch Compression (`PQ-04`):** A single `~90 KiB` `Zeno` batch STARK proves **1,000+ `ML-DSA-44` / `FN-DSA-512` user signatures (`2.42 MB` raw)**—compressing post-quantum signature bandwidth by **`27x`** (`~90 B/tx` amortized)!

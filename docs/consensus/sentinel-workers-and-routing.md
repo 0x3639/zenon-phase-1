@@ -13,7 +13,7 @@ sidebar_position: 2
 
 ## 1. Separating Transport (`T`), Availability (`A`), and Retention (`R`)
 
-| Plane | Role in `Zenon Phase 2` | Security & Post-Quantum Invariant |
+| Plane | Role in `Zenon Phase 1` | Security & Post-Quantum Invariant |
 |---|---|---|
 | **`T` — `Q1` Sentinel Transport (`D1` + `10%` `D0` Bypass)** | Provisioned public-IP Sentinels (`~200 Mbps` VPS/bare-metal) assemble & relay PQ-verified `WorkerBatch`es over `X25519MLKEM768` streams so `25 Mbps` Pi 5 Pillars avoid duplicate payload fanout. | **Zero Consensus Trust (`SSEL-02`):** Sentinels cannot vote, finalize, or censor (`10%` Pillar `D0` direct client quota is always reserved). |
 | **`A` — Native Execution Possession (`H06` Fix)** | Before an honest Pillar strong-links a vertex referencing `BatchDigest`, it MUST hold & validate the full `WorkerBatch` bytes (or a verified `2D AVID` custody certificate). | Referencing a vertex never relies on unverified lazy pulls from child vertices (`H06` closed). |
@@ -48,7 +48,7 @@ message BlockSummaryProto {
 }
 
 message WorkerBatchProto {
-  uint32 version = 1;           // 2 (Zenon Phase 2 PQ)
+  uint32 version = 1;           // 2 (Zenon Phase 1 PQ)
   uint64 chain_identifier = 2;
   uint64 epoch = 3;
   bytes assembler_address = 4;  // 20B Sentinel or Pillar origin

@@ -3,10 +3,10 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 const siteUrl = process.env.DOCUSAURUS_URL ?? 'https://0x3639.com';
-const baseUrl = process.env.DOCUSAURUS_BASE_URL ?? '/zenon-phase-2/';
+const baseUrl = process.env.DOCUSAURUS_BASE_URL ?? '/zenon-phase-1/';
 
 const config: Config = {
-  title: 'Zenon Phase 2 · ZNN-SPEC-PHASE2-v1',
+  title: 'Zenon Phase 1 · ZNN-SPEC-PHASE1-v1',
   tagline:
     'Unified Master Specification for Zenon Network of Momentum: Proof-First Architecture (Zeno + Pure-Hash STARKs), Asynchronous PQ Meta-DAG Consensus (Momentum-Mahi), Post-Quantum Cryptography (FIPS 204/205/206 + PoKoS), Bitcoin L2 (d_btc), and Unbounded Edge Channels.',
   favicon: 'img/favicon.svg',
@@ -15,7 +15,7 @@ const config: Config = {
   baseUrl,
 
   organizationName: '0x3639',
-  projectName: 'zenon-phase-2',
+  projectName: 'zenon-phase-1',
 
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'warn',
@@ -47,7 +47,7 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          editUrl: 'https://github.com/0x3639/zenon-phase-2/tree/main/',
+          editUrl: 'https://github.com/0x3639/zenon-phase-1/tree/main/',
           showLastUpdateAuthor: false,
           showLastUpdateTime: false,
         },
@@ -66,9 +66,9 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'zenon-phase-2',
+      title: 'zenon-phase-1',
       logo: {
-        alt: 'zenon-phase-2 mark',
+        alt: 'zenon-phase-1 mark',
         src: 'img/logo.svg',
         width: 28,
         height: 28,
@@ -111,7 +111,7 @@ const config: Config = {
           position: 'right',
         },
         {
-          href: 'https://github.com/0x3639/zenon-phase-2',
+          href: 'https://github.com/0x3639/zenon-phase-1',
           label: 'GitHub',
           position: 'right',
         },
@@ -162,7 +162,7 @@ const config: Config = {
         },
       ],
       copyright:
-        'zenon-phase-2 · ZNN-SPEC-PHASE2-v1 · Unified Proof-First, Asynchronous PQ Meta-DAG & Bitcoin L2 Architecture for the Zenon Network of Momentum',
+        'zenon-phase-1 · ZNN-SPEC-PHASE1-v1 · Unified Proof-First, Asynchronous PQ Meta-DAG & Bitcoin L2 Architecture for the Zenon Network of Momentum',
     },
     prism: {
       theme: prismThemes.github,

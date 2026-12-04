@@ -1,13 +1,13 @@
 ---
 id: whitepaper-vs-mainnet
-title: 2020 Whitepaper vs. Alphanet Phase 1 Forensics
+title: 2020 Whitepaper vs. Alphanet Phase 0 Forensics
 sidebar_label: Whitepaper vs. Alphanet
 sidebar_position: 1
 ---
 
-# 2020 Whitepaper Vision vs. Live Alphanet Phase 1 Reality
+# 2020 Whitepaper Vision vs. Live Alphanet Phase 0 Reality
 
-> **60-Second TL;DR:** Direct source inspection of [`zenon-network/go-zenon`](https://github.com/zenon-network/go-zenon), [`0x3639/go-zenon-v1`](https://github.com/0x3639/go-zenon-v1), and [`0x3639/zenon-rs`](https://github.com/0x3639/zenon-rs) confirms that **Alphanet ("Phase 1") built the transactional Block-Lattice half cleanly and faithfully**—including SegWit-style witness separation and per-account state isolation—while substituting a temporary **10-second single-leader DPoS chain (`LegacyDposV1`)** secured by classical `Ed25519` for the whitepaper's asynchronous Meta-DAG. **Zenon Phase 2** upgrades consensus, programmability, and cryptography behind existing clean seams without breaking account-chains or contract ABIs.
+> **60-Second TL;DR:** Direct source inspection of [`zenon-network/go-zenon`](https://github.com/zenon-network/go-zenon), [`0x3639/go-zenon-v1`](https://github.com/0x3639/go-zenon-v1), and [`0x3639/zenon-rs`](https://github.com/0x3639/zenon-rs) confirms that **Alphanet ("Phase 0") built the transactional Block-Lattice half cleanly and faithfully**—including SegWit-style witness separation and per-account state isolation—while substituting a temporary **10-second single-leader DPoS chain (`LegacyDposV1`)** secured by classical `Ed25519` for the whitepaper's asynchronous Meta-DAG. **Zenon Phase 1** upgrades consensus, programmability, and cryptography behind existing clean seams without breaking account-chains or contract ABIs.
 
 ---
 
@@ -32,24 +32,26 @@ To eliminate that bottleneck, the whitepaper specified four foundational mechani
 
 ---
 
-## 2. What Alphanet Phase 1 Actually Shipped (`LegacyDposV1`)
+## 2. What Alphanet Phase 0 Shipped (`go-zenon`) vs. Why `go-zenon-v1` Starts Phase 1
 
-### 2.1 Structural Strengths Already Live in `go-zenon-v1`
+Alphanet (**Phase 0**, launched November 2021) runs on legacy [`zenon-network/go-zenon`](https://github.com/zenon-network/go-zenon) (`goleveldb`, single-threaded sync, legacy DevP2P `RLPx`, static Plasma limits, and `10s` single-leader `LegacyDposV1`). Therefore, **the very start of Zenon Phase 1 (`Phase 1.0`) is upgrading mainnet nodes from `go-zenon` to [`0x3639/go-zenon-v1`](https://github.com/0x3639/go-zenon-v1)**—immediately delivering a **`10x+` execution, sync, and storage speedup** while activating **`DynamicPlasmaSpork`** and **`Libp2pSpork`**.
+
+### 2.1 Structural Strengths Ready Today in `0x3639/go-zenon-v1` (`Phase 1.0` Launchpad)
 
 1. **True Per-Address Block-Lattice Isolation:**
    * `internal/nom/account_block.go` defines five block types: `GenesisReceive (1)`, `UserSend (2)`, `UserReceive (3)`, `ContractSend (4)`, and `ContractReceive (5)`.
    * `internal/chain/account_pool.go` isolates uncommitted state per `types.Address`.
    * In `internal/vm/supervisor`, user blocks (`UserSend`, `UserReceive`) execute with **zero access to mutable global contract state**—mutating *only* their own `AccountStore` (formally proven by `debit_changes_one_balance` and `credit_changes_one_balance` in `test/bend/ledger`).
 2. **Built-In SegWit-Style Witness Separation (`306-Byte` Hash Preimage):**
-   * `AccountBlock.ComputeHash()` (`internal/nom/account_block.go:124-166`) and `Momentum.ComputeHash()` (`internal/nom/momentum.go:132`) **already exclude `PublicKey` and `Signature`**, allowing Zenon Phase 2 to introduce multi-kilobyte post-quantum signatures and prunable STARK validity witnesses with **zero hash-chain breaks**.
+   * `AccountBlock.ComputeHash()` (`internal/nom/account_block.go:124-166`) and `Momentum.ComputeHash()` (`internal/nom/momentum.go:132`) **already exclude `PublicKey` and `Signature`**, allowing Zenon Phase 1 to introduce multi-kilobyte post-quantum signatures and prunable STARK validity witnesses with **zero hash-chain breaks**.
 3. **Zero-Re-Execution Momentum Commit & FIFO Contract Mailboxes:**
    * `MomentumVM` iterates `Momentum.Content` (`60-byte` `AccountHeader`s: `Address[20] || Height[8] || Hash[32]`) and merges pre-computed `Patch`es into `MomentumStore`, while embedded contracts process deterministic FIFO `Mailbox` queues (`internal/chain/mailbox.go`).
 4. **Modern Multi-Core Go 1.26 Engine Seams:**
    * `0x3639/go-zenon-v1` runs on **Go 1.26.0** (`crypto/mldsa` + `crypto/mlkem` in stdlib!), **CockroachDB `pebble/v2`**, lock-free MVCC `*pebble.Snapshot` readers, zero-allocation `FlatOverlay` arenas, `HotStateCache`, and a spork-gated **`ConsensusSwitcher`** (`internal/consensus/engine/switcher.go`).
 
-### 2.2 Eight Phase 1 Limitations Resolved by Zenon Phase 2
+### 2.2 Eight Phase 0 Limitations Resolved by Zenon Phase 1
 
-| Phase 1 Limitation | Location in `go-zenon` / `go-zenon-v1` | Consequence Today | Zenon Phase 2 Resolution |
+| Phase 0 Limitation | Location in `go-zenon` / `go-zenon-v1` | Consequence Today | Zenon Phase 1 Resolution |
 |---|---|---|---|
 | **1. Sequential 10s Single-Leader Slots** | `internal/consensus/engine/legacy_dpos.go` | `BlockTime = 10s`; 1 Pillar works while ~99% of validator bandwidth sits idle. | **Uncertified PQ Meta-DAG (`Steelhead` + `Mahi-Mahi`)** where all active Pillars propose concurrently every round (`~350 ms` `3Δ` commit). |
 | **2. Predictable PRNG Leader Schedule** | `election_algorithm.go:58` | Slot producers are 100% predictable minutes ahead, enabling targeted BGP/DDoS stalls. | Retrospective **PQ `HashRand` / Shamir `AVSS` Common Coin** reveals wave leaders *after* causal edges lock. |

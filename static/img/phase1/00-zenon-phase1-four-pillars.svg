@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-labelledby="p2-title p2-desc">
-  <title id="p2-title">Zenon Phase 2 Unified Four-Pillar Architecture</title>
-  <desc id="p2-desc">Architectural diagram showing the four unified pillars of Zenon Phase 2: Post-Quantum Accounts and PoKoS, Asynchronous PQ Meta-DAG Consensus, Proof-First Zeno Domains with Pure-Hash STARKs, and Trust-Minimized Bitcoin L2 with Unbounded P2P Edge Channels.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-labelledby="p1-title p1-desc">
+  <title id="p1-title">Zenon Phase 1 Unified Four-Pillar Architecture</title>
+  <desc id="p1-desc">Architectural diagram showing the four unified pillars of Zenon Phase 1: Post-Quantum Accounts and PoKoS, Asynchronous PQ Meta-DAG Consensus, Proof-First Zeno Domains with Pure-Hash STARKs, and Trust-Minimized Bitcoin L2 with Unbounded P2P Edge Channels.</desc>
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0b0f14"/>
@@ -16,7 +16,7 @@
   <rect width="1120" height="560" rx="16" fill="url(#bgGrad)" stroke="#223042" stroke-width="1.5"/>
 
   <!-- Header -->
-  <text x="36" y="42" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="20" font-weight="700">ZENON PHASE 2 (ZNN-SPEC-PHASE2-v1) — UNIFIED FOUR-PILLAR ARCHITECTURE</text>
+  <text x="36" y="42" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="20" font-weight="700">ZENON PHASE 1 (ZNN-SPEC-PHASE1-v1) — UNIFIED FOUR-PILLAR ARCHITECTURE</text>
   <text x="36" y="65" fill="#8ea1b8" font-family="JetBrains Mono, monospace" font-size="12">ZERO ELLIPTIC CURVES AT TERMINAL STATE · MANDATORY ASYNC LIVENESS · PROOF-FIRST VERIFICATION · UNBOUNDED P2P EDGE</text>
   <line x1="36" y1="80" x2="1084" y2="80" stroke="url(#znnAccent)" stroke-width="2" stroke-opacity="0.75"/>
 
@@ -102,29 +102,29 @@
 
   <!-- Bottom 5-Stage Upgrade Pipeline Bar -->
   <rect x="36" y="432" width="1048" height="104" rx="12" fill="#0e151f" stroke="#2c3e55" stroke-width="1.5"/>
-  <text x="56" y="458" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="14" font-weight="700">UNIFIED 5-STAGE ZERO-HALT UPGRADE PATH (0x3639/go-zenon-v1 · uint64 SporkMask)</text>
+  <text x="56" y="458" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="14" font-weight="700">PHASE 1 ROLLOUT PATH: STARTS BY UPGRADING go-zenon → go-zenon-v1 (10× SPEED + DYNAMIC PLASMA + LIBP2P)</text>
 
-  <rect x="56" y="472" width="154" height="48" rx="7" fill="#152232" stroke="#3b516b"/>
-  <text x="68" y="492" fill="#eef4fb" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">0. Pre-Fork v1.1</text>
-  <text x="68" y="509" fill="#8ea1b8" font-family="JetBrains Mono, monospace" font-size="9.5">ML-KEM-768 · Shadow</text>
+  <rect x="56" y="472" width="166" height="48" rx="7" fill="#152232" stroke="#6ef3a5"/>
+  <text x="66" y="492" fill="#6ef3a5" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="700">1.0 go-zenon → v1</text>
+  <text x="66" y="509" fill="#eef4fb" font-family="JetBrains Mono, monospace" font-size="9.3">10× · DynPlasma · libp2p</text>
 
-  <rect x="224" y="472" width="164" height="48" rx="7" fill="#152232" stroke="#6ef3a5"/>
-  <text x="236" y="492" fill="#6ef3a5" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">2A. Sporks #9–#10</text>
-  <text x="236" y="509" fill="#8ea1b8" font-family="JetBrains Mono, monospace" font-size="9.5">smt-v1 · PQ Accts · PoKoS</text>
+  <rect x="232" y="472" width="160" height="48" rx="7" fill="#152232" stroke="#6ef3a5"/>
+  <text x="242" y="492" fill="#6ef3a5" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="700">1A. Sporks #9–#10</text>
+  <text x="242" y="509" fill="#8ea1b8" font-family="JetBrains Mono, monospace" font-size="9.3">smt-v1 · PQ Accts · PoKoS</text>
 
-  <rect x="402" y="472" width="164" height="48" rx="7" fill="#152232" stroke="#4dd4ff"/>
-  <text x="414" y="492" fill="#4dd4ff" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">2B. Spork #11</text>
-  <text x="414" y="509" fill="#8ea1b8" font-family="JetBrains Mono, monospace" font-size="9.5">PQ Momentum-Mahi v4</text>
+  <rect x="402" y="472" width="162" height="48" rx="7" fill="#152232" stroke="#4dd4ff"/>
+  <text x="412" y="492" fill="#4dd4ff" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="700">1B. Spork #11</text>
+  <text x="412" y="509" fill="#8ea1b8" font-family="JetBrains Mono, monospace" font-size="9.3">PQ Momentum-Mahi v4</text>
 
-  <rect x="580" y="472" width="164" height="48" rx="7" fill="#152232" stroke="#b983ff"/>
-  <text x="592" y="492" fill="#b983ff" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">2C. Spork #12</text>
-  <text x="592" y="509" fill="#8ea1b8" font-family="JetBrains Mono, monospace" font-size="9.5">Zeno + WHIR STARKs</text>
+  <rect x="574" y="472" width="162" height="48" rx="7" fill="#152232" stroke="#b983ff"/>
+  <text x="584" y="492" fill="#b983ff" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="700">1C. Spork #12</text>
+  <text x="584" y="509" fill="#8ea1b8" font-family="JetBrains Mono, monospace" font-size="9.3">Zeno + WHIR STARKs</text>
 
-  <rect x="758" y="472" width="154" height="48" rx="7" fill="#152232" stroke="#ff6ec7"/>
-  <text x="770" y="492" fill="#ff6ec7" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">2D. Spork #13</text>
-  <text x="770" y="509" fill="#8ea1b8" font-family="JetBrains Mono, monospace" font-size="9.5">d_btc + Edge Mesh</text>
+  <rect x="746" y="472" width="156" height="48" rx="7" fill="#152232" stroke="#ff6ec7"/>
+  <text x="756" y="492" fill="#ff6ec7" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="700">1D. Spork #13</text>
+  <text x="756" y="509" fill="#8ea1b8" font-family="JetBrains Mono, monospace" font-size="9.3">d_btc + Edge Mesh</text>
 
-  <rect x="926" y="472" width="140" height="48" rx="7" fill="#152232" stroke="#ffb86c"/>
-  <text x="938" y="492" fill="#ffb86c" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">2E. Spork #14</text>
-  <text x="938" y="509" fill="#8ea1b8" font-family="JetBrains Mono, monospace" font-size="9.5">Curve Sunset</text>
+  <rect x="912" y="472" width="154" height="48" rx="7" fill="#152232" stroke="#ffb86c"/>
+  <text x="922" y="492" fill="#ffb86c" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="700">1E. Spork #14</text>
+  <text x="922" y="509" fill="#8ea1b8" font-family="JetBrains Mono, monospace" font-size="9.3">Curve Sunset</text>
 </svg>

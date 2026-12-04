@@ -23,7 +23,7 @@ Zenon's existing **class byte `addr[0]`** cleanly namespaces post-quantum accoun
 | `addr[0]` | Constant Name | Bech32 Prefix (`HRP = "z"`) | Meaning & Payable Status |
 |:---:|---|---|---|
 | `0x00` | `UserAddrByte` | `z1q...` | Legacy `Ed25519` user address (rotatable in place via `AuthRegistryContract #14`) |
-| `0x01` | `ContractAddrByte` | `z1qxemdedded...` | Canonical Embedded Contract address (`#1..#12` Phase 1, `#13` `Settlement`, `#14` `AuthRegistry`) |
+| `0x01` | `ContractAddrByte` | `z1qxemdedded...` | Canonical Embedded Contract address (`#1..#12` Phase 0, `#13` `Settlement`, `#14` `AuthRegistry`) |
 | **`0x02`** | **`PQUserAddrByte`** | **`z1z...` / `z1y...`** | **Native Post-Quantum user address** (`algID` in `{0x01, 0x02, 0x03, 0x81}`) |
 
 ---
@@ -42,9 +42,9 @@ Address[1:] = Digest[0:19]                       // 19 bytes (152 bits -> 2^76 s
 
 | `algID` | Scheme | `len(pqPubKey)` | Exact `Preimage` Length | Allowed on `0x02` Address? |
 |:---:|---|---:|---:|:---:|
-| `0x01` | `ML-DSA-44` (FIPS 204) | `1,312 B` | `1,329 B` | Yes (Phase 2A Day 1) |
-| `0x02` | `FN-DSA-512` (FIPS 206) | `897 B` | `914 B` | Yes (Phase 2A Day 1) |
-| `0x03` | `SLH-DSA-SHAKE-128s` (FIPS 205) | `32 B` | `49 B` | Yes (Phase 2A Day 1) |
+| `0x01` | `ML-DSA-44` (FIPS 204) | `1,312 B` | `1,329 B` | Yes (Phase 1A Day 1) |
+| `0x02` | `FN-DSA-512` (FIPS 206) | `897 B` | `914 B` | Yes (Phase 1A Day 1) |
+| `0x03` | `SLH-DSA-SHAKE-128s` (FIPS 205) | `32 B` | `49 B` | Yes (Phase 1A Day 1) |
 | `0x81` | `Hybrid Ed25519 + ML-DSA-44` | `1,344 B` | `1,361 B` | Yes (Transition Defense-in-Depth) |
 
 ---
@@ -52,7 +52,7 @@ Address[1:] = Digest[0:19]                       // 19 bytes (152 bits -> 2^76 s
 ## 3. In-Place Key Rotation via `AuthRegistryContract` (`Embedded Contract #14`)
 
 ### 3.1 Resolving Contract Slot Collision (`PQ-06` Fix)
-In `Zeno-L2`, **`SettlementContract`** already occupies **Embedded Contract `#13`** (`z1qxemdeddedxsettlementxxxxxxxxxxqtmqrx9`). Zenon Phase 2 assigns **`AuthRegistryContract`** to **Embedded Contract `#14`** (`z1qxemdeddedxauthregystryxxxxxxxxx8c2v7m`), gated by `PQAccountsSpork` (`Spork #10`).
+In `Zeno-L2`, **`SettlementContract`** already occupies **Embedded Contract `#13`** (`z1qxemdeddedxsettlementxxxxxxxxxxqtmqrx9`). Zenon Phase 1 assigns **`AuthRegistryContract`** to **Embedded Contract `#14`** (`z1qxemdeddedxauthregystryxxxxxxxxx8c2v7m`), gated by `PQAccountsSpork` (`Spork #10`).
 
 ### 3.2 Why In-Place Key Rotation Is Mandatory on Zenon
 Four embedded contracts bind high-value state to an immutable `0x00` `types.Address` that **cannot** be moved via `UserSend`:

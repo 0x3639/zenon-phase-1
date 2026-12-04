@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # `Zeno` Multi-Domain Execution (`d_wasm`, `d_zvm`, `d_accounts`), `zeno-stf` & Prover Economics
 
-> **60-Second TL;DR:** `SettlementContract` (`Embedded Contract #13`) splits into a **domain-agnostic custody/verifier core** and thin per-domain input handlers (`[R36]`). Adding a new execution environment requires **zero VM changes in `go-zenon-v1`**—only a deterministic Rust `zeno-stf` module + registered `WHIR`/`Plonky3` verifying key! Phase 2C launches three flagship `ZK_VALIDITY` domains: **`d_wasm`** (deterministic WASM smart contracts), **`d_zvm`** (EVM compatibility rollup), and **`d_accounts`** (Proof-First post-quantum signature batching & account abstraction).
+> **60-Second TL;DR:** `SettlementContract` (`Embedded Contract #13`) splits into a **domain-agnostic custody/verifier core** and thin per-domain input handlers (`[R36]`). Adding a new execution environment requires **zero VM changes in `go-zenon-v1`**—only a deterministic Rust `zeno-stf` module + registered `WHIR`/`Plonky3` verifying key! Phase 1C launches three flagship `ZK_VALIDITY` domains: **`d_wasm`** (deterministic WASM smart contracts), **`d_zvm`** (EVM compatibility rollup), and **`d_accounts`** (Proof-First post-quantum signature batching & account abstraction).
 
 ---
 
@@ -31,7 +31,7 @@ zeno-stf/ (Rust — compiled twice: native Pillar worker + RV64IM zkVM guest)
 
 ## 2. Proposer Rotation (`S2`) & Permissionless Prover Fallback (`S3`)
 
-Following `Zeno` Phase 2 (`IMP-03` `[R36]`):
+Following `Zeno-L2` `ZK_VALIDITY` (`IMP-03` `[R36]`):
 1. **Round-Robin Pillar Primary (`S2`):** Each epoch and domain assigns a deterministic round-robin primary Pillar executor. Proofs cryptographically bind `submitterAddress[20]` inside `batchOutputDigest` so mempool front-runners cannot steal a prover's reward.
 2. **Active-Member Fallback (`T` Momentums):** If the oldest unbatched input waits `> T` (`e.g., 15` `1s` Momentums), any active registered Pillar executor may submit the valid proof; timed-out primaries leave the rotation until they submit again.
 3. **Permissionless Escape Hatch (`S3` after `T_2 > T` Momentums):** After `T_2` (`e.g., 120` `1s` Momentums), **any user or third-party prover anywhere on the internet** holding a valid `WHIR`/`Plonky3` STARK proof may call `SubmitBatch` directly over `D0`—eliminating complex forced-withdrawal games (`16+` core CPU / single consumer RTX GPU proves a standard batch locally with zero Ethereum `PROVE`/`ZKC` token dependency!).

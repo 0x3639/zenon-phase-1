@@ -9,7 +9,7 @@ const staticDir = path.join(rootDir, 'static');
 const rawDocsOutDir = path.join(staticDir, 'raw');
 
 const SITE_URL = process.env.DOCUSAURUS_URL ?? 'https://0x3639.com';
-const BASE_URL = (process.env.DOCUSAURUS_BASE_URL ?? '/zenon-phase-2/').replace(/\/?$/, '/');
+const BASE_URL = (process.env.DOCUSAURUS_BASE_URL ?? '/zenon-phase-1/').replace(/\/?$/, '/');
 const FULL_BASE = `${SITE_URL}${BASE_URL}`;
 const PAGES_NO_SLASH = FULL_BASE.replace(/\/$/, '');
 
@@ -17,23 +17,23 @@ const ORDERED_DOCS = [
   {
     relPath: 'intro.md',
     slug: 'docs/intro',
-    title: 'Zenon Phase 2: Master Executive Overview (ZNN-SPEC-PHASE2-v1)',
+    title: 'Zenon Phase 1: Master Executive Overview (ZNN-SPEC-PHASE1-v1)',
     summary:
       'Unified executive architecture across Proof-First State & Zeno Execution, Asynchronous PQ Meta-DAG Consensus (Momentum-Mahi), Post-Quantum Accounts & PoKoS, Bitcoin L2 (d_btc), and Unbounded Edge Channels.',
   },
   {
     relPath: 'research/whitepaper-vs-mainnet.md',
     slug: 'docs/research/whitepaper-vs-mainnet',
-    title: '2020 Whitepaper vs. Alphanet Phase 1 Forensics',
+    title: '2020 Whitepaper vs. Alphanet Phase 0 Forensics',
     summary:
-      'Forensic audit of the 2020 Network of Momentum whitepaper against live Alphanet (go-zenon, go-zenon-v1, zenon-rs) identifying every unrealized Phase 2 subsystem.',
+      'Forensic audit of the 2020 Network of Momentum whitepaper against live Alphanet (go-zenon, go-zenon-v1, zenon-rs) identifying every unrealized Phase 1 subsystem.',
   },
   {
     relPath: 'research/community-and-commons-synthesis.md',
     slug: 'docs/research/community-and-commons-synthesis',
     title: 'Community Roadmap, Frontier Vol. I–III, ZDC-MM-ER-01 & Zeno Synthesis',
     summary:
-      'Synthesis of roadmap.zenon.foo, TminusZ Frontier corpus (RFC-00–05, Vol. I–III, ZDC-MM-ER-01), Zeno-L2 Phase 1/2, and zenon-post-quantum.',
+      'Synthesis of roadmap.zenon.foo, TminusZ Frontier corpus (RFC-00–05, Vol. I–III, ZDC-MM-ER-01), Zeno-L2 ATTESTATION/ZK_VALIDITY, and zenon-post-quantum.',
   },
   {
     relPath: 'research/quantum-threat-and-industry-survey.md',
@@ -89,7 +89,7 @@ const ORDERED_DOCS = [
     slug: 'docs/post-quantum/ed25519-pokos-seed-rescue',
     title: 'Day-1 Ed25519-PoKoS Zero-Knowledge Seed Rescue & Classical Sunset',
     summary:
-      'Enabling pure-hash STARK Ed25519-PoKoS rescue from Phase 2A Day 1 so untouched 0x00 accounts rotate with zero Ed25519 public-key exposure, plus permanent post-sunset recovery.',
+      'Enabling pure-hash STARK Ed25519-PoKoS rescue from Phase 1A Day 1 so untouched 0x00 accounts rotate with zero Ed25519 public-key exposure, plus permanent post-sunset recovery.',
   },
   {
     relPath: 'consensus/system-model-and-pq-crypto.md',
@@ -152,7 +152,7 @@ const ORDERED_DOCS = [
     slug: 'docs/roadmap/master-five-stage-roadmap',
     title: 'Unified 5-Stage Master Spork Roadmap & Sovereign Raspberry Pi 5 Hardware Envelope',
     summary:
-      'Collision-free progression from Pre-Fork v1.1 through Phase 2A (StateRoot + PQ Accounts), 2B (PQ Momentum-Mahi), 2C (Proof-First Zeno), 2D (d_btc + Edge), and 2E (Classical Curve Sunset).',
+      'Collision-free progression from Pre-Fork v1.1 through Phase 1A (StateRoot + PQ Accounts), 2B (PQ Momentum-Mahi), 1C (Proof-First Zeno), 1D (d_btc + Edge), and 1E (Classical Curve Sunset).',
   },
   {
     relPath: 'roadmap/go-zenon-v1-master-blueprint.md',
@@ -173,14 +173,14 @@ const ORDERED_DOCS = [
     slug: 'docs/roadmap/audit-disposition-ledgers',
     title: 'Unified Audit Ledgers: All 31 Frontier IDs (MM4-HR-001) + HR-01–12 + All 10 PQ-01–10 Findings',
     summary:
-      'Complete 41-item engineering disposition matrix reconciling TminusZ Frontier Hostile Review, ZDC-MM-ER-01, Zeno Phase 2 R1–R9, and zenon-post-quantum.',
+      'Complete 41-item engineering disposition matrix reconciling TminusZ Frontier Hostile Review, ZDC-MM-ER-01, Zeno-L2 ZK_VALIDITY R1–R9, and zenon-post-quantum.',
   },
   {
     relPath: 'roadmap/llm-hostile-review-and-references.md',
     slug: 'docs/roadmap/llm-hostile-review-and-references',
     title: 'LLM Hostile Review Protocol & Master Sourced Bibliography ([R1]–[R55])',
     summary:
-      'Adversarial multi-agent audit prompts for Zenon Phase 2 and complete academic/repository bibliography.',
+      'Adversarial multi-agent audit prompts for Zenon Phase 1 and complete academic/repository bibliography.',
   },
 ];
 
@@ -205,14 +205,14 @@ function cleanMarkdownForFullCorpus(raw) {
 fs.mkdirSync(rawDocsOutDir, {recursive: true});
 
 const llmsLines = [
-  '# Zenon Phase 2 (ZNN-SPEC-PHASE2-v1): Proof-First Architecture, Asynchronous PQ Meta-DAG Consensus, Post-Quantum Cryptography & Bitcoin L2',
+  '# Zenon Phase 1 (ZNN-SPEC-PHASE1-v1): Proof-First Architecture, Asynchronous PQ Meta-DAG Consensus, Post-Quantum Cryptography & Bitcoin L2',
   '',
   '> Unified master specification and AI coding agent blueprint (`0x3639/go-zenon-v1`, `zenon-rs`, `syrius`, `zeno-stf`) uniting `Momentum-Mahi v5` (`Steelhead` + `Mahi-Mahi` asynchronous Meta-DAG), `Zeno` Proof-First execution (`smt-v1` + pure-hash `WHIR`/`Plonky3` STARKs with zero elliptic-curve pairings), `zenon-post-quantum` (`ML-DSA-44`, `FN-DSA-512`, `SLH-DSA-SHAKE-128s`, `AuthRegistry`, Day-1 `Ed25519-PoKoS`), Trust-Minimized Bitcoin L2 (`d_btc`), and Unbounded P2P Edge Channels.',
   '',
   '## Single-File Complete Corpus (Recommended for LLMs & Hostile Audits)',
   '',
   `- [Complete Specification & Blueprint (llms-full.txt)](${FULL_BASE}llms-full.txt): Single concatenated plain-Markdown bundle containing all ${ORDERED_DOCS.length} chapters.`,
-  '- Master Repository: https://github.com/0x3639/zenon-phase-2',
+  '- Master Repository: https://github.com/0x3639/zenon-phase-1',
   '- Target Go 1.26 Node: https://github.com/0x3639/go-zenon-v1',
   '',
   '## Chapters (Ordered for Sequential Reading & Implementation)',
@@ -220,13 +220,13 @@ const llmsLines = [
 ];
 
 const fullSections = [
-  '# ZENON PHASE 2 (ZNN-SPEC-PHASE2-v1) — COMPLETE MASTER SPECIFICATION & GO 1.26 BLUEPRINT',
+  '# ZENON PHASE 1 (ZNN-SPEC-PHASE1-v1) — COMPLETE MASTER SPECIFICATION & GO 1.26 BLUEPRINT',
   '',
-  'Repository: https://github.com/0x3639/zenon-phase-2',
+  'Repository: https://github.com/0x3639/zenon-phase-1',
   `Live Documentation Portal: ${FULL_BASE}`,
   'Target Node Codebase: https://github.com/0x3639/go-zenon-v1',
   '',
-  `This single-file Markdown corpus contains all ${ORDERED_DOCS.length} unified chapters of Zenon Phase 2,`,
+  `This single-file Markdown corpus contains all ${ORDERED_DOCS.length} unified chapters of Zenon Phase 1,`,
   'reconciling Momentum-Mahi v5 (ZDC-FRONTIER-MM4-HR-001 + ZDC-MM-ER-01), Zeno Proof-First Domains',
   '(pure-hash WHIR/Plonky3 STARKs replacing BN254 pairings), NIST Post-Quantum Cryptography (FIPS 203/204/205/206 +',
   'Day-1 Ed25519-PoKoS + PQ HashRand/AVSS Common Coin), Bitcoin d_btc (SPV + BitVM2 + BIP-360 P2MR covenants),',
@@ -266,7 +266,7 @@ llmsLines.push(
   '',
   '## Ecosystem & Component Repositories',
   '',
-  '- [0x3639/zenon-phase-2](https://github.com/0x3639/zenon-phase-2): Unified Master Specification & Blueprint (this portal).',
+  '- [0x3639/zenon-phase-1](https://github.com/0x3639/zenon-phase-1): Unified Master Specification & Blueprint (this portal).',
   '- [0x3639/go-zenon-v1](https://github.com/0x3639/go-zenon-v1): Clean-room Go 1.26 full node & Pillar validator (`pebble/v2`, Bend 2.0.40 + Lean 4.34.0).',
   '- [0x3639/zenon-rs](https://github.com/0x3639/zenon-rs): Rust Network of Momentum node implementation.',
   '- [Zeno-L2](https://github.com/Zeno-L2): Off-chain verifiable domain execution & Settlement framework.',

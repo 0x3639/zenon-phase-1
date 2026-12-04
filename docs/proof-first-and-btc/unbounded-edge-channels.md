@@ -19,7 +19,7 @@ sidebar_position: 4
 sequenceDiagram
     participant A as Account A (User / AI Agent)
     participant B as Account B (Merchant / Router / GPU Node)
-    participant L1 as Zenon Phase 2 L1 (Momentum-Mahi v4)
+    participant L1 as Zenon Phase 1 L1 (Momentum-Mahi v4)
 
     A->>L1: 1. Open Channel (Feeless QSR Plasma, <= 1.0s Finality)
     Note over A,B: Off-Chain P2P Stream Over Encrypted X25519MLKEM768 Link (0 L1 Bytes!)
@@ -32,7 +32,7 @@ sequenceDiagram
 
 ### Why Edge Channels Work `100x` Better on Zenon Than on Bitcoin or Ethereum
 1. **Zero Open/Close Gas Friction:** On Bitcoin or Ethereum L1, opening or force-closing a channel costs `$2–$50+`, pricing out micro-channels and enabling **"congestion pinning / fee-spike attacks"** where an attacker floods L1 mempools so honest channel partners cannot confirm dispute transactions before timelocks expire.
-2. **Feeless + Mandatory Asynchronous Liveness = Unbreakable Dispute Safety:** On Zenon Phase 2, channel open/close/dispute blocks are **feeless (`QSR` Plasma)**, reserve a **`10%` `D0` direct Pillar bypass**, and run atop **mandatory asynchronous liveness (`Steelhead` / `Mahi-Mahi`)**—guaranteeing an honest counterparty can *always* land the latest `seqNonce` proof within seconds even under active network DDoS!
+2. **Feeless + Mandatory Asynchronous Liveness = Unbreakable Dispute Safety:** On Zenon Phase 1, channel open/close/dispute blocks are **feeless (`QSR` Plasma)**, reserve a **`10%` `D0` direct Pillar bypass**, and run atop **mandatory asynchronous liveness (`Steelhead` / `Mahi-Mahi`)**—guaranteeing an honest counterparty can *always* land the latest `seqNonce` proof within seconds even under active network DDoS!
 
 ---
 

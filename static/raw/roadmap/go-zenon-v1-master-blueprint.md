@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # `0x3639/go-zenon-v1` Master Implementation Blueprint (`Go 1.26`)
 
-> **60-Second TL;DR:** Maps the entire **Zenon Phase 2** architecture onto [`0x3639/go-zenon-v1`](https://github.com/0x3639/go-zenon-v1)'s strictly acyclic `L0–L9` package graph (`CGO_ENABLED=0`), leveraging **Go 1.26's standard library (`crypto/mldsa` and `crypto/mlkem`)**, pure-integer `FN-DSA-512` NTT verification, pure-Keccak `SLH-DSA-SHAKE-128s`, a shared pure-Go `WHIR`/`Plonky3` STARK verifier (`internal/crypto/zkverify`), `ZDC-MM-ER-01`'s 3-horizon consensus adapter, `SettlementContract (#13)`, and `AuthRegistryContract (#14)`.
+> **60-Second TL;DR:** Maps the entire **Zenon Phase 1** architecture onto [`0x3639/go-zenon-v1`](https://github.com/0x3639/go-zenon-v1)'s strictly acyclic `L0–L9` package graph (`CGO_ENABLED=0`), leveraging **Go 1.26's standard library (`crypto/mldsa` and `crypto/mlkem`)**, pure-integer `FN-DSA-512` NTT verification, pure-Keccak `SLH-DSA-SHAKE-128s`, a shared pure-Go `WHIR`/`Plonky3` STARK verifier (`internal/crypto/zkverify`), `ZDC-MM-ER-01`'s 3-horizon consensus adapter, `SettlementContract (#13)`, and `AuthRegistryContract (#14)`.
 
 ---
 

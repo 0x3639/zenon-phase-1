@@ -7,7 +7,7 @@ sidebar_position: 5
 
 # Comparative Evaluation: Narwhal/Tusk, Mysticeti, Starfish, Bluestreak, Mahi-Mahi & Steelhead (Post-Quantum Edition)
 
-> **60-Second TL;DR:** Zenon Phase 2 enforces three simultaneous consensus requirements: **(1) Mandatory Asynchronous Liveness (`Whitepaper §IV-B`)**, **(2) Sovereign Raspberry Pi 5 Validation (`<= 25 Mbps` up, `<= 15 Mbps` control wire)**, and **(3) 100% Post-Quantum Security (`0` `BLS12-381` signatures or threshold coins)**. Evaluating all modern DAG-BFT families selects **Source-Native `Steelhead` (`Profile B`, `3Δ` `~350 ms` fast path)** backed by **Source-Native `Mahi-Mahi` (`Profile C-AS`, `5Δ` asynchronous progress)** using **`FN-DSA-512` (`666 B`)** vertex signatures, **`50 B` ordered parent bitmaps**, and a **Post-Quantum `HashRand` / Shamir `AVSS` Common Coin**.
+> **60-Second TL;DR:** Zenon Phase 1 enforces three simultaneous consensus requirements: **(1) Mandatory Asynchronous Liveness (`Whitepaper §IV-B`)**, **(2) Sovereign Raspberry Pi 5 Validation (`<= 25 Mbps` up, `<= 15 Mbps` control wire)**, and **(3) 100% Post-Quantum Security (`0` `BLS12-381` signatures or threshold coins)**. Evaluating all modern DAG-BFT families selects **Source-Native `Steelhead` (`Profile B`, `3Δ` `~350 ms` fast path)** backed by **Source-Native `Mahi-Mahi` (`Profile C-AS`, `5Δ` asynchronous progress)** using **`FN-DSA-512` (`666 B`)** vertex signatures, **`50 B` ordered parent bitmaps**, and a **Post-Quantum `HashRand` / Shamir `AVSS` Common Coin**.
 
 ---
 
@@ -38,7 +38,7 @@ Separating **logical causal ancestry** from **wire serialization** (`Frontier` P
 
 ### 2.3 Pure Asynchronous Uncertified DAG: `Mahi-Mahi` (`Profile C-AS` `[R6]`) + PQ `HashRand` Coin (`PQ-02`)
 * **Mahi-Mahi** (`IEEE ICDCS 2025`, `arXiv:2410.08670v2` `[R6]`) advances rounds clocklessly as soon as `>= zeta_E` stake arrives (`1Δ/round`) and overlaps 5-round waves (`Propose → Vote → Boost → Ack → Coin Reveal`).
-* **Post-Quantum Upgrade (`PQ-02`):** Classical Mahi-Mahi uses a `BLS12-381` threshold signature coin, which Shor's algorithm breaks. Phase 2 replaces `BLS12-381` with a **Post-Quantum `HashRand` / Shamir `AVSS` Common Coin (`SHA3-256` Merkle commitments + `ML-KEM-768` encrypted `(f+1, N)` Shamir shares over `GF(2^128)` locked at `Joint-Epoch Freeze e-2`)**:
+* **Post-Quantum Upgrade (`PQ-02`):** Classical Mahi-Mahi uses a `BLS12-381` threshold signature coin, which Shor's algorithm breaks. Phase 1 replaces `BLS12-381` with a **Post-Quantum `HashRand` / Shamir `AVSS` Common Coin (`SHA3-256` Merkle commitments + `ML-KEM-768` encrypted `(f+1, N)` Shamir shares over `GF(2^128)` locked at `Joint-Epoch Freeze e-2`)**:
   * Nobody knows wave `w`'s coin value during rounds `Propose..Ack`.
   * In the reveal round, `f + 1` honest Pillars reveal their pre-committed Shamir shares (`32 B` share + `~320 B` `SHA3-256` Merkle path), uniquely reconstructing `Coin_w = SHA3-256(Reconstruct(shares))` with **zero grinding/bias** and **100% post-quantum security**!
 
@@ -49,11 +49,11 @@ Separating **logical causal ancestry** from **wire serialization** (`Frontier` P
 
 ---
 
-## 3. Summary Decision Matrix (`Zenon Phase 2`)
+## 3. Summary Decision Matrix (`Zenon Phase 1`)
 
-| Candidate Profile | Healthy Commit | Under Async / BGP Attack | PQ Control Wire (`N=30..100`, `FN-DSA-512` + `50B` Bitmap) | Phase 2 Disposition |
+| Candidate Profile | Healthy Commit | Under Async / BGP Attack | PQ Control Wire (`N=30..100`, `FN-DSA-512` + `50B` Bitmap) | Phase 1 Disposition |
 |---|---|---|---|---|
-| **`Profile B`: PQ `Steelhead`** | **`3Δ` (`~350 ms`)** | **`5Δ` PQ `HashRand` Coin** (`k → 1`) | **`1.95 – 6.50 Mbps`** | **#1 Primary Phase 2B Engine** |
+| **`Profile B`: PQ `Steelhead`** | **`3Δ` (`~350 ms`)** | **`5Δ` PQ `HashRand` Coin** (`k → 1`) | **`1.95 – 6.50 Mbps`** | **#1 Primary Phase 1B Engine** |
 | **`Profile C-AS`: PQ `Mahi-Mahi`** | `4–5Δ` (`~550–650 ms`) | **`5Δ` PQ `HashRand` Coin** | **`2.10 – 7.10 Mbps`** | **#2 Guaranteed Pure-Async Fallback** |
 | **`Profile C-PS`: `Mysticeti-C` / `Starfish`** | `3–4Δ` | Stalls until GST | `1.95 – 6.50 Mbps` | **Testbed Controls Only** *(ineligible standalone)* |
 | **`Profile P3`: PQ `Bluestreak` Sparse** | `4.5Δ` | Stalls until GST | `~1.9 – 6.4 Mbps` (`O(1)` ord.) | **`N > 400` Horizon** *(awaits weighted PQ async coin)* |

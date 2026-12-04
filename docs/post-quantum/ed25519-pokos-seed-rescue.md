@@ -7,7 +7,7 @@ sidebar_position: 4
 
 # Day-1 `Ed25519-PoKoS` Zero-Knowledge Seed Rescue & Classical Curve Sunset
 
-> **60-Second TL;DR:** Every blockchain migrating off elliptic curves faces a painful trap: untouched hash-protected accounts (`Height = 0` on Zenon `0x00` `z1q...` addresses) expose their classical `Ed25519` public key the instant they broadcast a `UserReceive` or `RotateKey` transaction—AND freezing unmigrated accounts at sunset locks out dormant long-term holders. **Zenon Phase 2 solves both from Day 1 (`Spork #10`, `PQ-05` fix)** by deploying **`AuthRegistry.RescueWithPoKoS`** over the shared pure-Go `WHIR`/`Plonky3` STARK verifier! Any holder of a 24-word `BIP-39` mnemonic can rotate an untouched or dormant `0x00` address to `ML-DSA-44` / `FN-DSA-512` / `SLH-DSA-128s` **without ever revealing their `Ed25519` public key or signing with `Ed25519`**—both before and permanently after `LegacyCryptoSunsetSpork` (`Spork #14`).
+> **60-Second TL;DR:** Every blockchain migrating off elliptic curves faces a painful trap: untouched hash-protected accounts (`Height = 0` on Zenon `0x00` `z1q...` addresses) expose their classical `Ed25519` public key the instant they broadcast a `UserReceive` or `RotateKey` transaction—AND freezing unmigrated accounts at sunset locks out dormant long-term holders. **Zenon Phase 1 solves both from Day 1 (`Spork #10`, `PQ-05` fix)** by deploying **`AuthRegistry.RescueWithPoKoS`** over the shared pure-Go `WHIR`/`Plonky3` STARK verifier! Any holder of a 24-word `BIP-39` mnemonic can rotate an untouched or dormant `0x00` address to `ML-DSA-44` / `FN-DSA-512` / `SLH-DSA-128s` **without ever revealing their `Ed25519` public key or signing with `Ed25519`**—both before and permanently after `LegacyCryptoSunsetSpork` (`Spork #14`).
 
 ---
 
@@ -34,11 +34,11 @@ Step 4 (Zenon):     addr20   = 0x00 || FIPS202_SHA3_256(pubKey_A)[0:19]
 
 ---
 
-## 2. Why Enabling `RescueWithPoKoS` on Day 1 (Phase 2A) Fixes `PQ-05`
+## 2. Why Enabling `RescueWithPoKoS` on Day 1 (Phase 1A) Fixes `PQ-05`
 
-In earlier drafts, `RescueWithPoKoS` was deferred until the final legacy-sunset spork—forcing untouched `0x00` whales who wanted to claim unreceived `UserSend`s during Phase 2A–2D to publish `pubKey_A` in a classical `BlockTypeUserReceive` first (exposing `pubKey_A` in the mempool and on-chain!).
+In earlier drafts, `RescueWithPoKoS` was deferred until the final legacy-sunset spork—forcing untouched `0x00` whales who wanted to claim unreceived `UserSend`s during Phase 1A–1D to publish `pubKey_A` in a classical `BlockTypeUserReceive` first (exposing `pubKey_A` in the mempool and on-chain!).
 
-In **Zenon Phase 2**:
+In **Zenon Phase 1**:
 1. **Shared Pure-Go STARK Verifier (`internal/crypto/zkverify`):** Both `AuthRegistry.RescueWithPoKoS (#14)` and `Settlement.SubmitBatch (#13)` call the **exact same `VerifyWHIRStark` pure-Go verifier** (`~1,200 LoC`, zero CGo, `SHA3-256` / `Keccak-f[1600]` transcript).
 2. **Zero-Exposure Onboarding for Receive-Only `0x00` Accounts:**
    * Alice holds `100,000 ZNN` in unreceived sends at untouched `z1q_alice` (`Height = 0`).
@@ -68,7 +68,7 @@ In **Zenon Phase 2**:
 
 ---
 
-## 4. Phase 2E Classical Curve Sunset (`Spork #14: LegacyCryptoSunsetSpork`)
+## 4. Phase 1E Classical Curve Sunset (`Spork #14: LegacyCryptoSunsetSpork`)
 
 Once ecosystem wallets, Pillars, Sentinels, and exchanges complete PQ rotation (or immediately upon any credible CRQC milestone):
 1. `accountBlockVerifier` rejects `Version == 1` and `algID == 0x00` (`Ed25519`) across **100% of accounts**.

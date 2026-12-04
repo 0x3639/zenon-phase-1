@@ -7,7 +7,7 @@ sidebar_position: 6
 
 # First-Principles Capacity: From Sovereign PQ Pi 5 Core to Unbounded Edge TPS
 
-> **60-Second TL;DR:** Monolithic L1 replication cannot scale to millions of post-quantum transactions per second without evicting residential validators. **Zenon Phase 2** achieves both **Raspberry Pi 5 L1 sovereignty (`<= 25 Mbps`)** and **unbounded global throughput** via **5 concentric physical scaling regimes**:
+> **60-Second TL;DR:** Monolithic L1 replication cannot scale to millions of post-quantum transactions per second without evicting residential validators. **Zenon Phase 1** achieves both **Raspberry Pi 5 L1 sovereignty (`<= 25 Mbps`)** and **unbounded global throughput** via **5 concentric physical scaling regimes**:
 > - **Regime 0 (Feeless PQ L1 Block-Lattice):** `200–1,200` PQ txs/s on a `25 Mbps` Pi 5 (`100k–250k` PQ blocks/s on `1 Gbps` enterprise hardware) with `AccountStore[0x09]` PK caching and post-finality witness pruning.
 > - **Regime 1 (Unsharded Proof-First `Zeno` DA):** `~10,400,000 TPS` state-diff ceiling (`12 B/tx` on `1 Gbps` DA mirror; `~90 KiB` pure-hash STARK proof compresses PQ signatures `27x`!).
 > - **Regime 2 (Sharded Sentinel `2D AVID` + DAS):** `400,000,000+ TPS` data-plane ceiling scaling `O(S)` across `SHA3-256` erasure-coded Sentinel cohorts.
@@ -31,7 +31,7 @@ sidebar_position: 6
 
 ## 2. How Proof-First Batching Solves the Post-Quantum Bandwidth Multiplier (`PQ-04`)
 
-A raw post-quantum signature (`666 B` `FN-DSA-512` or `2,420 B` `ML-DSA-44`) is `10x–38x` larger than a `64 B` `Ed25519` signature. Zenon Phase 2 neutralizes this overhead at **three escalating levels**:
+A raw post-quantum signature (`666 B` `FN-DSA-512` or `2,420 B` `ML-DSA-44`) is `10x–38x` larger than a `64 B` `Ed25519` signature. Zenon Phase 1 neutralizes this overhead at **three escalating levels**:
 
 1. **Level 1 — Sequential Account-Chain Public-Key Caching (`AccountStore[0x09]`):**
    Omits the `897 B` (`FN-DSA-512`) or `1,312 B` (`ML-DSA-44`) public key on every transaction after `Height = 1`, cutting L1 wire bytes by **`35%–57%`**.

@@ -1,18 +1,21 @@
-# `zenon-phase-2` (`ZNN-SPEC-PHASE2-v1`)
+# `zenon-phase-1` (`ZNN-SPEC-PHASE1-v1`)
 
-**Unified Master Specification, Cryptographic Audit & Go 1.26 Implementation Blueprint for Zenon Phase 2.**
+**Unified Master Specification, Cryptographic Audit & Go 1.26 Implementation Blueprint for Zenon Phase 1.**
 
 Built with **Docusaurus 3.10** in the **Syrius (`syrius.zenon.foo`)** design language for both **human protocol engineers and AI coding agents (`llms.txt` / `llms-full.txt`)**.
 
-- **Live Master Portal:** [https://0x3639.com/zenon-phase-2/](https://0x3639.com/zenon-phase-2/)
-- **Single-File Full LLM Corpus (`24` chapters):** [`https://0x3639.com/zenon-phase-2/llms-full.txt`](https://0x3639.com/zenon-phase-2/llms-full.txt)
-- **Structured Agent Index:** [`https://0x3639.com/zenon-phase-2/llms.txt`](https://0x3639.com/zenon-phase-2/llms.txt)
+- **Live Master Portal:** [https://0x3639.com/zenon-phase-1/](https://0x3639.com/zenon-phase-1/)
+- **Single-File Full LLM Corpus (`24` chapters):** [`https://0x3639.com/zenon-phase-1/llms-full.txt`](https://0x3639.com/zenon-phase-1/llms-full.txt)
+- **Structured Agent Index:** [`https://0x3639.com/zenon-phase-1/llms.txt`](https://0x3639.com/zenon-phase-1/llms.txt)
 
 ---
 
-## The Four Unified Pillars of Zenon Phase 2
+## The Four Unified Pillars of Zenon Phase 1
 
-`zenon-phase-2` reconciles [`zenon-consensus-upgrade`](https://github.com/0x3639/zenon-consensus-upgrade) (`Momentum-Mahi v5`), [`zenon-post-quantum`](https://github.com/0x3639/zenon-post-quantum), [`Zeno-L2`](https://github.com/Zeno-L2), and [`TminusZ/zenon-developer-commons`](https://github.com/TminusZ/zenon-developer-commons) into **one collision-free, zero-elliptic-curve terminal architecture**:
+`zenon-phase-1` reconciles [`zenon-consensus-upgrade`](https://github.com/0x3639/zenon-consensus-upgrade) (`Momentum-Mahi v5`), [`zenon-post-quantum`](https://github.com/0x3639/zenon-post-quantum), [`Zeno-L2`](https://github.com/Zeno-L2), and [`TminusZ/zenon-developer-commons`](https://github.com/TminusZ/zenon-developer-commons) to upgrade Zenon from **Alphanet Phase 0** into **one collision-free, zero-elliptic-curve Phase 1 architecture**:
+
+- **Phase 1.0 Launchpad — Upgrade `go-zenon` → [`0x3639/go-zenon-v1`](https://github.com/0x3639/go-zenon-v1):**
+  - **Start of Implementation:** Migrates mainnet off legacy 2021 `go-zenon` (`goleveldb`, `RLPx`) onto `go-zenon-v1` (`Go 1.26`, `pebble/v2`, 4-stage lock-free parallel sync)—delivering an **immediate `10x+` speedup** and deploying **`DynamicPlasmaSpork`**, **`Libp2pSpork`** (with post-quantum `X25519MLKEM768`), a `25/100 Mbps` node shaper, and the `ConsensusSwitcher` seam (`uint64 SporkMask`).
 
 1. **Proof-First State & Execution (`smt-v1` + `Zeno` + Pure-Hash `WHIR`/`Plonky3` STARKs):**
    - `Momentum v3` commits a canonical `SHA3-256` Sparse Merkle Tree (`smt-v1`) `StateRoot` for `1.2 KB` stateless client verification.

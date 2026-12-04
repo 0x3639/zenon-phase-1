@@ -7,18 +7,18 @@ sidebar_position: 5
 
 # LLM Hostile Review Protocol & Master Sourced Bibliography (`[R1]`–`[R55]`)
 
-> **Single-File Full Ingestion URL:** [`https://0x3639.com/zenon-phase-2/llms-full.txt`](pathname:///llms-full.txt)
-> **Structured Agent Index URL:** [`https://0x3639.com/zenon-phase-2/llms.txt`](pathname:///llms.txt)
+> **Single-File Full Ingestion URL:** [`https://0x3639.com/zenon-phase-1/llms-full.txt`](pathname:///llms-full.txt)
+> **Structured Agent Index URL:** [`https://0x3639.com/zenon-phase-1/llms.txt`](pathname:///llms.txt)
 
 ---
 
-## 1. Multi-Agent Hostile Re-Audit Prompt (`Zenon Phase 2`)
+## 1. Multi-Agent Hostile Re-Audit Prompt (`Zenon Phase 1`)
 
 Attach [`llms-full.txt`](pathname:///llms-full.txt) to Claude Opus, GPT-5/o3, Gemini Pro, or DeepSeek-R1 with the prompt below to verify cross-layer safety, post-quantum soundness, and hardware budgets before coding each stage:
 
 ```text
 You are an adversarial distributed-systems, post-quantum cryptography, and ZK proof auditor reviewing
-Zenon Phase 2 (ZNN-SPEC-PHASE2-v1). Ingest the complete 24-chapter specification in llms-full.txt and
+Zenon Phase 1 (ZNN-SPEC-PHASE1-v1). Ingest the complete 24-chapter specification in llms-full.txt and
 attempt to construct concrete mathematical countermodels or byte-budget violations against:
 
 1. Consensus Safety & Mandatory Asynchronous Liveness:
@@ -53,7 +53,7 @@ and minimal specification fixes.
 * **`[R22]` `zenon-network/go-zenon`.** *Legacy Alphanet Reference Node.* — [https://github.com/zenon-network/go-zenon](https://github.com/zenon-network/go-zenon)
 * **`[R25]` C. LeMahieu.** *"Nano: A Feeless Distributed Cryptocurrency Network (Block-Lattice)."* 2018.
 * **`[R26]`–`[R30]` TminusZ (with Neon reviews).** *Frontier Series (`Architectural Renaissance RFC-00–05`, `DAG Engineering Vol. I`, `Architectural Discrimination Vol. II`, `Architecture of Dissemination Vol. III`, `Hostile Review ZDC-FRONTIER-MM4-HR-001`, `Reconciliation ZDC-MM-ER-01`, `Impulse-Z`).* Dec 2026 — [`docs/research/frontier`](https://github.com/TminusZ/zenon-developer-commons/tree/main/docs/research/frontier)
-* **`[R36]`–`[R37]` DigitalSloth (`Zeno-L2`).** *`zeno-docs` (Phase 1 & Phase 2 `ZK_VALIDITY`, `R1–R9`, `bridges.md`, `state-root.md`, `smt-v1-test-vectors.json`), `zeno-executor`, and `digitalSloth/go-zenon` (`2835c436`).* — [https://github.com/Zeno-L2](https://github.com/Zeno-L2)
+* **`[R36]`–`[R37]` DigitalSloth (`Zeno-L2`).** *`zeno-docs` (`ATTESTATION` & `ZK_VALIDITY` specs, `R1–R9`, `bridges.md`, `state-root.md`, `smt-v1-test-vectors.json`), `zeno-executor`, and `digitalSloth/go-zenon` (`2835c436`).* — [https://github.com/Zeno-L2](https://github.com/Zeno-L2)
 * **`[R41]` `0x3639/zenon-post-quantum`.** *Post-Quantum Cryptography Architecture & NIST Signature Specification for Zenon.* — [https://github.com/0x3639/zenon-post-quantum](https://github.com/0x3639/zenon-post-quantum)
 * **`[R42]` `0x3639/zenon-consensus-upgrade`.** *Momentum-Mahi v5 Consensus Upgrade Specification.* — [https://github.com/0x3639/zenon-consensus-upgrade](https://github.com/0x3639/zenon-consensus-upgrade)
 

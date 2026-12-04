@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 652" role="img" aria-labelledby="rm-title rm-desc">
+  <title id="rm-title">How Zenon Upgrades from Phase 0 to Phase 1 — Step-by-Step Visual Guide</title>
+  <desc id="rm-desc">Six-card visual roadmap for humans showing Phase 0 Alphanet today, followed by Step 1.0 upgrading go-zenon to go-zenon-v1 for 10x speed plus Dynamic Plasma and libp2p, Step 1A Quantum-Safe Wallets, Step 1B Sub-Second Meta-DAG Consensus, Step 1C Proof-First Zeno Smart Contracts, and Step 1D-1E Trustless Bitcoin and Unbounded Edge Channels.</desc>
+  <defs>
+    <linearGradient id="rmBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e13"/>
+      <stop offset="100%" stop-color="#101722"/>
+    </linearGradient>
+    <linearGradient id="rmBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6ef3a5"/>
+      <stop offset="50%" stop-color="#4dd4ff"/>
+      <stop offset="100%" stop-color="#ff6ec7"/>
+    </linearGradient>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#6ef3a5"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#4dd4ff"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#b983ff"/>
+    </marker>
+    <marker id="arrowPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#ff6ec7"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect width="1160" height="652" rx="14" fill="url(#rmBg)" stroke="#1f2d3d" stroke-width="1.5"/>
+
+  <!-- Top Header -->
+  <text x="36" y="42" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="21" font-weight="700">The Road from Phase 0 to Zenon Phase 1 — Step by Step</text>
+  <text x="36" y="65" fill="#93a6bc" font-family="Space Grotesk, system-ui, sans-serif" font-size="13.5">Every step upgrades the live network smoothly via on-chain Spork — zero chain halts, zero new seed phrases, and zero lost funds.</text>
+  <line x1="36" y1="80" x2="1124" y2="80" stroke="url(#rmBar)" stroke-width="2" stroke-opacity="0.8"/>
+
+  <!-- ================= ROW 1: CARDS 0, 1, 2 ================= -->
+
+  <!-- CARD 0: Phase 0 Today -->
+  <rect x="36" y="102" width="336" height="226" rx="12" fill="#121923" stroke="#4b5b70" stroke-width="1.5"/>
+  <rect x="54" y="118" width="146" height="22" rx="11" fill="#1d2734" stroke="#5b6d84"/>
+  <text x="127" y="133" text-anchor="middle" fill="#cbd7e6" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">WHERE WE ARE TODAY</text>
+  <text x="54" y="166" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="18" font-weight="700">Phase 0: Alphanet</text>
+  <text x="54" y="192" fill="#9fb0c4" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Runs 2021 go-zenon software (LevelDB)</text>
+  <text x="54" y="215" fill="#9fb0c4" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Feeless QSR Plasma transfers already work</text>
+  <text x="54" y="238" fill="#9fb0c4" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• 10-second single-leader blocks (reorgs)</text>
+  <text x="54" y="261" fill="#ffb86c" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Classic keys (vulnerable to quantum)</text>
+  <rect x="54" y="282" width="300" height="30" rx="7" fill="#0d131b" stroke="#263547"/>
+  <text x="204" y="301" text-anchor="middle" fill="#8ea1b8" font-family="JetBrains Mono, monospace" font-size="10.5">Live Since Nov 2021 · Ready to Upgrade</text>
+
+  <!-- Arrow 0 -> 1 -->
+  <line x1="376" y1="215" x2="406" y2="215" stroke="#6ef3a5" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+
+  <!-- CARD 1: Phase 1.0 go-zenon -> go-zenon-v1 (START OF IMPLEMENTATION) -->
+  <rect x="412" y="102" width="336" height="226" rx="12" fill="#10201b" stroke="#6ef3a5" stroke-width="2"/>
+  <rect x="430" y="118" width="188" height="22" rx="11" fill="#143328" stroke="#6ef3a5"/>
+  <text x="524" y="133" text-anchor="middle" fill="#6ef3a5" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">STEP 1 · START HERE (1.0)</text>
+  <text x="430" y="166" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="18" font-weight="700">Upgrade to go-zenon-v1</text>
+  <text x="430" y="192" fill="#d7f7e6" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Immediate 10× faster sync &amp; Pebble DB</text>
+  <text x="430" y="215" fill="#d7f7e6" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Deploys Dynamic Plasma congestion pricing</text>
+  <text x="430" y="238" fill="#d7f7e6" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Upgrades P2P to libp2p + PQ encryption</text>
+  <text x="430" y="261" fill="#d7f7e6" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Installs zero-halt consensus switch</text>
+  <rect x="430" y="282" width="300" height="30" rx="7" fill="#0b1713" stroke="#285946"/>
+  <text x="580" y="301" text-anchor="middle" fill="#6ef3a5" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">Built &amp; Tested · Immediate 10× Speedup</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="752" y1="215" x2="782" y2="215" stroke="#4dd4ff" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+
+  <!-- CARD 2: Phase 1A Quantum-Safe Wallets & State Proofs -->
+  <rect x="788" y="102" width="336" height="226" rx="12" fill="#111b27" stroke="#4dd4ff" stroke-width="1.6"/>
+  <rect x="806" y="118" width="164" height="22" rx="11" fill="#152a3d" stroke="#4dd4ff"/>
+  <text x="888" y="133" text-anchor="middle" fill="#4dd4ff" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">STEP 2 · PHASE 1A</text>
+  <text x="806" y="166" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="18" font-weight="700">Quantum-Safe Wallets</text>
+  <text x="806" y="192" fill="#c8d9ec" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Keep your exact same 24-word seed phrase</text>
+  <text x="806" y="215" fill="#c8d9ec" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Rotate locked Stakes &amp; Pillars in place</text>
+  <text x="806" y="238" fill="#c8d9ec" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Day-1 private ZK wallet rescue (PoKoS)</text>
+  <text x="806" y="261" fill="#c8d9ec" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• 1.2 KB instant balance proofs (StateRoot)</text>
+  <rect x="806" y="282" width="300" height="30" rx="7" fill="#0c141e" stroke="#24445e"/>
+  <text x="956" y="301" text-anchor="middle" fill="#4dd4ff" font-family="JetBrains Mono, monospace" font-size="10.5">NIST Quantum Signatures · Zero New Seeds</text>
+
+  <!-- Connector Path from Row 1 (Card 2 bottom) to Row 2 (Card 3 top) -->
+  <path d="M 956 330 L 956 356 L 204 356 L 204 382" fill="none" stroke="#4dd4ff" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrowCyan)"/>
+  <rect x="432" y="343" width="296" height="24" rx="12" fill="#0e1621" stroke="#2b425b"/>
+  <text x="580" y="359" text-anchor="middle" fill="#9bc2e6" font-family="JetBrains Mono, monospace" font-size="10.5">seamless on-chain Spork activation →</text>
+
+  <!-- ================= ROW 2: CARDS 3, 4, 5 ================= -->
+
+  <!-- CARD 3: Phase 1B Sub-Second Meta-DAG Consensus -->
+  <rect x="36" y="390" width="336" height="226" rx="12" fill="#111b27" stroke="#4dd4ff" stroke-width="1.6"/>
+  <rect x="54" y="406" width="164" height="22" rx="11" fill="#152a3d" stroke="#4dd4ff"/>
+  <text x="136" y="421" text-anchor="middle" fill="#4dd4ff" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">STEP 3 · PHASE 1B</text>
+  <text x="54" y="454" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="18" font-weight="700">1-Second Meta-DAG</text>
+  <text x="54" y="480" fill="#c8d9ec" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• All Pillars produce DAG blocks together</text>
+  <text x="54" y="503" fill="#c8d9ec" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• ~0.35s fast commits · 1.0s final Momentums</text>
+  <text x="54" y="526" fill="#c8d9ec" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Never stalls under internet / DDoS attacks</text>
+  <text x="54" y="549" fill="#c8d9ec" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Light enough for a home Raspberry Pi 5</text>
+  <rect x="54" y="570" width="300" height="30" rx="7" fill="#0c141e" stroke="#24445e"/>
+  <text x="204" y="589" text-anchor="middle" fill="#4dd4ff" font-family="JetBrains Mono, monospace" font-size="10.5">Zero Block Rollbacks · Home Hardware</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="376" y1="503" x2="406" y2="503" stroke="#b983ff" stroke-width="2.5" marker-end="url(#arrowPurple)"/>
+
+  <!-- CARD 4: Phase 1C Proof-First Zeno Smart Contracts -->
+  <rect x="412" y="390" width="336" height="226" rx="12" fill="#171426" stroke="#b983ff" stroke-width="1.6"/>
+  <rect x="430" y="406" width="164" height="22" rx="11" fill="#261d40" stroke="#b983ff"/>
+  <text x="512" y="421" text-anchor="middle" fill="#b983ff" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">STEP 4 · PHASE 1C</text>
+  <text x="430" y="454" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="18" font-weight="700">Proof-First Smart Apps</text>
+  <text x="430" y="480" fill="#dcd0f2" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Heavy app logic runs off-chain via Zeno</text>
+  <text x="430" y="503" fill="#dcd0f2" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Zenon L1 checks a 2 ms pure-hash proof</text>
+  <text x="430" y="526" fill="#dcd0f2" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Unlocks WASM &amp; EVM apps without L1 bloat</text>
+  <text x="430" y="549" fill="#dcd0f2" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Compresses 1,000+ quantum sigs by 27×</text>
+  <rect x="430" y="570" width="300" height="30" rx="7" fill="#110e1d" stroke="#3d2e63"/>
+  <text x="580" y="589" text-anchor="middle" fill="#b983ff" font-family="JetBrains Mono, monospace" font-size="10.5">Instant Proof Finality · Zero Elliptic Curves</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="752" y1="503" x2="782" y2="503" stroke="#ff6ec7" stroke-width="2.5" marker-end="url(#arrowPink)"/>
+
+  <!-- CARD 5: Phase 1D-1E Bitcoin L2 & Unbounded Edge -->
+  <rect x="788" y="390" width="336" height="226" rx="12" fill="#211320" stroke="#ff6ec7" stroke-width="1.6"/>
+  <rect x="806" y="406" width="184" height="22" rx="11" fill="#381b33" stroke="#ff6ec7"/>
+  <text x="898" y="421" text-anchor="middle" fill="#ff6ec7" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">STEP 5 · PHASE 1D &amp; 1E</text>
+  <text x="806" y="454" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="18" font-weight="700">Bitcoin L2 &amp; Edge Scale</text>
+  <text x="806" y="480" fill="#f5cde6" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Feeless real Bitcoin (zBTC), no custodian</text>
+  <text x="806" y="503" fill="#f5cde6" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Unlimited P2P &amp; Lightning account channels</text>
+  <text x="806" y="526" fill="#f5cde6" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Retire old quantum-vulnerable keys safely</text>
+  <text x="806" y="549" fill="#f5cde6" font-family="Space Grotesk, system-ui, sans-serif" font-size="13">• Dormant wallets stay recoverable forever</text>
+  <rect x="806" y="570" width="300" height="30" rx="7" fill="#170c16" stroke="#57274c"/>
+  <text x="956" y="589" text-anchor="middle" fill="#ff6ec7" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">Zenon Phase 1 Complete · Unbounded Edge</text>
+</svg>
