@@ -7,10 +7,10 @@ sidebar_position: 4
 
 # Layer 3: 3-Horizon Adapter, Disjoint-Commuting `F1 == F0`, `MomentumPQQC` Lifecycle & `H_fork` Scaling
 
-> **60-Second TL;DR (`ZNN-SPEC-PHASE1-v2`):** Reconciles `ZDC-ZP1-HR-001` (`H09, H15, M03, M05, B08`):
+> **60-Second TL;DR (`ZNN-SPEC-PHASE1-v4`):** Reconciles `ZDC-ZP1-HR-001` (`H09, H15, M03, M05, B08`) and Round-4 `MomentumVM` Supervisor Audit (`R4-01, R4-02, R4-03, R4-07`):
 > 1. **Complete `MomentumPQQC` Formation & Single-Vote WAL Protocol (`H09` fix):** Pillars deterministically execute each coalesced `1.0 s` `Momentum v4` cut first, persist `(Height, Momentum.Hash)` to `qc_wal` (forbidding double-signing), and broadcast one `666 B` `FN-DSA-512` partial signature on `/znn/dag/qc/v2` (`0.65 Mbps` framed TX)—verifying `>= 2,731 / 4,096`-share `seal_qc`s in **`0.59 ms` ideal / `0.9–1.4 ms` realistic 4-core Go (`M03` fix)**!
 > 2. **Exact Height-Indexed Migration Law Across `Spork #11` (`H_fork`, `H15` fix):** Rescales pre-fork height-locked expirations via `H_fork + 10 * (targetHeight - H_fork)` and widens `W_ack` `10x` with weighted pre-fork tick accounting.
-> 3. **Disjoint-Footprint `F1 == F0` Determinism Contract (`M05` fix):** Parallelizes Stage-3 execution strictly across disjoint `AccountStore` stripes and folds patches + Embedded Contract cranks in exact `F0` lexicographic order.
+> 3. **Disjoint-Footprint `F1 == F0` Determinism + `postPromoStore` & `InclusionContext` (`M05` + `R4-02` + `R4-03` fix):** Reconstructs `postPromoStore` after Step-1 `AuthRegistry` promotion, passes `(InclusionHeight, InclusionMomentumStore)` into `GenerateEmbeddedReceive`, emits `Version = 2` contract blocks post-`Spork #10`, and keeps `ProofWitness` in `[0x11]` outside `Momentum.ChangesHash` (`R4-07`).
 
 ---
 
@@ -26,7 +26,7 @@ sidebar_position: 4
 5. ack_persisted(cursor, digest)  // Called ONLY after atomic Pebble WriteBatch(Sync: true)!
 ```
 
-* **Witness-Excluded Semantic Digest (`HR-12`):** `unit_semantic_digest` commits to `(namespace, epoch, ordinal, prev_digest, ordered_vertex_ids, payload_batch_digests)`, excluding non-unique QC witness bytes so all honest Pillars derive identical `Momentum.Hash` headers.
+* **Witness-Excluded Semantic Digest (`HR-12` + `R4-07`):** `unit_semantic_digest` commits to `(namespace, epoch, ordinal, prev_digest, ordered_vertex_ids, payload_batch_digests)` while `AccountBlock` state patches exclude raw `[0x11]` `ProofWitness` bytes (`32B` `WitnessCommitment` is already bound inside `AccountBlock.Data`), so `14`-day witness compaction never breaks `30`-day `Momentum.ChangesHash` replay (`R4-07`).
 * **Three-Horizon Atomic Persistence (`H03, HR-01`):** `ordered_ordinal >= staged_ordinal >= durable_executed_ordinal`.
 
 ---
@@ -34,7 +34,7 @@ sidebar_position: 4
 ## 2. `1.0 s` `Momentum v4` Coalescing, Async Burst Recovery & `H_fork` Migration (`H09, H15` Fix)
 
 1. **Coalesced `1.0 s` Cadence + Post-Partition Monotonic Timestamp Rule (`H09` Fix):**
-   * During normal operation, committed `LEDGER` cuts coalesce and project a public `Momentum v4` block whenever `rawMedianSec >= parent.TimestampUnix + 1`, where `rawMedianSec = floor(StakeWeightedLowerMedian(Cut_Anchors.timestamp_unix_ms) / 1000)`.
+   * During normal operation (`5 Hz` `stride = 5` `Profile C-AS`), `1` 5-round wave commits every `1.0 s` and projects a public `Momentum v4` block whenever `rawMedianSec >= parent.TimestampUnix + 1`, where `rawMedianSec = floor(StakeWeightedLowerMedian(Cut_Anchors.timestamp_unix_ms) / 1000)`.
    * **Post-Partition Burst Rule (`H09`):** If a prolonged asynchronous delay heals and commits `K > 1` delayed wave cuts whose anchor median timestamps fall within the same second or `<= parent.TimestampUnix`, consecutive cuts sharing `rawMedianSec <= parent.TimestampUnix` coalesce into **one** `Momentum v4` block (up to `MaxBasePlasmaInMomentum = 8,400,000` and `MaxProofWitnessBytesPerMomentum = 262,144`), while any overflow cuts emit sequentially with `TimestampUnix = max(parent.TimestampUnix + 1, rawMedianSec)`—guaranteeing **strictly increasing integer Unix seconds** (`TimestampUnix > parent.TimestampUnix`, zero `-38003` EVM Engine API errors and zero pipeline stalls!).
 2. **Canonical Height-Indexed Migration Law at `Spork #11` (`H_fork`, `H15` Fix):**
    When `SporkBitMomentumMahiPQ` activates at `Momentum` height `H_fork` (`10.0 s` `v3` -> `1.0 s` `v4`):
@@ -44,46 +44,48 @@ sidebar_position: 4
 
 ---
 
-## 3. Disjoint-Commuting `F1 == F0` Execution & Post-Execution `MomentumPQQC` Protocol (`H09, M03, M05` Fix)
+## 3. Disjoint-Commuting `F1 == F0` Execution & Post-Execution `MomentumPQQC` Protocol (`H09, M03, M05, R4-03` Fix)
 
-### 3.1 Algorithm 1: Serial-Equivalent `ProjectVirtualMomentum` (`M05` Fix)
+### 3.1 Algorithm 1: Serial-Equivalent `ProjectVirtualMomentum` (`M05` + `R4-02` + `R4-03` Fix)
 
 ```text
 ALGORITHM 1: ProjectVirtualMomentum(parentStore, coalescedUnits[], nextHeight) -> DetailedMomentum (v4)
 -------------------------------------------------------------------------------------------------------
-1. PROMOTE AUTH REGISTRY & SUB-DAG AUTHOR BITMAP:
-   Promote AuthRegistry (#14) pendingRecords with pendingEffectiveHeight <= nextHeight (B05).
-   Compute SubDAG-only non-equivocating authorBits (C06).
+1. PROMOTE AUTH REGISTRY, REFRESH STORE & SUB-DAG AUTHOR BITMAP (R4-03 Landmine #8):
+   Promote AuthRegistry (#14) pendingRecords with pendingEffectiveHeight <= nextHeight (B05) inside
+   momOverlay, then construct postPromoStore = newMomentumStore(momOverlay) so all Stage-2/3 reads
+   observe newly promoted keys! Compute SubDAG-only non-equivocating authorBits (C06).
 
 2. DEDUPLICATE, TWO-LANE ADMISSION & CONTIGUITY FILTER:
    Extract possessed L1 WorkerBatches in SubDAG order; keep first b per (b.Address, b.Height)
-   unconfirmed in parentStore with VirtualAge <= 3,600; enforce Lane-1 (<= 8,400,000 BasePlasma)
+   unconfirmed in postPromoStore with VirtualAge <= 3,600; enforce Lane-1 (<= 8,400,000 BasePlasma)
    and Lane-2 (<= 262,144 ProofWitness bytes, 1 slot reserved for non-empty PoKoS queue H02).
 
-3. DISJOINT-COMMUTING PARALLEL EXECUTION (F1 == F0 CONTRACT — CLOSES M05):
+3. DISJOINT-COMMUTING PARALLEL EXECUTION (F1 == F0 CONTRACT — CLOSES M05 + R4-03 Landmines #9, #10):
    a) Reference Oracle F0 Order: Build causal graph (h -> h+1 and Send -> Receive) and define the
       unique deterministic topological sequence Seq_F0 by popping ReadyQueue in canonical 60-byte
       AccountHeader.Bytes() lexicographic min-heap order.
    b) Parallel Engine F1:
-      - Stage 2 (Stateless Preverify): Verify all PQ signatures, Equi-X solutions, WitnessPlasma,
-        and WHIR-SHA3-v1 STARK proofs across GOMAXPROCS workers (100% read-only against parentStore).
+      - Stage 2 (Stateless Preverify): Verify all BoundSigningDigest PQ signatures (R4-01), Equi-X
+        solutions, WitnessPlasma, and WHIR-SHA3-v1 STARK proofs (<= 8,000 Keccak perms, <= 3.5 ms R4-04)
+        across GOMAXPROCS workers (100% read-only against postPromoStore).
       - Stage 3a (Disjoint User Stripes): Partition user blocks in Seq_F0 by 256 Address stripes;
         each worker executes blocks for its assigned Address accounts strictly in per-account height
-        order against isolated per-account AccountStore forks (zero shared mutable state across stripes!).
+        order against isolated per-account AccountStore forks (zero cross-account / AuthRegistry writes!).
       - Stage 3b (Canonical Patch Fold & Sequential Embedded Contracts): Apply per-account patches
         and execute ALL Embedded Contract (#1..#15) ContractReceive + Update cranks strictly in
-        single-threaded Seq_F0 order! Because user AccountStores have pairwise-disjoint key prefixes,
-        F1 produces byte-identical (StatePatch, ChangesHash, smt-v1 StateRoot) to F0 on 100% of inputs!
+        single-threaded Seq_F0 order, passing (InclusionHeight = nextHeight, InclusionMomentumStore)
+        into GenerateEmbeddedReceive (R4-03 #9) and setting generated ContractReceive/ContractSend
+        AccountBlock.Version = 2 whenever Spork #10 is active (R4-03 #10)! (For Phase 1A v3 Momentums,
+        post-content producer/PTLC Ed25519 reveals update AuthRegistry[0x03] AFTER m.Content R4-02.)
 
-4. ATOMIC PEBBLE COMMIT:
-   Assemble Momentum v4 (Hash computed WITHOUT seal_qc) and commit (Momentum v4 + AccountBlocks +
-   StatePatch + smt-v1 NodeTree + durable_executed_ordinal) in ONE pebble.Batch(Sync: true) BEFORE
-   calling adapter.ack_persisted()!
+4. ATOMIC PEBBLE COMMIT (R4-07):
+   Assemble Momentum v4 (Hash computed WITHOUT seal_qc), write witness-stripped AccountBlocks +
+   StatePatch + smt-v1 NodeTree + sidecar [0x11] ProofWitness records + durable_executed_ordinal in
+   ONE pebble.Batch(Sync: true) BEFORE calling adapter.ack_persisted()!
 ```
 
 ### 3.2 Normative `MomentumPQQC` Signing, Aggregation & Pruning Lifecycle (`H09, M03, B08` Fix)
-
-`ZDC-ZP1-HR-001` (`H09`) flagged that `v1` specified `MomentumPQQCProto` wireframe fields without specifying how `seal_qc` is signed, collected, or protected against conflicting QCs. **`ZNN-SPEC-PHASE1-v2` defines the complete 4-step `MomentumPQQC` protocol:**
 
 1. **Deterministic Preimage:** Once `Momentum v4` at `Height` commits locally in Step 4 above, every active Pillar `P_i in P_E` computes:
    ```text
@@ -122,11 +124,11 @@ message MomentumProto {
   repeated AccountHeaderProto content = 8;
   HashProto changes_hash = 9;
   bytes public_key = 10;               // Used in v1..v3 (supports [algID] || PQPubKey in Phase 1A); empty in v4
-  bytes signature = 11;                // Used in v1..v3 (supports [algID] || PQSig in Phase 1A); empty in v4
+  bytes signature = 11;                // Used in v1..v3 (BoundSigningDigest [algID] || PQSig R4-01); empty in v4
   uint64 next_fusion_price = 12;
   uint64 next_work_price = 13;
 
-  // Version >= 3 (Phase 1A+ — Frozen smt-v1 SHA3-256 Sparse Merkle Root):
+  // Version >= 3 (Phase 1A+ — Domain-Separated smt-v1 SHA3-256 Sparse Merkle Root R4-07):
   HashProto state_root = 14;
 
   // Version == 4 (Phase 1B+ — Post-Quantum Momentum-Mahi Meta-DAG Projection):

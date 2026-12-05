@@ -74,6 +74,7 @@ const sidebars: SidebarsConfig = {
         'reviews/archive-zdc-zp1-hr-001-verbatim',
         'reviews/round-3-deez-pq-hr-001-maintainer-response',
         'reviews/archive-zdc-qs-deez-hr-001-verbatim',
+        'reviews/round-4-rc3-and-crypto-audit',
       ],
     },
   ],

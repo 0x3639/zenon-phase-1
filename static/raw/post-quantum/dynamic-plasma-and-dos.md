@@ -7,7 +7,7 @@ sidebar_position: 3
 
 # Two-Lane Dynamic Plasma, Witness Pricing, Exact `0x1f → uint64` `SporkMask` & Monotonicity
 
-> **60-Second TL;DR (`ZNN-SPEC-PHASE1-v3`):** Reconciling `ZDC-ZP1-HR-001` (`H01, H02, H14, M02`) and `ZDC-QS-DEEZ-HR-001` (`M02, M07`), **Zenon Phase 1 `v3`** (1) aligns `pow.SporkMask` bit indices byte-for-byte with `go-zenon-v1/internal/pow/plasma.go:45-55`'s existing 5-bit `0x1f` mask when widening `uint8 → uint64` (`M07` fix), (2) scopes the formal `witness_plasma_monotonicity` law accurately to fixed `(algID, hasProofWitness)` over `TotalWitnessBytes >= 96` (`M07` fix), and (3) enforces Two-Lane `Momentum v4` (`1.0 s`) admission (`8.4M` BasePlasma + `256 KiB/s` `ProofWitness` with `PoKoS` anti-starvation).
+> **60-Second TL;DR (`ZNN-SPEC-PHASE1-v4`):** Reconciling `ZDC-ZP1-HR-001` (`H01, H02, H14, M02`) and `ZDC-QS-DEEZ-HR-001` (`M02, M07`), **Zenon Phase 1 `v4`** (1) aligns `pow.SporkMask` bit indices byte-for-byte with `go-zenon-v1/internal/pow/plasma.go:45-55`'s existing 5-bit `0x1f` mask when widening `uint8 → uint64` (`M07` fix), (2) scopes the formal `witness_plasma_monotonicity` law accurately to fixed `(algID, hasProofWitness)` over `TotalWitnessBytes >= 96` (`M07` fix), and (3) enforces Two-Lane `Momentum v4` (`1.0 s`) admission (`8.4M` BasePlasma + `256 KiB/s` `ProofWitness` with `PoKoS` anti-starvation).
 
 ---
 
@@ -31,10 +31,10 @@ Bit 6 (1 << 6)  : SporkBitEmbeddedRefund     (Phase 0 active)
 Bit 7 (1 << 7)  : SporkBitEpochRewardTerms   (Phase 0 / 1.0)
 
 // New Phase 1A-1E Spork Bits (Bits 8..13):
-Bit 8  (1 << 8) : SporkBitStateRoot          (#9  — Momentum v3 smt-v1 StateRoot)
+Bit 8  (1 << 8) : SporkBitStateRoot          (#9  — Momentum v3 domain-separated smt-v1 StateRoot)
 Bit 9  (1 << 9) : SporkBitPQAccounts         (#10 — AccountBlock v2, 0x02 Addr, AuthRegistry #14, WitnessPlasma, PoKoS)
-Bit 10 (1 << 10): SporkBitMomentumMahiPQ     (#11 — 1.0s Momentum v4, Mahi-Mahi M=4,096, Pipelined AVSS; implies 8, 9)
-Bit 11 (1 << 11): SporkBitProofFirstZeno     (#12 — SettlementContract #13 ZK_VALIDITY, WHIR-SHA3-v1; implies 8, 9)
+Bit 10 (1 << 10): SporkBitMomentumMahiPQ     (#11 — 1.0s Momentum v4, Mahi-Mahi M=4,096, HashRand-PQ M_coin=256; implies 8, 9)
+Bit 11 (1 << 11): SporkBitProofFirstZeno     (#12 — SettlementContract #13 ZK_VALIDITY, 2^-128 QROM WHIR-SHA3-v1; implies 8, 9)
 Bit 12 (1 << 12): SporkBitBitcoinAndEdge     (#13 — d_btc SPV, SigLocks 3..4, ChannelContract #15; implies 11)
 Bit 13 (1 << 13): SporkBitLegacyCryptoSunset (#14 — Enforced at H_inc! Disables v1, 0x00, 0x81, Bridge/Swap/PTLC ECC)
 ```
@@ -79,9 +79,9 @@ Because `ExcessWitnessBytes = max(0, W - 96)` has a baseline plateau on `W in [0
 | Transaction Workload (`AccountBlock v2`, `EquiXSolution = 0 B`) | `TotalWitnessBytes` | Total `CanonicalBase` Plasma | Equivalent Fused `QSR` (`2,100` plasma / QSR) | Client `Equi-X` Target (`+272` plasma) |
 |---|---:|---:|---:|---:|
 | **`FN-DSA-512` Repeat / Registered Tx** | **`667 B`** | **`31,757`** | **`~15.2 QSR`** | `~50 ms` |
-| `FN-DSA-512` Unregistered First Reveal (`H = 1`) | `1,565 B` | `47,023` | `~22.4 QSR` | `~75 ms` |
+| `FN-DSA-512` Unregistered First Reveal (`0x02`, `H = 1`) | `1,565 B` | `47,023` | `~22.4 QSR` | `~75 ms` |
 | **`ML-DSA-44` Repeat / Registered Tx** | **`2,421 B`** | **`62,625`** | **`~29.9 QSR`** | `~100 ms` |
-| `ML-DSA-44` Unregistered First Reveal (`H = 1`) | `3,734 B` | `84,946` | `~40.5 QSR` | `~135 ms` |
+| `ML-DSA-44` Unregistered First Reveal (`0x02`, `H = 1`) | `3,734 B` | `84,946` | `~40.5 QSR` | `~135 ms` |
 | **`SLH-DSA-SHAKE-128s` Cold Vault Tx** | **`7,857 B`** | **`194,937`** | **`~92.9 QSR`** | `~310 ms` |
 | **`SubmitBatch` / `PoKoS` (`90 KiB = 92,160 B` STARK + `ML-DSA-44`)** | **`94,581 B`** | **`1,711,245`** | **`~814.9 QSR`** *(`< 0.82 QSR/tx` @ 1k txs)* | `~2.4 s` |
 | **`SubmitBatch` / `PoKoS` Max (`128 KiB = 131,072 B` STARK + `ML-DSA-44`)** | **`133,493 B`** | **`2,372,749`** | **`~1,129.9 QSR`** *(`< 8,400,000` cap `H02`!)* | `~3.3 s` |
