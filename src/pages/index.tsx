@@ -37,8 +37,8 @@ const CARDS: DocCard[] = [
   },
   {
     index: '04 · PROOF-FIRST APPS',
-    title: 'Zeno Smart Contracts & 2 ms Math Proofs',
-    desc: 'Run rich WASM and EVM apps off-chain while Zenon L1 stays fast and lightweight by checking a <= 2.5 ms pure-SHA3 STARK proof.',
+    title: 'Zeno Smart Contracts & <= 3.5 ms Math Proofs',
+    desc: 'Run rich WASM and EVM apps off-chain while Zenon L1 stays fast and lightweight by checking a <= 3.5 ms (Pi 5) / < 1 ms (iPhone) pure-SHA3 STARK proof.',
     to: '/docs/proof-first-and-btc/proof-first-architecture',
     cta: 'How Proof-First apps work →',
   },
@@ -51,8 +51,8 @@ const CARDS: DocCard[] = [
   },
   {
     index: '06 · HOSTILE REVIEWS & CHANGELOG',
-    title: 'Iterative Hostile Reviews (v0 → v3 · 104 Tracked)',
-    desc: 'Track all 3 adversarial review rounds (MM4-HR-001, ZDC-ZP1-HR-001 37/37, and ZDC-QS-DEEZ-HR-001 26/26 + independent source checks) and see what changed.',
+    title: 'Iterative Hostile Reviews (v0 → v4 · 118 Tracked)',
+    desc: 'Track all 4 adversarial review rounds (MM4-HR-001, ZDC-ZP1-HR-001, ZDC-QS-DEEZ-HR-001, and Round-4 v4-RC3 + Crypto/Source Audit) and see what changed.',
     to: '/docs/reviews/iteration-changelog',
     cta: 'Inspect reviews & changelog →',
   },
@@ -64,21 +64,21 @@ export default function Home(): ReactNode {
 
   return (
     <Layout
-      title="Zenon Phase 1 (v3) · From Alphanet (Phase 0) to a Quantum-Safe, Proof-First Network"
-      description="Plain-English visual guide and complete v3 technical blueprint for upgrading Zenon from Phase 0 Alphanet to Phase 1: starting with go-zenon-v1 (10x speed, Dynamic Plasma, libp2p), Quantum-Safe Wallets, 1-Second Meta-DAG Consensus, Proof-First Zeno Apps, Feeless Bitcoin (zBTC), and Unbounded Edge Channels.">
+      title="Zenon Phase 1 (v4) · From Alphanet (Phase 0) to a Quantum-Safe, Proof-First Network"
+      description="Plain-English visual guide and complete v4 technical blueprint for upgrading Zenon from Phase 0 Alphanet to Phase 1: starting with go-zenon-v1 (10x speed, Dynamic Plasma, libp2p), Quantum-Safe Wallets, 1-Second Meta-DAG Consensus, Proof-First Zeno Apps, Feeless Bitcoin (zBTC), and Unbounded Edge Channels.">
       <main className={styles.page}>
         {/* Hero Card (Written for Humans) */}
         <section className={styles.heroCard}>
           <div className={styles.heroTop}>
             <span className="znn-chip znn-chip-ok">
               <span className="znn-dot" />
-              ZENON PHASE 1 (V3) · THE ROAD FROM PHASE 0
+              ZENON PHASE 1 (V4) · THE ROAD FROM PHASE 0
             </span>
             <span className="znn-chip znn-chip-wait">
               STARTS WITH GO-ZENON-V1 (10× SPEED)
             </span>
             <span className="znn-chip znn-chip-pink">
-              104 AUDIT FINDINGS VERIFIED &amp; TRACKED
+              118 AUDIT FINDINGS VERIFIED &amp; TRACKED
             </span>
           </div>
 
@@ -112,12 +112,12 @@ export default function Home(): ReactNode {
                 <Link
                   className={styles.btnSecondary}
                   to="/docs/post-quantum/go-zenon-v1-pq-implementation-spec">
-                  go-zenon-v1 PQ Impl Spec (Review)
+                  go-zenon-v1 PQ Impl Spec (v4)
                 </Link>
                 <Link
                   className={styles.btnSecondary}
                   to="/docs/reviews/iteration-changelog">
-                  Hostile Reviews &amp; Changelog (v3)
+                  Hostile Reviews &amp; Changelog (v4)
                 </Link>
                 <Link
                   className={styles.btnSecondary}

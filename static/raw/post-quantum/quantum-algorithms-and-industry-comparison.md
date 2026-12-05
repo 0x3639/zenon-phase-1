@@ -10,7 +10,7 @@ sidebar_position: 0
 :::tip Plain-English TL;DR (Click Any Graphic to Expand & Zoom)
 * **Why not just pick one quantum algorithm?** Because no single post-quantum signature wins on every trade-off. Zenon Phase 1 pairs **NIST-standardized lattice signatures** (`ML-DSA-44` for everyday wallets + compact `FN-DSA-512` for fast consensus and instant mobile verification) with **pure hash-based safety nets** (`SLH-DSA-128s` for cold vaults and `XMSS` for emergency validator backup).
 * **Are they NIST recommended?** **Yes.** Every primitive in Zenon's stack is either a **finalized NIST standard** (`FIPS 204`, `FIPS 205`, `FIPS 203`, `SP 800-208`, `FIPS 202`) or an **active NIST-selected draft** (`Draft FIPS 206` for `FN-DSA-512`, explicitly guarded with provisional version IDs).
-* **Built for iPhone proof verification:** Validators do not need to run on tiny hardware, but **everyday users need to verify balances, STARK receipts, and consensus Quorum Certificates directly on an iPhone** without trusting a centralized RPC server. Keeping signatures compact (`666 B` consensus sigs) and proofs tiny (`1.2 KB` state proofs, `~2 ms` pure-SHA3 STARKs) makes direct phone verification effortless.
+* **Built for iPhone proof verification:** Validators do not need to run on tiny hardware, but **everyday users need to verify balances, STARK receipts, and consensus Quorum Certificates directly on an iPhone** without trusting a centralized RPC server. Keeping signatures compact (`666 B` consensus sigs) and proofs tiny (`1.2 KB` state proofs, `< 1 ms` pure-SHA3 STARKs on Apple Silicon / `<= 3.5 ms` on Cortex-A76) makes direct phone verification effortless.
 * **Keep your seed, address, and stakes:** Like Sui and Aptos, Zenon rotates keys **in place** (`AuthRegistry #14`) — holders keep their exact 24-word recovery phrase, existing address, and locked Stakes/Pillars/Sentinels. Even untouched wallets can rescue funds years later via pure-hash zero-knowledge proofs (`Ed25519-PoKoS`).
 :::
 
@@ -49,7 +49,7 @@ A Pillar validator can run on standard server hardware — decentralizing Zenon 
 
 * **Instant Balance & State Proofs (`1.2 KB`):** Every Momentum commits a canonical `SHA3-256` Sparse Merkle Tree (`smt-v1`) `StateRoot`. Your phone checks a `1.2 KB` proof directly against the header.
 * **Sub-Millisecond Consensus Checks (`FN-DSA-512`):** Compact `666 B` Quorum Certificate signatures mean a mobile wallet downloads only **`~16.4 MB/year`** of `EpochTerminalQC` checkpoints and verifies each certificate in `< 1 ms` with pure-integer arithmetic.
-* **Fast Rollup & Rescue Proofs (`~2 ms`):** Pure-`SHA3-256` `WHIR-SHA3-v1` STARK receipts (`≤ 128 KiB`) verify in a couple of milliseconds on modern Apple Silicon — zero elliptic curves, zero trusted setups.
+* **Fast Rollup & Rescue Proofs (`< 1 ms` on iPhone / `<= 3.5 ms` on Pi 5):** Pure-`SHA3-256` `WHIR-SHA3-v1` STARK receipts (`57–86 KiB` at full `2^-128` QROM security, `<= 128 KiB` hard cap, `MaxSHA3KeccakPermutations = 8,000`) verify in sub-millisecond time on modern Apple Silicon with `FEAT_SHA3` (`<= 3.5 ms` worst-case on Cortex-A76) — zero elliptic curves, zero trusted setups.
 
 ---
 
@@ -81,8 +81,8 @@ Across the industry, major Layer-1 ecosystems are converging on the exact same c
 3. **In-Place Key Rotation Without Moving Funds (Same UX as Sui & Aptos):**
    * Through [`AuthRegistryContract (#14)`](/docs/post-quantum/addresses-and-key-derivation), users, Pillars, and Sentinels attach a quantum-safe key directly to their existing `z1...` address without unstaking, revoking collateral, or migrating balances (unlike UTXO chains like Bitcoin where coins must be moved into new outputs).
 4. **End-to-End Quantum Closure (`Spork #14`) & Compressed Dormant Rescue:**
-   * Zenon adopts the same **`Ed25519-PoKoS`** seed-rescue insight pioneered by Solana/Anza (`~400 KB` uncompressed prototype), adding `WHIR-SHA3-v1` recursion (`41–60 KiB` analytical target, `≤ 128 KiB` cap) and binding the full `32 B` `pubKey_A` for exposed accounts.
-   * Beyond wallets, `Spork #14` explicitly closes **every remaining curve surface**: P2P transport (`X25519MLKEM768` + `ML-DSA-44`), legacy embedded-contract ECDSA paths (`BridgeContract`, `SwapContract`, `PtlcContract`), and post-CRQC genesis history forgery via a Bitcoin-anchored **`SunsetAnchorCheckpoint`**.
+   * Zenon adopts the same **`Ed25519-PoKoS`** seed-rescue insight pioneered by Solana/Anza (`~400 KB` uncompressed prototype), adding `WHIR-SHA3-v1` recursion (`57–86 KiB` analytical target at `2^-128` QROM security, `≤ 128 KiB` cap) and binding the full `32 B` `pubKey_A` for exposed accounts via an `O(1)` legacy exposure resolver.
+   * Beyond wallets, `Spork #14` explicitly closes **every remaining curve surface**: P2P transport (`X25519MLKEM768` + `ML-DSA-44`), legacy embedded-contract ECDSA paths (`BridgeContract`, `SwapContract`, `PtlcContract`), and post-CRQC genesis history forgery via a Bitcoin-anchored **`SunsetAnchorCheckpoint`** bounded by `MaxPreCRQCBitcoinHeight`.
 
 ---
 
