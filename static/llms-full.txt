@@ -5,12 +5,12 @@ Live Documentation Portal: https://0x3639.com/zenon-phase-1/
 Target Node Codebase: https://github.com/0x3639/go-zenon-v1 (Go 1.27+)
 Supersedes: ZNN-SPEC-PHASE1-v2 (cee69c0) and ZNN-SPEC-PHASE1-v1 (4f8e3c7)
 
-This single-file Markdown corpus contains all 29 normative v3 chapters and iterative hostile-review
+This single-file Markdown corpus contains all 30 normative v3 chapters and iterative hostile-review
 ledgers of Zenon Phase 1, tracking 104 findings across Round 1 (MM4-HR-001 + ER-01 + PQ-01..10),
 Round 2 (ZDC-ZP1-HR-001 37/37), and Round 3 (ZDC-QS-DEEZ-HR-001 26/26 + independent source verification).
 
 ================================================================================
-CHAPTER 01 / 29: Zenon Phase 1: Master Executive Overview (ZNN-SPEC-PHASE1-v3)
+CHAPTER 01 / 30: Zenon Phase 1: Master Executive Overview (ZNN-SPEC-PHASE1-v3)
 FILE: docs/intro.md | URL: https://0x3639.com/zenon-phase-1/docs/intro
 ================================================================================
 
@@ -58,7 +58,7 @@ Atop that qualified `go-zenon-v1` foundation, five additive Spork stages (`Phase
 | **Bitcoin & Edge (`1D`)** | Centralized/TSS `secp256k1` multisig | **`d_btc` SPV STARK** + `99B` BTC checkpoints + `SHA-256` `HTLC`s + transitional `BitVM2` + **`ChannelContract (#15)`** (`1,538 B` wire) |
 
 ================================================================================
-CHAPTER 02 / 29: 2020 Whitepaper vs. Alphanet Phase 0 Forensics
+CHAPTER 02 / 30: 2020 Whitepaper vs. Alphanet Phase 0 Forensics
 FILE: docs/research/whitepaper-vs-mainnet.md | URL: https://0x3639.com/zenon-phase-1/docs/research/whitepaper-vs-mainnet
 ================================================================================
 
@@ -120,7 +120,7 @@ Alphanet (**Phase 0**, launched November 2021) runs on legacy [`zenon-network/go
 | **8. Unpriced Witness Bytes in Plasma** | `internal/pow/plasma.go:269` | `PublicKey` and `Signature` cost `0` plasma—safe at `96 B`, DoS vector under multi-KB PQ/STARK witnesses. | Stateless **`WitnessPlasma` (`17` plasma/excess byte)** + post-finality witness pruning. |
 
 ================================================================================
-CHAPTER 03 / 29: Community Roadmap, Frontier Vol. I–III, ZDC-MM-ER-01 & Zeno Synthesis
+CHAPTER 03 / 30: Community Roadmap, Frontier Vol. I–III, ZDC-MM-ER-01 & Zeno Synthesis
 FILE: docs/research/community-and-commons-synthesis.md | URL: https://0x3639.com/zenon-phase-1/docs/research/community-and-commons-synthesis
 ================================================================================
 
@@ -160,7 +160,7 @@ FILE: docs/research/community-and-commons-synthesis.md | URL: https://0x3639.com
 3. **Pure-`SHA3` `WHIR-SHA3-v1` L1 Verifier (`PQ-03, H02, H07, M10`):** Replaces `BN254` Groth16 wrapping and forbids `Poseidon2` inside L1 receipts—verifying `<= 128 KiB` pure-`SHA3-256` STARKs inside a zero-alloc `256 KiB` arena in `<= 2.5 ms` pure Go.
 
 ================================================================================
-CHAPTER 04 / 29: Quantum Threat Model (Grover/BHT/QROM Bounds) and Peer L1 Survey
+CHAPTER 04 / 30: Quantum Threat Model (Grover/BHT/QROM Bounds) and Peer L1 Survey
 FILE: docs/research/quantum-threat-and-industry-survey.md | URL: https://0x3639.com/zenon-phase-1/docs/research/quantum-threat-and-industry-survey
 ================================================================================
 
@@ -206,6 +206,10 @@ Preimage search, collision search, `152-bit` truncated address hashes, `PoKoS` s
 
 ## 3. Peer L1 Survey (2025–2026)
 
+> **Plain-English Visual Guide:** For a human-friendly breakdown of why Zenon selected each NIST standard and how it stacks up against Algorand, QRL/Zond, Sui, Aptos, Solana, Ethereum, and Bitcoin, see **[Quantum Algos & L1 Comparison (Visual)](https://0x3639.com/zenon-phase-1/docs/post-quantum/quantum-algorithms-and-industry-comparison)**.
+
+![How Zenon's Quantum Upgrade Compares to Other Blockchains](https://0x3639.com/zenon-phase-1/img/phase1/03-pq-blockchain-comparison.svg)
+
 | Ecosystem | Live Primitives vs. Announced / Contingent Roadmaps | Normative Lesson for `Zenon Phase 1 (v3)` |
 |---|---|---|
 | **Bitcoin (`BIP-360 P2MR`, `OP_CAT`)** | *Contingent unactivated BIPs `[E4]`*; `BitVM2` `[E3]` uses `P2TR` + `BN254` today. | Classify `FROST` & `BitVM2` as **pre-CRQC transitional vaults**; keep `BIP-360`/`OP_CAT` covenants contingent (`H11`). |
@@ -213,7 +217,7 @@ Preimage search, collision search, `152-bit` truncated address hashes, `PoKoS` s
 | **Algorand, Sui & Aptos** | Integer-NTT `Falcon` verify and decoupled `Address` / `AuthenticationKey` registries. | `AuthRegistryContract (#14)` decouples 20B `types.Address` from active PQ keys under `H_inc + 1` semantics (`B05`). |
 
 ================================================================================
-CHAPTER 05 / 29: NIST Post-Quantum Signatures (Go 1.27+) & Pure-SHA3 WHIR-SHA3-v1 STARKs
+CHAPTER 05 / 30: NIST Post-Quantum Signatures (Go 1.27+) & Pure-SHA3 WHIR-SHA3-v1 STARKs
 FILE: docs/research/pq-signatures-and-pure-hash-starks.md | URL: https://0x3639.com/zenon-phase-1/docs/research/pq-signatures-and-pure-hash-starks
 ================================================================================
 
@@ -260,7 +264,7 @@ Why did Anza's experimental `ed25519-pokos` prototype (`[A]` in `ZDC-QS-DEEZ-HR-
 * **Qualification Honesty (`B07, M11`):** All guest row counts (`~45k` target for `R_PoKoS`) and prove/verify latencies (`~0.75 s` laptop prove, `<= 2.5 ms` Pi 5 verify) are **projected engineering targets**, NOT claimed prior measurements—mainnet activation of `Spork #10` (`PoKoS`) and `Spork #12` (`Zeno`) is strictly gated on physical Raspberry Pi 5 + client benchmarks under **`Gate ZP-Q20`**.
 
 ================================================================================
-CHAPTER 06 / 29: DAG-BFT Evaluation: Direct 1-Hop Mesh, Mahi-Mahi (C-AS Default) & Steelhead (ZP-Q11)
+CHAPTER 06 / 30: DAG-BFT Evaluation: Direct 1-Hop Mesh, Mahi-Mahi (C-AS Default) & Steelhead (ZP-Q11)
 FILE: docs/research/dag-bft-comparison.md | URL: https://0x3639.com/zenon-phase-1/docs/research/dag-bft-comparison
 ================================================================================
 
@@ -302,7 +306,7 @@ Addressing `ZDC-ZP1-HR-001 (M01)`: in a naive 6-peer GossipSub mesh where every 
    * **Explicit Refinement Proof Obligation (`H10`):** Because quantized `M = 4,096` voting, compact `50B` bitmaps, and `GF(2^256)` `AVSS` extend upstream equal-weight `Steelhead`/`Mahi-Mahi`, mainnet activation is gated on formal refinement mapping and differential trace equivalence (`G3–G5`, `ZP-Q11–Q13`).
 
 ================================================================================
-CHAPTER 07 / 29: First-Principles Capacity & The 5 Concentric Scaling Regimes (v2 Reconciled)
+CHAPTER 07 / 30: First-Principles Capacity & The 5 Concentric Scaling Regimes (v2 Reconciled)
 FILE: docs/research/throughput-and-scaling-math.md | URL: https://0x3639.com/zenon-phase-1/docs/research/throughput-and-scaling-math
 ================================================================================
 
@@ -357,7 +361,99 @@ Under `Momentum v4` (`1.0 s` cadence = `86,400` Momentums/day = `31,536,000` Mom
 *(See [Regime 4 Unbounded Edge Channels](https://0x3639.com/zenon-phase-1/docs/proof-first-and-btc/unbounded-edge-channels) for the complete `d_channels` state machine `B09` and `1,484 B` wire vector `M07`.)*
 
 ================================================================================
-CHAPTER 08 / 29: 0x02 PQ Addresses, AuthRegistryContract (#14), H_inc+1 Activation & Wallet KDF
+CHAPTER 08 / 30: How Zenon Picked Its Quantum Algorithms & How It Compares to Other Blockchains
+FILE: docs/post-quantum/quantum-algorithms-and-industry-comparison.md | URL: https://0x3639.com/zenon-phase-1/docs/post-quantum/quantum-algorithms-and-industry-comparison
+================================================================================
+
+# How Zenon Picked Its Quantum Algorithms & How It Compares to Other Blockchains
+
+> **[TIP: Plain-English TL;DR (Click Any Graphic to Expand & Zoom)]**
+> * **Why not just pick one quantum algorithm?** Because no single post-quantum signature wins on every trade-off. Zenon Phase 1 pairs **NIST-standardized lattice signatures** (`ML-DSA-44` for everyday wallets + compact `FN-DSA-512` for fast consensus and instant mobile verification) with **pure hash-based safety nets** (`SLH-DSA-128s` for cold vaults and `XMSS` for emergency validator backup).
+> * **Are they NIST recommended?** **Yes.** Every primitive in Zenon's stack is either a **finalized NIST standard** (`FIPS 204`, `FIPS 205`, `FIPS 203`, `SP 800-208`, `FIPS 202`) or an **active NIST-selected draft** (`Draft FIPS 206` for `FN-DSA-512`, explicitly guarded with provisional version IDs).
+> * **Built for iPhone proof verification:** Validators do not need to run on tiny hardware, but **everyday users need to verify balances, STARK receipts, and consensus Quorum Certificates directly on an iPhone** without trusting a centralized RPC server. Keeping signatures compact (`666 B` consensus sigs) and proofs tiny (`1.2 KB` state proofs, `~2 ms` pure-SHA3 STARKs) makes direct phone verification effortless.
+> * **Keep your seed, address, and stakes:** Like Sui and Aptos, Zenon rotates keys **in place** (`AuthRegistry #14`) — holders keep their exact 24-word recovery phrase, existing address, and locked Stakes/Pillars/Sentinels. Even untouched wallets can rescue funds years later via pure-hash zero-knowledge proofs (`Ed25519-PoKoS`).
+
+---
+
+## 1. Why Zenon Uses a 4-Tool NIST Toolkit (Not Just One Algorithm)
+
+Today's blockchains rely on elliptic-curve signatures (`Ed25519`, `secp256k1`, `BLS12-381`) that are tiny (`64 B`) and fast, but completely broken by a future Cryptographically Relevant Quantum Computer (CRQC) running Shor's algorithm.
+
+Post-quantum signatures involve real engineering trade-offs between **signature size**, **verification speed**, **implementation simplicity**, and **mathematical diversity**. Rather than forcing every role onto one compromised algorithm, Zenon Phase 1 tags every key and signature with a 1-byte algorithm ID (`algID`) and assigns each NIST standard to the job it does best:
+
+![How Zenon Picked Its Quantum-Safe Toolkit — NIST Standards Explained](https://0x3639.com/zenon-phase-1/img/phase1/02-zenon-pq-suite-for-humans.svg)
+
+### Each Tool in Plain English
+
+1. **`ML-DSA-44` (`0x01`, CRYSTALS-Dilithium) — The Everyday Workhorse**
+   * **What it protects:** Default user wallets and P2P node identities.
+   * **Why it won:** It is **NIST's primary general-purpose post-quantum signature standard (Final FIPS 204)**. It uses straightforward integer math (no floating-point edge cases), caches public keys on-chain (`AccountStore[0x09]`) to shrink repeat transactions by `35.16%`, and ships natively inside **Go 1.27+'s standard library (`crypto/mldsa`)** — zero third-party crypto dependencies.
+2. **`FN-DSA-512` (`0x02`, Falcon) — The Compact Speedster**
+   * **What it protects:** Phase 1B 1-second Meta-DAG consensus (`Momentum-Mahi`) and an opt-in compact wallet tier.
+   * **Why it won:** Signatures are **`3.6×` smaller** than `ML-DSA-44` (`666 B` vs `2,420 B`) and verify in **`~35 µs`** using pure-integer NTT math (zero floating-point instructions during verification). That keeps validator mesh traffic under `4 Mbps` for 100 Pillars, halves Plasma costs for compact wallets, and lets an **iPhone verify consensus Quorum Certificates in under a millisecond**.
+   * **Honest Draft Guardrail:** Because NIST FIPS 206 is still finalizing, `0x02` is explicitly marked **provisional** and pinned to `fn-dsa v0.3` test vectors. Algorithm IDs are immutable once live — if final FIPS 206 adjusts wire bytes, Zenon cleanly allocates a fresh ID (`0x05`) instead of breaking existing keys.
+3. **`SLH-DSA-SHAKE-128s` (`0x03`, SPHINCS+) — The Hash-Only Safe**
+   * **What it protects:** Long-term cold vaults, treasuries, and network governance (`SporkAddress`).
+   * **Why it won:** Built **100% from Keccak (`SHAKE256`) hashing — zero lattice assumptions**. Even in the worst-case scenario where a future math breakthrough weakened lattice cryptography, cold vaults and governance remain completely untouched. The trade-off is larger signatures (`7,856 B`), which barely matters for rare, high-value vault spends.
+4. **`XMSS-SHAKE_22_256` (`0x04`) + `ML-KEM-768` + Pure-`SHA3` STARKs — Belt + Suspenders**
+   * **`XMSS` (NIST SP 800-208):** Gives validator consensus its own zero-lattice emergency fallback (`2 Hz` degraded pace with `fdatasync` WAL leaf protection) so the chain can keep finalizing even if lattices were ever compromised.
+   * **`ML-KEM-768` (Final FIPS 203):** Runs inside Go's native `X25519MLKEM768` TLS 1.3 handshake on Day 1, blocking *Harvest-Now-Decrypt-Later* eavesdropping on node traffic immediately.
+   * **Pure `SHA3-256` `WHIR-SHA3-v1` STARKs (`0x10`):** Powers dormant wallet seed rescue (`Ed25519-PoKoS`) and `Zeno` rollup settlement using only `FIPS 202` `SHA3-256` — zero elliptic-curve pairings (`BN254`) and zero newer algebraic hashes (`Poseidon2`).
+
+---
+
+## 2. Why This Matters for Mobile (iPhone) Proof Verification
+
+A Pillar validator can run on standard server hardware — decentralizing Zenon does **not** require forcing every validator onto a pocket board. What truly protects everyday sovereignty is **making sure an iPhone can verify the chain itself without trusting any centralized server or RPC provider**:
+
+* **Instant Balance & State Proofs (`1.2 KB`):** Every Momentum commits a canonical `SHA3-256` Sparse Merkle Tree (`smt-v1`) `StateRoot`. Your phone checks a `1.2 KB` proof directly against the header.
+* **Sub-Millisecond Consensus Checks (`FN-DSA-512`):** Compact `666 B` Quorum Certificate signatures mean a mobile wallet downloads only **`~16.4 MB/year`** of `EpochTerminalQC` checkpoints and verifies each certificate in `< 1 ms` with pure-integer arithmetic.
+* **Fast Rollup & Rescue Proofs (`~2 ms`):** Pure-`SHA3-256` `WHIR-SHA3-v1` STARK receipts (`≤ 128 KiB`) verify in a couple of milliseconds on modern Apple Silicon — zero elliptic curves, zero trusted setups.
+
+---
+
+## 3. NIST Standardization Status at a Glance
+
+| Zenon Role (`algID`) | Algorithm | NIST Standard | Status | Math Family |
+|---|---|---|---|---|
+| **Default Wallets & P2P ID** (`0x01`) | `ML-DSA-44` (Dilithium) | **FIPS 204** | **Final Standard** (Aug 2024) — Primary NIST recommendation | Lattice (Module-LWE / SIS) |
+| **Compact Tier & Consensus** (`0x02`) | `FN-DSA-512` (Falcon) | **Draft FIPS 206** | **NIST-selected / Draft** (pinned provisional; immutable `algID`) | Lattice (NTRU) |
+| **Cold Vaults & Governance** (`0x03`) | `SLH-DSA-SHAKE-128s` (SPHINCS+) | **FIPS 205** | **Final Standard** (Aug 2024) — Stateless hash backstop | Hash-based (Stateless) |
+| **Emergency Consensus** (`0x04`) | `XMSS-SHAKE_22_256` | **SP 800-208** | **Final Recommendation** (Oct 2020) | Hash-based (Stateful) |
+| **P2P TLS & `AVSS` Encryption** | `ML-KEM-768` (Kyber) | **FIPS 203** | **Final Standard** (Aug 2024) — Primary NIST KEM | Lattice (Module-LWE) |
+| **Hashing, `smt-v1` & STARKs** (`0x10`) | `SHA3-256` / `SHAKE256` | **FIPS 202** | **Final Standard** (2015) | Symmetric / Sponge |
+
+---
+
+## 4. How Zenon Compares to Other Blockchains
+
+Across the industry, major Layer-1 ecosystems are converging on the exact same core lessons — **NIST standards, accounts-first phasing, decoupled in-place key rotation, and hash-based fallbacks** — while making very different trade-offs around hardware, throughput, and dormant wallet recovery.
+
+![How Zenon's Quantum Upgrade Compares to Other Blockchains](https://0x3639.com/zenon-phase-1/img/phase1/03-pq-blockchain-comparison.svg)
+
+### Where Zenon Aligns with Peer L1s — and Where It Goes Further
+
+1. **Accounts First, Consensus Second (Same Sequence as Solana & Sui):**
+   * User funds face the immediate *long-exposure key* risk, so upgrading wallets and in-place key rotation (`Phase 1A`) ahead of the consensus overhaul (`Phase 1B`) protects holders first while keeping every upgrade independently testable.
+2. **Dual-Family Resilience (Same Core Pattern as Sui):**
+   * Pairing a fast **lattice default** (`ML-DSA`) with a **pure-hash vault option** (`SLH-DSA`) prevents a single mathematical breakthrough from compromising long-term savings — while avoiding the `7.9 KB` everyday transaction bloat of a hash-only design like Aptos `AIP-137`.
+3. **In-Place Key Rotation Without Moving Funds (Same UX as Sui & Aptos):**
+   * Through [`AuthRegistryContract (#14)`](https://0x3639.com/zenon-phase-1/docs/post-quantum/addresses-and-key-derivation), users, Pillars, and Sentinels attach a quantum-safe key directly to their existing `z1...` address without unstaking, revoking collateral, or migrating balances (unlike UTXO chains like Bitcoin where coins must be moved into new outputs).
+4. **End-to-End Quantum Closure (`Spork #14`) & Compressed Dormant Rescue:**
+   * Zenon adopts the same **`Ed25519-PoKoS`** seed-rescue insight pioneered by Solana/Anza (`~400 KB` uncompressed prototype), adding `WHIR-SHA3-v1` recursion (`41–60 KiB` analytical target, `≤ 128 KiB` cap) and binding the full `32 B` `pubKey_A` for exposed accounts.
+   * Beyond wallets, `Spork #14` explicitly closes **every remaining curve surface**: P2P transport (`X25519MLKEM768` + `ML-DSA-44`), legacy embedded-contract ECDSA paths (`BridgeContract`, `SwapContract`, `PtlcContract`), and post-CRQC genesis history forgery via a Bitcoin-anchored **`SunsetAnchorCheckpoint`**.
+
+---
+
+## Dive Deeper into the Technical Specifications
+
+* **Ready to build?** [`go-zenon-v1` Post-Quantum Validator Implementation Spec (`ZNN-IMP-PQ-V1`)](https://0x3639.com/zenon-phase-1/docs/post-quantum/go-zenon-v1-pq-implementation-spec)
+* **How wallets & Pillars rotate in place:** [0x02 PQ Addresses & `AuthRegistryContract (#14)`](https://0x3639.com/zenon-phase-1/docs/post-quantum/addresses-and-key-derivation)
+* **Exact byte sizes, Go 1.27 APIs & STARK math:** [NIST Post-Quantum Signatures & `WHIR-SHA3-v1` STARKs](https://0x3639.com/zenon-phase-1/docs/research/pq-signatures-and-pure-hash-starks)
+* **Threat model & security bounds:** [Quantum Threat Model & Peer L1 Survey](https://0x3639.com/zenon-phase-1/docs/research/quantum-threat-and-industry-survey)
+
+================================================================================
+CHAPTER 09 / 30: 0x02 PQ Addresses, AuthRegistryContract (#14), H_inc+1 Activation & Wallet KDF
 FILE: docs/post-quantum/addresses-and-key-derivation.md | URL: https://0x3639.com/zenon-phase-1/docs/post-quantum/addresses-and-key-derivation
 ================================================================================
 
@@ -502,7 +598,7 @@ Derivation:     m / 44' / 73404' / 1' / <algId>' / <accountIndex>'
 | `3'` (`0x80000003`) | `SLH-DSA-SHAKE-128s` | `SHAKE256("zenon-slhdsa128s-keygen:v1" \|\| leaf.Key[0:32], 48)` -> FIPS 205 `(SK.seed, SK.prf, PK.seed)` |
 
 ================================================================================
-CHAPTER 09 / 29: AccountBlock v2, Equi-X Predicate, pubKeyHash Caching & Rolling Pruning
+CHAPTER 10 / 30: AccountBlock v2, Equi-X Predicate, pubKeyHash Caching & Rolling Pruning
 FILE: docs/post-quantum/account-blocks-and-pk-caching.md | URL: https://0x3639.com/zenon-phase-1/docs/post-quantum/account-blocks-and-pk-caching
 ================================================================================
 
@@ -598,7 +694,7 @@ If an account rotates keys, reorgs, or crosses `H_sunset` while a block sits in 
 * **Sovereign Pi 5 Retention (`B08` + `B11`):** Witness compaction (`> 14` days) and `30`-day rolling native block retention (`<= 450 GB` on `1 TB` NVMe) run strictly behind finalized `EpochTerminalQC`s and `SunsetAnchorCheckpoint` (`B11`), while `WitnessArchive: true` Sentinels retain 100% of historical witnesses in `ManifestV1` coded segments.
 
 ================================================================================
-CHAPTER 10 / 29: Two-Lane Dynamic Plasma, Witness & Equi-X Pricing, and uint64 SporkMask
+CHAPTER 11 / 30: Two-Lane Dynamic Plasma, Witness & Equi-X Pricing, and uint64 SporkMask
 FILE: docs/post-quantum/dynamic-plasma-and-dos.md | URL: https://0x3639.com/zenon-phase-1/docs/post-quantum/dynamic-plasma-and-dos
 ================================================================================
 
@@ -694,7 +790,7 @@ Because `ExcessWitnessBytes = max(0, W - 96)` has a baseline plateau on `W in [0
    * **Damping Step:** `PriceChangeDenominator = 200` (`~200 s` exponential price response).
 
 ================================================================================
-CHAPTER 11 / 29: Day-1 Ed25519-PoKoS Zero-Knowledge Seed Rescue & Classical/Hybrid Sunset
+CHAPTER 12 / 30: Day-1 Ed25519-PoKoS Zero-Knowledge Seed Rescue & Classical/Hybrid Sunset
 FILE: docs/post-quantum/ed25519-pokos-seed-rescue.md | URL: https://0x3639.com/zenon-phase-1/docs/post-quantum/ed25519-pokos-seed-rescue
 ================================================================================
 
@@ -776,7 +872,7 @@ Auditing `go-zenon-v1/internal/vm/contracts/` identified four classical-curve em
 7. **Permanent `RescueWithPoKoS`:** Remains open forever for all `RFC 8032` `32-byte` seed holders.
 
 ================================================================================
-CHAPTER 12 / 29: go-zenon-v1 Post-Quantum Validator Implementation Spec (ZNN-IMP-PQ-V1 · Review Draft)
+CHAPTER 13 / 30: go-zenon-v1 Post-Quantum Validator Implementation Spec (ZNN-IMP-PQ-V1 · Review Draft)
 FILE: docs/post-quantum/go-zenon-v1-pq-implementation-spec.md | URL: https://0x3639.com/zenon-phase-1/docs/post-quantum/go-zenon-v1-pq-implementation-spec
 ================================================================================
 
@@ -1326,7 +1422,7 @@ Execution rules:
 ```
 
 ================================================================================
-CHAPTER 13 / 29: System Model, Quantized M=4,096 Quorums, Pipelined AVSS Coin & PQ Consensus Crypto
+CHAPTER 14 / 30: System Model, Quantized M=4,096 Quorums, Pipelined AVSS Coin & PQ Consensus Crypto
 FILE: docs/consensus/system-model-and-pq-crypto.md | URL: https://0x3639.com/zenon-phase-1/docs/consensus/system-model-and-pq-crypto
 ================================================================================
 
@@ -1419,7 +1515,7 @@ Instead of `|D_agreed|` separate `SHA3-256` Merkle trees:
    * Activating `0x04` automatically steps DAG round cadence to **`2 Hz`** (`99 × 2 × 3,058 B × 8 × 1.15 = 5.57 Mbps` base / `6.51 Mbps` w/ coin framed TX on Sovereign Pi 5, `24.2 days` uninterrupted runtime per `2^22` tree!).
 
 ================================================================================
-CHAPTER 14 / 29: Direct Validator Mesh, Sentinel D1 Sidecar, 2D AVID Economics & 25 Mbps Shaper
+CHAPTER 15 / 30: Direct Validator Mesh, Sentinel D1 Sidecar, 2D AVID Economics & 25 Mbps Shaper
 FILE: docs/consensus/sentinel-workers-and-routing.md | URL: https://0x3639.com/zenon-phase-1/docs/consensus/sentinel-workers-and-routing
 ================================================================================
 
@@ -1518,7 +1614,7 @@ message WorkerBatchProto {
 2. **Node-Wide Sliding-Window Shaper:** `internal/protocol/budget.go` enforces **`25 Mbps` TX / `100 Mbps` RX** (`<= 15 Mbps` control plane; `2–6 Mbps` protected `Class 0` recovery floor) and five-state byte credits (`B_reserved + B_certified <= W_avail`), capping Sovereign Pi 5 RSS at **`<= 6.5 GB`**.
 
 ================================================================================
-CHAPTER 15 / 29: Mahi-Mahi (Profile C-AS Default) & Steelhead (Profile B Gated) PQ Meta-DAG
+CHAPTER 16 / 30: Mahi-Mahi (Profile C-AS Default) & Steelhead (Profile B Gated) PQ Meta-DAG
 FILE: docs/consensus/uncertified-meta-dag.md | URL: https://0x3639.com/zenon-phase-1/docs/consensus/uncertified-meta-dag
 ================================================================================
 
@@ -1609,7 +1705,7 @@ message CompactDagVertexProto {
 3. **Order-Then-Execute (`F1`):** Canonical L1 state mutates strictly after DAG ordering; `1-RTT` (`10–50 ms`) off-chain finality runs over **[Regime 4 Unbounded Edge `d_channels`](https://0x3639.com/zenon-phase-1/docs/proof-first-and-btc/unbounded-edge-channels)**.
 
 ================================================================================
-CHAPTER 16 / 29: 3-Horizon Adapter, Disjoint-Commuting F1==F0, MomentumPQQC Lifecycle & H_fork Scaling
+CHAPTER 17 / 30: 3-Horizon Adapter, Disjoint-Commuting F1==F0, MomentumPQQC Lifecycle & H_fork Scaling
 FILE: docs/consensus/virtual-momentum-projection.md | URL: https://0x3639.com/zenon-phase-1/docs/consensus/virtual-momentum-projection
 ================================================================================
 
@@ -1747,7 +1843,7 @@ message MomentumProto {
 ```
 
 ================================================================================
-CHAPTER 17 / 29: Proof-First Architecture: smt-v1 StateRoot, Settlement (#13) & Pure-SHA3 WHIR STARKs
+CHAPTER 18 / 30: Proof-First Architecture: smt-v1 StateRoot, Settlement (#13) & Pure-SHA3 WHIR STARKs
 FILE: docs/proof-first-and-btc/proof-first-architecture.md | URL: https://0x3639.com/zenon-phase-1/docs/proof-first-and-btc/proof-first-architecture
 ================================================================================
 
@@ -1839,7 +1935,7 @@ Any receipt violating any cap above returns `vmerr.ErrInvalidStarkProof` in `< 5
 5. `batchOutputDigest[32]`: `SHA3-256(outboxRoot || assetFlowSummary || submitterAddress[20])`.
 
 ================================================================================
-CHAPTER 18 / 29: Zeno Multi-Domain Execution (L1_NATIVE vs DA_BATCHED), Prover Hardware & Economics
+CHAPTER 19 / 30: Zeno Multi-Domain Execution (L1_NATIVE vs DA_BATCHED), Prover Hardware & Economics
 FILE: docs/proof-first-and-btc/zeno-domains-wasm-and-zvm.md | URL: https://0x3639.com/zenon-phase-1/docs/proof-first-and-btc/zeno-domains-wasm-and-zvm
 ================================================================================
 
@@ -1908,7 +2004,7 @@ zeno-stf/ (Rust — compiled twice: native Pillar worker + RV64IM zkVM guest)
 * **Feeless L1 Submission + In-Domain Proving Credit:** L1 `Deposit` / `CallL2` blocks use feeless `QSR` Plasma; `DA_BATCHED` batches pay `znnPerMiBDaBlob` to signing Sentinel `2D AVID` custodians (`M08`) and settle per-cycle proving fees inside the domain (`30%` burned permanently, `70%` paid to `submitterAddress`).
 
 ================================================================================
-CHAPTER 19 / 29: Trust-Minimized Bitcoin L2 (d_btc): Plain-English Guide, SPV STARKs, BitVM2 & Contingent BIP-360
+CHAPTER 20 / 30: Trust-Minimized Bitcoin L2 (d_btc): Plain-English Guide, SPV STARKs, BitVM2 & Contingent BIP-360
 FILE: docs/proof-first-and-btc/trust-minimized-btc-bridge.md | URL: https://0x3639.com/zenon-phase-1/docs/proof-first-and-btc/trust-minimized-btc-bridge
 ================================================================================
 
@@ -1989,7 +2085,7 @@ The full `99-byte` payload is committed inside a Bitcoin witness commitment / `O
    * If a credible CRQC milestone triggers `LegacyCryptoSunsetSpork` (`Spork #14`) **before** Bitcoin activates `BIP-360` + `OP_CAT`, `SettlementContract (#13)` executes **`OrderedVaultRedemptionMode`**, returning custodied BTC from Taproot/`BitVM2` vaults to `zBTC` holders while **Lane A (`SHA-256` `HTLC` atomic swaps)** continues operating with 100% unconditional post-quantum safety!
 
 ================================================================================
-CHAPTER 20 / 29: Regime 4 Unbounded Edge Channels (d_channels #15): Adjudication State Machine, PQ SigLocks & HTLC Mesh
+CHAPTER 21 / 30: Regime 4 Unbounded Edge Channels (d_channels #15): Adjudication State Machine, PQ SigLocks & HTLC Mesh
 FILE: docs/proof-first-and-btc/unbounded-edge-channels.md | URL: https://0x3639.com/zenon-phase-1/docs/proof-first-and-btc/unbounded-edge-channels
 ================================================================================
 
@@ -2094,7 +2190,7 @@ message ZenonCommitStateProto {
 * **`stateHash` Signed by Both Parties:** `SHA3-256("zenon-chan-state:v2" || be_u64(ChainId) || ProtobufBytes(fields 1..8)[200])` (`32 B`), fitting **`10` full channel dispute proofs inside a single `16 KiB` L1 `AccountBlock.Data` payload**!
 
 ================================================================================
-CHAPTER 21 / 29: Unified Phase 1 Master Roadmap & Sovereign Hardware Envelope (v2)
+CHAPTER 22 / 30: Unified Phase 1 Master Roadmap & Sovereign Hardware Envelope (v2)
 FILE: docs/roadmap/master-five-stage-roadmap.md | URL: https://0x3639.com/zenon-phase-1/docs/roadmap/master-five-stage-roadmap
 ================================================================================
 
@@ -2157,7 +2253,7 @@ flowchart TD
 | **`Zeno` Executor / Prover** | `32 Cores` · `64–128 GB RAM` + `1×` RTX 4090/5090 GPU | `500 Mbps – 1 Gbps` | `2–4 TB NVMe` (domain `CompactTree` + `zeno-stf` witness staging) | **Opt-In Off-Chain Prover** (`6–18 s` batch prove target; `70%` domain fee share; `S3` bounty escape). |
 
 ================================================================================
-CHAPTER 22 / 29: 0x3639/go-zenon-v1 Master Implementation Blueprint (Go 1.27+, zenon-rs, syrius, zeno-stf)
+CHAPTER 23 / 30: 0x3639/go-zenon-v1 Master Implementation Blueprint (Go 1.27+, zenon-rs, syrius, zeno-stf)
 FILE: docs/roadmap/go-zenon-v1-master-blueprint.md | URL: https://0x3639.com/zenon-phase-1/docs/roadmap/go-zenon-v1-master-blueprint
 ================================================================================
 
@@ -2287,7 +2383,7 @@ func VerifyWHIRStarkV1(arena *[262144]byte, vkeyCommitment [32]byte, publicInput
 3. **`Zeno` (`zeno-stf` + `zeno-executor`):** Emits `41–90 KiB` (`<= 128 KiB` cap) `WHIR-SHA3-v1` STARKs (`AlgProofWHIRSha3V1 = 0x10`) directly.
 
 ================================================================================
-CHAPTER 23 / 29: 6-State Closure Taxonomy, Bend + Lean Proofs & Gates G1–G10 + ZP-Q11–Q22
+CHAPTER 24 / 30: 6-State Closure Taxonomy, Bend + Lean Proofs & Gates G1–G10 + ZP-Q11–Q22
 FILE: docs/roadmap/formal-verification-and-fuzzing.md | URL: https://0x3639.com/zenon-phase-1/docs/roadmap/formal-verification-and-fuzzing
 ================================================================================
 
@@ -2358,7 +2454,7 @@ FILE: docs/roadmap/formal-verification-and-fuzzing.md | URL: https://0x3639.com/
 4. **Suite 15 (`pq_auth_plasma_and_sunset`):** `h_inc_sunset_and_key_immutability` (`DEEZ-B02, B03`), `per_suite_witness_plasma_monotonicity` (`W_2 > W_1 >= 96` for fixed `(algID, hasProofWitness)`, `DEEZ-M07`), `two_lane_plasma_includability`, and `channel_htlc_conservation`.
 
 ================================================================================
-CHAPTER 24 / 29: Master Audit Index: 78 Tracked Findings Across Round 1 & Round 2
+CHAPTER 25 / 30: Master Audit Index: 78 Tracked Findings Across Round 1 & Round 2
 FILE: docs/roadmap/audit-disposition-ledgers.md | URL: https://0x3639.com/zenon-phase-1/docs/roadmap/audit-disposition-ledgers
 ================================================================================
 
@@ -2385,7 +2481,7 @@ FILE: docs/roadmap/audit-disposition-ledgers.md | URL: https://0x3639.com/zenon-
 👉 **Inspect the complete side-by-side evolution in [06 · Iterative Hostile Reviews](https://0x3639.com/zenon-phase-1/docs/reviews/iteration-changelog).**
 
 ================================================================================
-CHAPTER 25 / 29: LLM Hostile Review Protocol & Master Sourced Bibliography ([R1]–[R56], [E1]–[E5])
+CHAPTER 26 / 30: LLM Hostile Review Protocol & Master Sourced Bibliography ([R1]–[R56], [E1]–[E5])
 FILE: docs/roadmap/llm-hostile-review-and-references.md | URL: https://0x3639.com/zenon-phase-1/docs/roadmap/llm-hostile-review-and-references
 ================================================================================
 
@@ -2457,7 +2553,7 @@ and minimal specification fixes.
 * **`[R43]`–`[R55]`** **NIST** *FIPS 203, FIPS 204, FIPS 205, Draft FIPS 206, SP 800-208*; **RFC 8032**; **Arnon et al.** *WHIR* (`ePrint 2024/1586`); **Plonky3**; **Chalkias et al. / Anza** *`Ed25519-PoKoS`* (`ePrint 2025/1368`); **Das, Xiang, Ren** *`HashRand`*; **Cachin & Tessaro** *Asynchronous `RBC` & `AVSS`*.
 
 ================================================================================
-CHAPTER 26 / 29: Iterative Hostile Reviews & Specification Changelog (v0 → v3)
+CHAPTER 27 / 30: Iterative Hostile Reviews & Specification Changelog (v0 → v3)
 FILE: docs/reviews/iteration-changelog.md | URL: https://0x3639.com/zenon-phase-1/docs/reviews/iteration-changelog
 ================================================================================
 
@@ -2521,7 +2617,7 @@ flowchart LR
 3. **[Round 3 Independent Verification & Response (`ZDC-QS-DEEZ-HR-001` `26/26` Disposition)](https://0x3639.com/zenon-phase-1/docs/reviews/round-3-deez-pq-hr-001-maintainer-response)** · **[Verbatim `ZDC-QS-DEEZ-HR-001` v0.1](https://0x3639.com/zenon-phase-1/docs/reviews/archive-zdc-qs-deez-hr-001-verbatim)**
 
 ================================================================================
-CHAPTER 27 / 29: Round 1 Hostile Review Record: MM4-HR-001 (31 IDs), ZDC-MM-ER-01 & Cross-Stack PQ-01–10
+CHAPTER 28 / 30: Round 1 Hostile Review Record: MM4-HR-001 (31 IDs), ZDC-MM-ER-01 & Cross-Stack PQ-01–10
 FILE: docs/reviews/round-1-mm4-hr-001.md | URL: https://0x3639.com/zenon-phase-1/docs/reviews/round-1-mm4-hr-001
 ================================================================================
 
@@ -2584,7 +2680,7 @@ FILE: docs/reviews/round-1-mm4-hr-001.md | URL: https://0x3639.com/zenon-phase-1
 | **`M01–M02, HR-01..12`** | Stream IDs, clock quarantine, and 3-horizon adapter laws. | `/znn/dag/{vertex,map,qc,avss,batch}/v2`, `FutureTimestampQuarantine`, and witness-excluded `unit_semantic_digest`. | `SPEC-RESOLVED` |
 
 ================================================================================
-CHAPTER 28 / 29: Round 2 Maintainer Response: ZDC-ZP1-HR-001 Complete 37/37 Disposition Ledger (v1 → v2)
+CHAPTER 29 / 30: Round 2 Maintainer Response: ZDC-ZP1-HR-001 Complete 37/37 Disposition Ledger (v1 → v2)
 FILE: docs/reviews/round-2-zp1-hr-001-maintainer-response.md | URL: https://0x3639.com/zenon-phase-1/docs/reviews/round-2-zp1-hr-001-maintainer-response
 ================================================================================
 
@@ -2717,7 +2813,7 @@ print("ALL ZNN-SPEC-PHASE1-v2 INVARIANTS VERIFIED OK!")
 ```
 
 ================================================================================
-CHAPTER 29 / 29: Round 3 Independent Verification & Response: ZDC-QS-DEEZ-HR-001 (26/26 Findings + Source Audit)
+CHAPTER 30 / 30: Round 3 Independent Verification & Response: ZDC-QS-DEEZ-HR-001 (26/26 Findings + Source Audit)
 FILE: docs/reviews/round-3-deez-pq-hr-001-maintainer-response.md | URL: https://0x3639.com/zenon-phase-1/docs/reviews/round-3-deez-pq-hr-001-maintainer-response
 ================================================================================
 

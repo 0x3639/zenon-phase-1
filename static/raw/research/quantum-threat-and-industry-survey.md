@@ -47,6 +47,10 @@ Preimage search, collision search, `152-bit` truncated address hashes, `PoKoS` s
 
 ## 3. Peer L1 Survey (2025–2026)
 
+> **Plain-English Visual Guide:** For a human-friendly breakdown of why Zenon selected each NIST standard and how it stacks up against Algorand, QRL/Zond, Sui, Aptos, Solana, Ethereum, and Bitcoin, see **[Quantum Algos & L1 Comparison (Visual)](/docs/post-quantum/quantum-algorithms-and-industry-comparison)**.
+
+![How Zenon's Quantum Upgrade Compares to Other Blockchains](/img/phase1/03-pq-blockchain-comparison.svg)
+
 | Ecosystem | Live Primitives vs. Announced / Contingent Roadmaps | Normative Lesson for `Zenon Phase 1 (v3)` |
 |---|---|---|
 | **Bitcoin (`BIP-360 P2MR`, `OP_CAT`)** | *Contingent unactivated BIPs `[E4]`*; `BitVM2` `[E3]` uses `P2TR` + `BN254` today. | Classify `FROST` & `BitVM2` as **pre-CRQC transitional vaults**; keep `BIP-360`/`OP_CAT` covenants contingent (`H11`). |

@@ -60,6 +60,7 @@ const CARDS: DocCard[] = [
 
 export default function Home(): ReactNode {
   const roadmapImgUrl = useBaseUrl('/img/phase1/01-home-roadmap-for-humans.svg');
+  const pqCompareImgUrl = useBaseUrl('/img/phase1/03-pq-blockchain-comparison.svg');
 
   return (
     <Layout
@@ -236,6 +237,27 @@ export default function Home(): ReactNode {
             <ZoomableImage
               src={roadmapImgUrl}
               alt="Six-step visual roadmap from Phase 0 Alphanet today to Zenon Phase 1, starting with upgrading go-zenon to go-zenon-v1 for 10x speed, Dynamic Plasma, and libp2p"
+            />
+          </div>
+        </section>
+
+        {/* Visual Post-Quantum Blockchain Comparison Graphic */}
+        <section className={styles.matrixCard}>
+          <div className={styles.cardHd}>
+            <span>
+              How Zenon&apos;s NIST Quantum Upgrade Compares to Other Blockchains
+            </span>
+            <Link
+              className={styles.cardTag}
+              to="/docs/post-quantum/quantum-algorithms-and-industry-comparison"
+              style={{textDecoration: 'none'}}>
+              PLAIN-ENGLISH NIST GUIDE →
+            </Link>
+          </div>
+          <div style={{padding: '16px', background: 'var(--znn-bg)'}}>
+            <ZoomableImage
+              src={pqCompareImgUrl}
+              alt="Plain-English scorecard comparing Zenon Phase 1's NIST post-quantum upgrade against Algorand, QRL/Zond, Sui, Aptos, Solana, Ethereum, and Bitcoin"
             />
           </div>
         </section>

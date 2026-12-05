@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 764" role="img" aria-labelledby="cmp-title cmp-desc">
+  <title id="cmp-title">How Zenon's Quantum Upgrade Compares to Other Blockchains</title>
+  <desc id="cmp-desc">Visual scorecard comparing Zenon Phase 1 against Algorand, QRL and Project Zond, Sui, Aptos AIP-137, Solana, Ethereum, and Bitcoin BIP-360 across deployment status, wallet signatures, hash-based fallback, keeping existing addresses, dormant wallet rescue, and consensus plus hardware footprint.</desc>
+  <defs>
+    <linearGradient id="cmpBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e13"/>
+      <stop offset="100%" stop-color="#101722"/>
+    </linearGradient>
+    <linearGradient id="cmpBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6ef3a5"/>
+      <stop offset="50%" stop-color="#4dd4ff"/>
+      <stop offset="100%" stop-color="#ff6ec7"/>
+    </linearGradient>
+    <linearGradient id="znnRowGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f261e"/>
+      <stop offset="100%" stop-color="#10202b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect width="1200" height="764" rx="14" fill="url(#cmpBg)" stroke="#1f2d3d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="42" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="21" font-weight="700">How Zenon's Quantum Upgrade Compares to Other Blockchains</text>
+  <text x="32" y="65" fill="#93a6bc" font-family="Space Grotesk, system-ui, sans-serif" font-size="13.5">A plain-English scorecard across 8 major networks — clearly separating live mainnet features from active testnets and roadmaps.</text>
+  <line x1="32" y1="81" x2="1168" y2="81" stroke="url(#cmpBar)" stroke-width="2" stroke-opacity="0.85"/>
+
+  <!-- Table Header Bar -->
+  <rect x="32" y="96" width="1136" height="36" rx="8" fill="#131c28" stroke="#243447"/>
+  <text x="48" y="119" fill="#93a6bc" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">NETWORK</text>
+  <text x="218" y="119" fill="#93a6bc" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">STATUS</text>
+  <text x="364" y="119" fill="#93a6bc" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">WALLET CRYPTO</text>
+  <text x="580" y="119" fill="#93a6bc" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">HASH BACKUP?</text>
+  <text x="712" y="119" fill="#93a6bc" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">KEEP ADDRESS?</text>
+  <text x="848" y="119" fill="#93a6bc" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">DORMANT RESCUE</text>
+  <text x="992" y="119" fill="#93a6bc" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">CONSENSUS &amp; EXTRAS</text>
+
+  <!-- ==================== ROW 0: ZENON PHASE 1 (HIGHLIGHTED) ==================== -->
+  <rect x="32" y="140" width="1136" height="68" rx="10" fill="url(#znnRowGlow)" stroke="#6ef3a5" stroke-width="1.8"/>
+  <text x="48" y="168" fill="#6ef3a5" font-family="Space Grotesk, system-ui, sans-serif" font-size="15.5" font-weight="700">Zenon Phase 1</text>
+  <text x="48" y="188" fill="#a8e8c5" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">Proposed (ZNN-SPEC v3)</text>
+
+  <rect x="218" y="161" width="114" height="24" rx="12" fill="#133629" stroke="#6ef3a5"/>
+  <text x="275" y="177" text-anchor="middle" fill="#6ef3a5" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="700">SPEC READY</text>
+
+  <text x="364" y="169" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="13" font-weight="700">ML-DSA-44 + FN-DSA-512</text>
+  <text x="364" y="189" fill="#8fdab2" font-family="JetBrains Mono, monospace" font-size="10.2">FIPS 204 (Go 1.27) + Draft 206</text>
+
+  <rect x="580" y="160" width="108" height="26" rx="6" fill="#133326" stroke="#398a62"/>
+  <text x="634" y="177" text-anchor="middle" fill="#6ef3a5" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5" font-weight="700">✓ SLH-DSA</text>
+
+  <rect x="712" y="160" width="116" height="26" rx="6" fill="#133326" stroke="#398a62"/>
+  <text x="770" y="177" text-anchor="middle" fill="#6ef3a5" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5" font-weight="700">✓ In-Place</text>
+
+  <rect x="848" y="160" width="124" height="26" rx="6" fill="#133326" stroke="#398a62"/>
+  <text x="910" y="177" text-anchor="middle" fill="#6ef3a5" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5" font-weight="700">✓ Hash PoKoS</text>
+
+  <text x="992" y="169" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.2" font-weight="600">FN-DSA + XMSS fallback</text>
+  <text x="992" y="189" fill="#8fdab2" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">iPhone proof verify · PQ TLS</text>
+
+  <!-- ==================== ROW 1: ALGORAND ==================== -->
+  <rect x="32" y="216" width="1136" height="58" rx="9" fill="#121a24" stroke="#223042"/>
+  <text x="48" y="242" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="700">Algorand</text>
+  <text x="48" y="260" fill="#8ea1b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11">First L1 w/ live Falcon</text>
+
+  <rect x="218" y="233" width="114" height="24" rx="12" fill="#113029" stroke="#45d999"/>
+  <text x="275" y="249" text-anchor="middle" fill="#6ef3a5" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">LIVE MAINNET</text>
+
+  <text x="364" y="242" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.8" font-weight="600">Falcon-1024</text>
+  <text x="364" y="260" fill="#8ea1b8" font-family="JetBrains Mono, monospace" font-size="10">Draft FIPS 206 · Pera Wallet</text>
+
+  <rect x="580" y="232" width="108" height="26" rx="6" fill="#26161b" stroke="#6b3240"/>
+  <text x="634" y="249" text-anchor="middle" fill="#ff8f9e" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2" font-weight="600">✕ None</text>
+
+  <rect x="712" y="232" width="116" height="26" rx="6" fill="#262015" stroke="#755a2b"/>
+  <text x="770" y="249" text-anchor="middle" fill="#ffd07b" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2" font-weight="600">◐ Rekey / New</text>
+
+  <rect x="848" y="232" width="124" height="26" rx="6" fill="#26161b" stroke="#6b3240"/>
+  <text x="910" y="249" text-anchor="middle" fill="#ff8f9e" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2" font-weight="600">✕ Pre-CRQC Only</text>
+
+  <text x="992" y="242" fill="#d5e2f0" font-family="Space Grotesk, system-ui, sans-serif" font-size="12">Falcon State Proofs live</text>
+  <text x="992" y="260" fill="#8ea1b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11">Battle-tested NTT verify</text>
+
+  <!-- ==================== ROW 2: QRL / PROJECT ZOND ==================== -->
+  <rect x="32" y="280" width="1136" height="58" rx="9" fill="#0f161f" stroke="#1e2b3b"/>
+  <text x="48" y="306" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="700">QRL / Zond 2.0</text>
+  <text x="48" y="324" fill="#8ea1b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11">PQ-native since 2018</text>
+
+  <rect x="218" y="297" width="114" height="24" rx="12" fill="#113029" stroke="#45d999"/>
+  <text x="275" y="313" text-anchor="middle" fill="#6ef3a5" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">LIVE + V2 TEST</text>
+
+  <text x="364" y="306" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.8" font-weight="600">XMSS (v1) → ML-DSA-87 (v2)</text>
+  <text x="364" y="324" fill="#8ea1b8" font-family="JetBrains Mono, monospace" font-size="10">SP 800-208 / FIPS 204 Cat. 5</text>
+
+  <rect x="580" y="296" width="108" height="26" rx="6" fill="#133326" stroke="#398a62"/>
+  <text x="634" y="313" text-anchor="middle" fill="#6ef3a5" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2" font-weight="700">✓ Native XMSS</text>
+
+  <rect x="712" y="296" width="116" height="26" rx="6" fill="#262015" stroke="#755a2b"/>
+  <text x="770" y="313" text-anchor="middle" fill="#ffd07b" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2" font-weight="600">◐ v1 → v2 Move</text>
+
+  <rect x="848" y="296" width="124" height="26" rx="6" fill="#182330" stroke="#3a4f69"/>
+  <text x="910" y="313" text-anchor="middle" fill="#a8bed6" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2" font-weight="600">N/A (PQ Genesis)</text>
+
+  <text x="992" y="306" fill="#d5e2f0" font-family="Space Grotesk, system-ui, sans-serif" font-size="12">PoS w/ ML-DSA-87 (EVM)</text>
+  <text x="992" y="324" fill="#8ea1b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11">Larger ~4.6 KB sigs</text>
+
+  <!-- ==================== ROW 3: SUI ==================== -->
+  <rect x="32" y="344" width="1136" height="58" rx="9" fill="#121a24" stroke="#223042"/>
+  <text x="48" y="370" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="700">Sui</text>
+  <text x="48" y="388" fill="#8ea1b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11">Closest dual-tier peer</text>
+
+  <rect x="218" y="361" width="114" height="24" rx="12" fill="#142b3d" stroke="#4dd4ff"/>
+  <text x="275" y="377" text-anchor="middle" fill="#4dd4ff" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">TESTNET</text>
+
+  <text x="364" y="370" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.8" font-weight="600">ML-DSA-65</text>
+  <text x="364" y="388" fill="#8ea1b8" font-family="JetBrains Mono, monospace" font-size="10">FIPS 204 · Mainnet Q1 2027</text>
+
+  <rect x="580" y="360" width="108" height="26" rx="6" fill="#133326" stroke="#398a62"/>
+  <text x="634" y="377" text-anchor="middle" fill="#6ef3a5" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2" font-weight="700">✓ SLH-DSA</text>
+
+  <rect x="712" y="360" width="116" height="26" rx="6" fill="#133326" stroke="#398a62"/>
+  <text x="770" y="377" text-anchor="middle" fill="#6ef3a5" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2" font-weight="700">✓ Aliases</text>
+
+  <rect x="848" y="360" width="124" height="26" rx="6" fill="#262015" stroke="#755a2b"/>
+  <text x="910" y="377" text-anchor="middle" fill="#ffd07b" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2" font-weight="600">◐ Researching</text>
+
+  <text x="992" y="370" fill="#d5e2f0" font-family="Space Grotesk, system-ui, sans-serif" font-size="12">Accounts first; DAG later</text>
+  <text x="992" y="388" fill="#8ea1b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11">Datacenter validator spec</text>
+
+  <!-- ==================== ROW 4: APTOS (AIP-137) ==================== -->
+  <rect x="32" y="408" width="1136" height="58" rx="9" fill="#0f161f" stroke="#1e2b3b"/>
+  <text x="48" y="434" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="700">Aptos (AIP-137)</text>
+  <text x="48" y="452" fill="#8ea1b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11">Hash-only opt-in keys</text>
+
+  <rect x="218" y="425" width="114" height="24" rx="12" fill="#142b3d" stroke="#4dd4ff"/>
+  <text x="275" y="441" text-anchor="middle" fill="#4dd4ff" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">DEVNET</text>
+
+  <text x="364" y="434" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.8" font-weight="600">SLH-DSA-128s + MultiKey</text>
+  <text x="364" y="452" fill="#8ea1b8" font-family="JetBrains Mono, monospace" font-size="10">FIPS 205 · 7.9 KB per tx</text>
+
+  <rect x="580" y="424" width="108" height="26" rx="6" fill="#133326" stroke="#398a62"/>
+  <text x="634" y="441" text-anchor="middle" fill="#6ef3a5" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2" font-weight="700">✓ Hash-Only</text>
+
+  <rect x="712" y="424" width="116" height="26" rx="6" fill="#133326" stroke="#398a62"/>
+  <text x="770" y="441" text-anchor="middle" fill="#6ef3a5" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2" font-weight="700">✓ Auth Key</text>
+
+  <rect x="848" y="424" width="124" height="26" rx="6" fill="#26161b" stroke="#6b3240"/>
+  <text x="910" y="441" text-anchor="middle" fill="#ff8f9e" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2" font-weight="600">✕ Pre-CRQC Only</text>
+
+  <text x="992" y="434" fill="#d5e2f0" font-family="Space Grotesk, system-ui, sans-serif" font-size="12">Accounts only in AIP-137</text>
+  <text x="992" y="452" fill="#8ea1b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11">Trades speed for zero lattice</text>
+
+  <!-- ==================== ROW 5: SOLANA ==================== -->
+  <rect x="32" y="472" width="1136" height="58" rx="9" fill="#121a24" stroke="#223042"/>
+  <text x="48" y="498" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="700">Solana</text>
+  <text x="48" y="516" fill="#8ea1b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11">2-phase asset → consensus</text>
+
+  <rect x="218" y="489" width="114" height="24" rx="12" fill="#142b3d" stroke="#4dd4ff"/>
+  <text x="275" y="505" text-anchor="middle" fill="#4dd4ff" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">TEST CLUSTER</text>
+
+  <text x="364" y="498" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.8" font-weight="600">ML-DSA / Pre-Reg Keys</text>
+  <text x="364" y="516" fill="#8ea1b8" font-family="JetBrains Mono, monospace" font-size="10">Tx v1 · Phase 1 target 2027</text>
+
+  <rect x="580" y="488" width="108" height="26" rx="6" fill="#262015" stroke="#755a2b"/>
+  <text x="634" y="505" text-anchor="middle" fill="#ffd07b" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2" font-weight="600">◐ Vaults / R&amp;D</text>
+
+  <rect x="712" y="488" width="116" height="26" rx="6" fill="#133326" stroke="#398a62"/>
+  <text x="770" y="505" text-anchor="middle" fill="#6ef3a5" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2" font-weight="700">✓ Pre-Register</text>
+
+  <rect x="848" y="488" width="124" height="26" rx="6" fill="#262015" stroke="#755a2b"/>
+  <text x="910" y="505" text-anchor="middle" fill="#ffd07b" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2" font-weight="600">◐ ~400 KB Proto</text>
+
+  <text x="992" y="498" fill="#d5e2f0" font-family="Space Grotesk, system-ui, sans-serif" font-size="12">Quantumglow (Late 2027)</text>
+  <text x="992" y="516" fill="#8ea1b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11">High-end datacenter nodes</text>
+
+  <!-- ==================== ROW 6: ETHEREUM ==================== -->
+  <rect x="32" y="536" width="1136" height="58" rx="9" fill="#0f161f" stroke="#1e2b3b"/>
+  <text x="48" y="562" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="700">Ethereum</text>
+  <text x="48" y="580" fill="#8ea1b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11">L1 ~2029 · L2s earlier</text>
+
+  <rect x="218" y="553" width="114" height="24" rx="12" fill="#272013" stroke="#ffb86c"/>
+  <text x="275" y="569" text-anchor="middle" fill="#ffb86c" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">RESEARCH</text>
+
+  <text x="364" y="562" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.8" font-weight="600">Account Abstraction (AA)</text>
+  <text x="364" y="580" fill="#8ea1b8" font-family="JetBrains Mono, monospace" font-size="10">Evaluating ML-DSA / Falcon</text>
+
+  <rect x="580" y="552" width="108" height="26" rx="6" fill="#262015" stroke="#755a2b"/>
+  <text x="634" y="569" text-anchor="middle" fill="#ffd07b" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2" font-weight="600">◐ AA / STARK</text>
+
+  <rect x="712" y="552" width="116" height="26" rx="6" fill="#262015" stroke="#755a2b"/>
+  <text x="770" y="569" text-anchor="middle" fill="#ffd07b" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2" font-weight="600">◐ Smart Accts</text>
+
+  <rect x="848" y="552" width="124" height="26" rx="6" fill="#262015" stroke="#755a2b"/>
+  <text x="910" y="569" text-anchor="middle" fill="#ffd07b" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2" font-weight="600">◐ ZK Concepts</text>
+
+  <text x="992" y="562" fill="#d5e2f0" font-family="Space Grotesk, system-ui, sans-serif" font-size="12">leanXMSS (replaces BLS)</text>
+  <text x="992" y="580" fill="#8ea1b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11">Heavy focus on aggregation</text>
+
+  <!-- ==================== ROW 7: BITCOIN (BIP-360) ==================== -->
+  <rect x="32" y="600" width="1136" height="58" rx="9" fill="#121a24" stroke="#223042"/>
+  <text x="48" y="626" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="700">Bitcoin (BIP-360)</text>
+  <text x="48" y="644" fill="#8ea1b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11">Conservative soft-fork path</text>
+
+  <rect x="218" y="617" width="114" height="24" rx="12" fill="#272013" stroke="#ffb86c"/>
+  <text x="275" y="633" text-anchor="middle" fill="#ffb86c" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">DRAFT BIP</text>
+
+  <text x="364" y="626" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.8" font-weight="600">Step 1: P2MR (No PQ Sig Yet)</text>
+  <text x="364" y="644" fill="#8ea1b8" font-family="JetBrains Mono, monospace" font-size="10">Debating ML-DSA / SLH-DSA</text>
+
+  <rect x="580" y="616" width="108" height="26" rx="6" fill="#262015" stroke="#755a2b"/>
+  <text x="634" y="633" text-anchor="middle" fill="#ffd07b" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2" font-weight="600">◐ Debated</text>
+
+  <rect x="712" y="616" width="116" height="26" rx="6" fill="#26161b" stroke="#6b3240"/>
+  <text x="770" y="633" text-anchor="middle" fill="#ff8f9e" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2" font-weight="600">✕ Move UTXOs</text>
+
+  <rect x="848" y="616" width="124" height="26" rx="6" fill="#262015" stroke="#755a2b"/>
+  <text x="910" y="633" text-anchor="middle" fill="#ffd07b" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2" font-weight="600">◐ Debated</text>
+
+  <text x="992" y="626" fill="#d5e2f0" font-family="Space Grotesk, system-ui, sans-serif" font-size="12">SHA-256d PoW already PQ</text>
+  <text x="992" y="644" fill="#8ea1b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11">Hides exposed Taproot keys</text>
+
+  <!-- ==================== FOOTER LEGEND BAR ==================== -->
+  <rect x="32" y="676" width="1136" height="64" rx="10" fill="#0d141d" stroke="#223245"/>
+  <rect x="48" y="695" width="16" height="16" rx="4" fill="#133326" stroke="#398a62"/>
+  <text x="56" y="707" text-anchor="middle" fill="#6ef3a5" font-family="Space Grotesk, system-ui, sans-serif" font-size="10.5" font-weight="700">✓</text>
+  <text x="72" y="708" fill="#c8d9ec" font-family="Space Grotesk, system-ui, sans-serif" font-size="12">Included in design / live</text>
+
+  <rect x="234" y="695" width="16" height="16" rx="4" fill="#262015" stroke="#755a2b"/>
+  <text x="242" y="707" text-anchor="middle" fill="#ffd07b" font-family="Space Grotesk, system-ui, sans-serif" font-size="10.5" font-weight="700">◐</text>
+  <text x="258" y="708" fill="#c8d9ec" font-family="Space Grotesk, system-ui, sans-serif" font-size="12">Partial / early prototype / debated</text>
+
+  <rect x="476" y="695" width="16" height="16" rx="4" fill="#26161b" stroke="#6b3240"/>
+  <text x="484" y="707" text-anchor="middle" fill="#ff8f9e" font-family="Space Grotesk, system-ui, sans-serif" font-size="10.5" font-weight="700">✕</text>
+  <text x="500" y="708" fill="#c8d9ec" font-family="Space Grotesk, system-ui, sans-serif" font-size="12">Not supported / requires moving funds</text>
+
+  <text x="1152" y="704" text-anchor="end" fill="#8ea1b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">Click image to zoom · Status reflects public</text>
+  <text x="1152" y="722" text-anchor="end" fill="#8ea1b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">mainnet, testnet &amp; roadmap docs (late 2026).</text>
+</svg>

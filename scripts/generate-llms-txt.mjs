@@ -64,6 +64,13 @@ const ORDERED_DOCS = [
       'Reconciled capacity bounds from Sovereign Pi 5 L1 (67–264 PQ blocks/s + 2 STARKs/s, <= 450 GB NVMe) through DA_BATCHED Zeno rollups, 2D AVID, and Unbounded Edge d_channels.',
   },
   {
+    relPath: 'post-quantum/quantum-algorithms-and-industry-comparison.md',
+    slug: 'docs/post-quantum/quantum-algorithms-and-industry-comparison',
+    title: 'How Zenon Picked Its Quantum Algorithms & How It Compares to Other Blockchains',
+    summary:
+      'Plain-English visual guide explaining Zenon Phase 1 NIST post-quantum algorithm selection (ML-DSA-44, FN-DSA-512, SLH-DSA-128s, XMSS, ML-KEM-768), iPhone proof verification, and side-by-side comparison with Algorand, QRL/Zond, Sui, Aptos, Solana, Ethereum, and Bitcoin.',
+  },
+  {
     relPath: 'post-quantum/addresses-and-key-derivation.md',
     slug: 'docs/post-quantum/addresses-and-key-derivation',
     title: '0x02 PQ Addresses, AuthRegistryContract (#14), H_inc+1 Activation & Wallet KDF',
