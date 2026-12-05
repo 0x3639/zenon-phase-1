@@ -92,6 +92,13 @@ const ORDERED_DOCS = [
       'Pure-SHA3 WHIR-SHA3-v1 PoKoS seed rescue from Phase 1A Day 1, explicit Height==0 vs Height>=1 security boundary, and Phase 1E sunset of both 0x00 and 0x81.',
   },
   {
+    relPath: 'post-quantum/go-zenon-v1-pq-implementation-spec.md',
+    slug: 'docs/post-quantum/go-zenon-v1-pq-implementation-spec',
+    title: 'go-zenon-v1 Post-Quantum Validator Implementation Spec (ZNN-IMP-PQ-V1 · Review Draft)',
+    summary:
+      'LLM-executable, file-anchored Go 1.27+ implementation spec (PR-PQ-01..PR-PQ-08) for upgrading 0x3639/go-zenon-v1@1c6e3d8 to NIST PQ accounts, AuthRegistry (#14), smt-v1 StateRoot, WitnessPlasma, PQ DPoS seals, /znn/tls-pq/1.0.0, and Phase 1E sunset.',
+  },
+  {
     relPath: 'consensus/system-model-and-pq-crypto.md',
     slug: 'docs/consensus/system-model-and-pq-crypto',
     title: 'System Model, Quantized M=4,096 Quorums, Pipelined AVSS Coin & PQ Consensus Crypto',

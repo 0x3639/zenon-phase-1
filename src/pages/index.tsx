@@ -2,6 +2,7 @@ import type {ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Layout from '@theme/Layout';
+import ZoomableImage from '@site/src/components/ZoomableImage';
 import styles from './index.module.css';
 
 interface DocCard {
@@ -106,6 +107,11 @@ export default function Home(): ReactNode {
                   className={styles.btnSecondary}
                   to="/docs/roadmap/master-five-stage-roadmap">
                   Step-by-Step Upgrade Plan
+                </Link>
+                <Link
+                  className={styles.btnSecondary}
+                  to="/docs/post-quantum/go-zenon-v1-pq-implementation-spec">
+                  go-zenon-v1 PQ Impl Spec (Review)
                 </Link>
                 <Link
                   className={styles.btnSecondary}
@@ -227,15 +233,9 @@ export default function Home(): ReactNode {
             <span className={styles.cardTag}>PLAIN-ENGLISH ROADMAP</span>
           </div>
           <div style={{padding: '16px', background: 'var(--znn-bg)'}}>
-            <img
+            <ZoomableImage
               src={roadmapImgUrl}
               alt="Six-step visual roadmap from Phase 0 Alphanet today to Zenon Phase 1, starting with upgrading go-zenon to go-zenon-v1 for 10x speed, Dynamic Plasma, and libp2p"
-              style={{
-                width: '100%',
-                height: 'auto',
-                display: 'block',
-                borderRadius: '10px',
-              }}
             />
           </div>
         </section>

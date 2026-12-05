@@ -128,6 +128,7 @@ const config: Config = {
             {label: 'NIST PQ Signatures & Pure-SHA3 STARKs', to: '/docs/research/pq-signatures-and-pure-hash-starks'},
             {label: '0x02 Addresses & AuthRegistry (#14)', to: '/docs/post-quantum/addresses-and-key-derivation'},
             {label: 'Day-1 Ed25519-PoKoS Seed Rescue', to: '/docs/post-quantum/ed25519-pokos-seed-rescue'},
+            {label: 'go-zenon-v1 PQ Impl Spec (Draft)', to: '/docs/post-quantum/go-zenon-v1-pq-implementation-spec'},
           ],
         },
         {

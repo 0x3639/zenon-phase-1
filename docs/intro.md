@@ -11,7 +11,7 @@ sidebar_position: 1
 >
 > **Iterative Hostile Review Tracking (`104` Findings Across Rounds 1–3, `v0 → v3`):** See **[Master Iteration History & Changelog](/docs/reviews/iteration-changelog)**, **[Round-2 `ZDC-ZP1-HR-001` (`37/37`)](/docs/reviews/round-2-zp1-hr-001-maintainer-response)**, and **[Round-3 `ZDC-QS-DEEZ-HR-001` (`26/26` + Source Verification)](/docs/reviews/round-3-deez-pq-hr-001-maintainer-response)**.
 >
-> **Single-File LLM Ingestion:** [`/llms-full.txt`](pathname:///llms-full.txt) (complete normative `v3` corpus) · [`/llms.txt`](pathname:///llms.txt) (structured index + raw `.md` endpoints).
+> **Single-File LLM Ingestion:** [`/llms-full.txt`](pathname:///llms-full.txt) (complete normative `v3` corpus) · [`/llms.txt`](pathname:///llms.txt) (structured index + raw `.md` endpoints) · **[`go-zenon-v1` PQ Validator Implementation Spec (`ZNN-IMP-PQ-V1` · Review Draft)](/docs/post-quantum/go-zenon-v1-pq-implementation-spec)**.
 
 ---
 

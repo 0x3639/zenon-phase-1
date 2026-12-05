@@ -25,6 +25,7 @@ const sidebars: SidebarsConfig = {
         'post-quantum/account-blocks-and-pk-caching',
         'post-quantum/dynamic-plasma-and-dos',
         'post-quantum/ed25519-pokos-seed-rescue',
+        'post-quantum/go-zenon-v1-pq-implementation-spec',
       ],
     },
     {

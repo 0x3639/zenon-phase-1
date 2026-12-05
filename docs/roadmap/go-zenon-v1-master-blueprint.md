@@ -8,6 +8,8 @@ sidebar_position: 2
 # `0x3639/go-zenon-v1` Master Implementation Blueprint (`Go 1.27+` Verified, `ZNN-SPEC-PHASE1-v3`)
 
 > **60-Second TL;DR (`ZNN-SPEC-PHASE1-v3`):** Maps the entire **Zenon Phase 1 `v3`** architecture onto [`0x3639/go-zenon-v1`](https://github.com/0x3639/go-zenon-v1)'s strictly acyclic `L0–L9` package graph (`CGO_ENABLED=0`), using **live-compiled `Go 1.27.4` `crypto/mldsa` API signatures (`mldsa.NewPublicKey(mldsa.MLDSA44(), rawPub)`, `mldsa.Verify`, `sk.SignDeterministic`) + mandatory startup `GOFIPS140 != v1.0.0` KAT verification (`B01` fix)**, pinned `draft-FIPS-206` (`fn-dsa v0.3` `[E2]`) integer-NTT verification, `SunsetAnchorCheckpoint` bootstrap (`B11`), `0x1f → uint64` `SporkMask` (`M07`), `SettlementContract (#13)`, `AuthRegistryContract (#14)`, and `ChannelContract (#15)`.
+>
+> **Ready to Implement Post-Quantum on `go-zenon-v1`?** See the step-by-step, PR-ordered LLM engineering blueprint: **[`go-zenon-v1` Post-Quantum Validator Implementation Spec (`ZNN-IMP-PQ-V1` · Review Draft)](/docs/post-quantum/go-zenon-v1-pq-implementation-spec)**.
 
 ---
 
