@@ -21,6 +21,7 @@ const sidebars: SidebarsConfig = {
       label: '02 · Post-Quantum Accounts & Plasma',
       collapsed: false,
       items: [
+        'post-quantum/plain-english-overview',
         'post-quantum/quantum-algorithms-and-industry-comparison',
         'post-quantum/addresses-and-key-derivation',
         'post-quantum/account-blocks-and-pk-caching',

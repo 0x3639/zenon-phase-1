@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 664" role="img" aria-labelledby="sz-title sz-desc">
+  <title id="sz-title">Why Post-Quantum Is Hard: Comparing Lock Sizes, Key Caching &amp; Feeless Plasma Cost</title>
+  <desc id="sz-desc">True-to-scale horizontal grouped bar chart comparing first-transaction and repeat-transaction witness byte sizes across Ed25519 (98 to 65 bytes), Zenon FN-DSA-512 (1,565 to 667 bytes, 57% savings), Zenon ML-DSA-44 (3,734 to 2,421 bytes, 35% savings), Sui ML-DSA-65 (5,261 to 3,309 bytes), QRL Zond v2 ML-DSA-87 (7,219 to 4,627 bytes), and SLH-DSA-128s cold vaults / Aptos AIP-137 (7,890 to 7,857 bytes), alongside Zenon's feeless QSR Plasma and verification times.</desc>
+  <defs>
+    <linearGradient id="szBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e13"/>
+      <stop offset="100%" stop-color="#101722"/>
+    </linearGradient>
+    <linearGradient id="szBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4dd4ff"/>
+      <stop offset="50%" stop-color="#6ef3a5"/>
+      <stop offset="100%" stop-color="#b983ff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect width="1160" height="664" rx="14" fill="url(#szBg)" stroke="#1f2d3d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="42" fill="#eef4fb" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">Why Post-Quantum Is Hard: Lock Size vs. Everyday Feeless Cost</text>
+  <text x="36" y="65" fill="#93a6bc" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="13.5">Quantum-safe locks are 10× to 120× heavier than today's. Zenon's key caching cuts everyday size by 35%–57%.</text>
+  <line x1="36" y1="81" x2="1124" y2="81" stroke="url(#szBar)" stroke-width="2" stroke-opacity="0.85"/>
+
+  <!-- ==================== LEFT PANEL: TRUE-TO-SCALE BAR CHART ==================== -->
+  <rect x="36" y="100" width="728" height="456" rx="12" fill="#101722" stroke="#243447" stroke-width="1.5"/>
+
+  <text x="54" y="126" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="700">Transaction Security Overhead (Bytes per Send · True to Scale)</text>
+
+  <!-- Legend -->
+  <rect x="54" y="140" width="14" height="10" rx="2" fill="#3a4e66" stroke="#647d99"/>
+  <text x="74" y="149" fill="#9fb0c4" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">1st send (Public Key + Signature)</text>
+  <rect x="274" y="140" width="14" height="10" rx="2" fill="#6ef3a5"/>
+  <text x="294" y="149" fill="#d7f7e6" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">Everyday repeat send (Public Key cached / sig only)</text>
+
+  <!-- Vertical Gridlines (x=254 is 0 B, scale = 424 px / 8000 B = 0.053 px/B, max 8000 B at x=678) -->
+  <line x1="254" y1="166" x2="254" y2="516" stroke="#2d3f54" stroke-width="1.2"/>
+  <line x1="360" y1="166" x2="360" y2="516" stroke="#1b2736" stroke-dasharray="3 3"/>
+  <line x1="466" y1="166" x2="466" y2="516" stroke="#1b2736" stroke-dasharray="3 3"/>
+  <line x1="572" y1="166" x2="572" y2="516" stroke="#1b2736" stroke-dasharray="3 3"/>
+  <line x1="678" y1="166" x2="678" y2="516" stroke="#1b2736" stroke-dasharray="3 3"/>
+
+  <!-- X-axis tick labels -->
+  <text x="254" y="534" text-anchor="middle" fill="#8ea1b8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">0 B</text>
+  <text x="360" y="534" text-anchor="middle" fill="#8ea1b8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">2,000 B</text>
+  <text x="466" y="534" text-anchor="middle" fill="#8ea1b8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">4,000 B</text>
+  <text x="572" y="534" text-anchor="middle" fill="#8ea1b8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">6,000 B</text>
+  <text x="678" y="534" text-anchor="middle" fill="#8ea1b8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">8,000 B</text>
+
+  <!-- ROW 1: Today's Ed25519 (y=176..220) -->
+  <text x="242" y="192" text-anchor="end" fill="#ff8f9e" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700">Today's Lock (Ed25519)</text>
+  <text x="242" y="209" text-anchor="end" fill="#b37881" font-family="Space Grotesk, system-ui, sans-serif" font-size="10.5">Broken by future quantum</text>
+  <rect x="254" y="179" width="7" height="13" rx="3" fill="#5e323c" stroke="#995260"/>
+  <text x="269" y="190" fill="#c9939c" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">98 B (1st)</text>
+  <rect x="254" y="196" width="5" height="13" rx="2.5" fill="#ff6b7d"/>
+  <text x="269" y="207" fill="#ff8f9e" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.2" font-weight="700">65 B (repeat · tiny, but unsafe)</text>
+
+  <!-- ROW 2: Zenon FN-DSA-512 (y=232..276) -->
+  <rect x="46" y="226" width="708" height="52" rx="7" fill="#0d1c27" fill-opacity="0.7" stroke="#244f6b"/>
+  <text x="242" y="247" text-anchor="end" fill="#4dd4ff" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700">Zenon Fast (FN-DSA-512)</text>
+  <text x="242" y="264" text-anchor="end" fill="#84b8d1" font-family="Space Grotesk, system-ui, sans-serif" font-size="10.5">1-sec consensus &amp; compact</text>
+  <!-- 1565 * 0.053 = 82.9 -->
+  <rect x="254" y="235" width="83" height="13" rx="3" fill="#23445c" stroke="#457fa3"/>
+  <text x="345" y="246" fill="#8fb8d1" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">1,565 B</text>
+  <!-- 667 * 0.053 = 35.4 -->
+  <rect x="254" y="252" width="35" height="14" rx="3" fill="#4dd4ff"/>
+  <text x="297" y="263" fill="#4dd4ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700">667 B</text>
+  <rect x="346" y="251" width="96" height="17" rx="8.5" fill="#133347" stroke="#4dd4ff"/>
+  <text x="394" y="263" text-anchor="middle" fill="#7be0ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="700">-57% CACHED</text>
+
+  <!-- ROW 3: Zenon ML-DSA-44 (y=288..332) -->
+  <rect x="46" y="284" width="708" height="52" rx="7" fill="#0d2119" fill-opacity="0.75" stroke="#2b6b4c"/>
+  <text x="242" y="305" text-anchor="end" fill="#6ef3a5" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700">Zenon Default (ML-DSA-44)</text>
+  <text x="242" y="322" text-anchor="end" fill="#8fdab2" font-family="Space Grotesk, system-ui, sans-serif" font-size="10.5">NIST final · built into Go 1.27</text>
+  <!-- 3734 * 0.053 = 197.9 -->
+  <rect x="254" y="293" width="198" height="13" rx="3" fill="#214d3a" stroke="#428f6c"/>
+  <text x="460" y="304" fill="#8fdab2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">3,734 B</text>
+  <!-- 2421 * 0.053 = 128.3 -->
+  <rect x="254" y="310" width="128" height="14" rx="3" fill="#6ef3a5"/>
+  <text x="390" y="321" fill="#6ef3a5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700">2,421 B</text>
+  <rect x="454" y="309" width="96" height="17" rx="8.5" fill="#143829" stroke="#6ef3a5"/>
+  <text x="502" y="321" text-anchor="middle" fill="#6ef3a5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="700">-35% CACHED</text>
+
+  <!-- ROW 4: Sui ML-DSA-65 (y=346..390) -->
+  <text x="242" y="363" text-anchor="end" fill="#d5e2f0" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="600">Sui Choice (ML-DSA-65)</text>
+  <text x="242" y="380" text-anchor="end" fill="#8ea1b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="10.5">Datacenter validator spec</text>
+  <!-- 5261 * 0.053 = 278.8 -->
+  <rect x="254" y="351" width="279" height="13" rx="3" fill="#2a3a52" stroke="#4e698f"/>
+  <text x="541" y="362" fill="#9fb0c4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">5,261 B</text>
+  <!-- 3309 * 0.053 = 175.4 -->
+  <rect x="254" y="368" width="175" height="13" rx="3" fill="#7aa2f7"/>
+  <text x="437" y="379" fill="#a8c4ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.2" font-weight="600">3,309 B (+37% vs Zenon)</text>
+
+  <!-- ROW 5: QRL Zond v2 ML-DSA-87 (y=402..446) -->
+  <text x="242" y="419" text-anchor="end" fill="#d5e2f0" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="600">QRL v2 (ML-DSA-87)</text>
+  <text x="242" y="436" text-anchor="end" fill="#8ea1b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="10.5">Heaviest lattice tier</text>
+  <!-- 7219 * 0.053 = 382.6 -->
+  <rect x="254" y="407" width="383" height="13" rx="3" fill="#473720" stroke="#856536"/>
+  <text x="645" y="418" fill="#d4b483" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">7,219 B</text>
+  <!-- 4627 * 0.053 = 245.2 -->
+  <rect x="254" y="424" width="245" height="13" rx="3" fill="#ffb86c"/>
+  <text x="507" y="435" fill="#ffd09b" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.2" font-weight="600">4,627 B (+91% vs Zenon)</text>
+
+  <!-- ROW 6: SLH-DSA-128s / Aptos AIP-137 (y=458..506) -->
+  <rect x="46" y="454" width="708" height="52" rx="7" fill="#171226" fill-opacity="0.75" stroke="#533c87"/>
+  <text x="242" y="475" text-anchor="end" fill="#b983ff" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700">Vault / Aptos (SLH-DSA)</text>
+  <text x="242" y="492" text-anchor="end" fill="#b79dd9" font-family="Space Grotesk, system-ui, sans-serif" font-size="10.5">Pure hash · zero lattice math</text>
+  <!-- 7890 * 0.053 = 418.2 -->
+  <rect x="254" y="463" width="418" height="13" rx="3" fill="#3a2861" stroke="#6d4fb0"/>
+  <text x="680" y="474" fill="#c7a8f2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">7,890 B</text>
+  <!-- 7857 * 0.053 = 416.4 -->
+  <rect x="254" y="480" width="416" height="14" rx="3" fill="#b983ff"/>
+  <text x="678" y="491" fill="#d9bdff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.2" font-weight="700">7,857 B</text>
+
+  <!-- ==================== RIGHT PANEL: ZENON COST & SPEED ==================== -->
+  <rect x="782" y="100" width="342" height="456" rx="12" fill="#101722" stroke="#243447" stroke-width="1.5"/>
+  <text x="800" y="126" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="700">What This Costs on Zenon</text>
+  <text x="800" y="146" fill="#93a6bc" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">Still 100% feeless — funded by regenerating QSR</text>
+  <text x="800" y="162" fill="#93a6bc" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">Plasma (or ~0.1 s of device PoW for casual sends).</text>
+
+  <!-- Cost Card 1: FN-DSA-512 -->
+  <rect x="800" y="180" width="306" height="112" rx="10" fill="#0d1b26" stroke="#4dd4ff" stroke-width="1.4"/>
+  <text x="816" y="201" fill="#4dd4ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">EXPRESS / CONSENSUS · FN-DSA-512</text>
+  <text x="816" y="226" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="18" font-weight="700">~15.2 QSR <tspan font-size="11.5" fill="#9fb0c4" font-weight="400">fused (or ~50 ms PoW)</tspan></text>
+  <rect x="816" y="238" width="274" height="8" rx="4" fill="#162b3d"/>
+  <rect x="816" y="238" width="45" height="8" rx="4" fill="#4dd4ff"/>
+  <text x="816" y="264" fill="#c8d9ec" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">Verify time: <tspan fill="#4dd4ff" font-weight="700">~35 µs</tspan> (instant on an iPhone)</text>
+  <text x="816" y="281" fill="#8ea1b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11">Lowest bandwidth &amp; half the Plasma cost</text>
+
+  <!-- Cost Card 2: ML-DSA-44 -->
+  <rect x="800" y="304" width="306" height="112" rx="10" fill="#0d2019" stroke="#6ef3a5" stroke-width="1.5"/>
+  <text x="816" y="325" fill="#6ef3a5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">EVERYDAY DEFAULT · ML-DSA-44</text>
+  <text x="816" y="350" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="18" font-weight="700">~29.9 QSR <tspan font-size="11.5" fill="#9fb0c4" font-weight="400">fused (or ~100 ms PoW)</tspan></text>
+  <rect x="816" y="362" width="274" height="8" rx="4" fill="#163326"/>
+  <rect x="816" y="362" width="88" height="8" rx="4" fill="#6ef3a5"/>
+  <text x="816" y="388" fill="#d7f7e6" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">Standard: <tspan fill="#6ef3a5" font-weight="700">Final NIST FIPS 204</tspan> (Go 1.27)</text>
+  <text x="816" y="405" fill="#8fdab2" font-family="Space Grotesk, system-ui, sans-serif" font-size="11">Best all-around balance for daily wallets</text>
+
+  <!-- Cost Card 3: SLH-DSA-128s -->
+  <rect x="800" y="428" width="306" height="112" rx="10" fill="#171226" stroke="#b983ff" stroke-width="1.4"/>
+  <text x="816" y="449" fill="#b983ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">COLD VAULT · SLH-DSA-128s</text>
+  <text x="816" y="474" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="18" font-weight="700">~92.9 QSR <tspan font-size="11.5" fill="#9fb0c4" font-weight="400">fused (or ~310 ms PoW)</tspan></text>
+  <rect x="816" y="486" width="274" height="8" rx="4" fill="#281d45"/>
+  <rect x="816" y="486" width="274" height="8" rx="4" fill="#b983ff"/>
+  <text x="816" y="512" fill="#dcd0f2" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">Security: <tspan fill="#b983ff" font-weight="700">100% pure hash</tspan> (zero lattice risk)</text>
+  <text x="816" y="529" fill="#b79dd9" font-family="Space Grotesk, system-ui, sans-serif" font-size="11">Ideal for rare, high-value treasury spends</text>
+
+  <!-- ==================== BOTTOM CALLOUT BAR ==================== -->
+  <rect x="36" y="572" width="1088" height="72" rx="10" fill="#0d151f" stroke="#26384d"/>
+  <rect x="52" y="586" width="102" height="22" rx="11" fill="#143328" stroke="#6ef3a5"/>
+  <text x="103" y="600.5" text-anchor="middle" fill="#6ef3a5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700">WHY IT MATTERS</text>
+  <text x="166" y="601" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12" font-weight="600">Using hash-only SLH-DSA for daily payments (Aptos AIP-137) is 3.2× heavier than ML-DSA-44 and 11.8× heavier than FN-DSA-512.</text>
+  <text x="54" y="628" fill="#9fb0c4" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.8">Zenon's on-chain key caching shrinks repeat sends automatically — keeping home Raspberry Pi 5 validators light and everyday wallet sends feeless.</text>
+</svg>

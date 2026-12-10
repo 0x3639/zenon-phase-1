@@ -81,7 +81,7 @@ const config: Config = {
           label: 'Overview',
         },
         {
-          to: '/docs/post-quantum/addresses-and-key-derivation',
+          to: '/docs/post-quantum/plain-english-overview',
           label: 'Post-Quantum',
           position: 'left',
         },
@@ -126,6 +126,7 @@ const config: Config = {
             {label: 'Executive Overview (v4)', to: '/docs/intro'},
             {label: 'Quantum Threat & Industry Survey', to: '/docs/research/quantum-threat-and-industry-survey'},
             {label: 'NIST PQ Signatures & Pure-SHA3 STARKs', to: '/docs/research/pq-signatures-and-pure-hash-starks'},
+            {label: 'Post-Quantum in Plain English', to: '/docs/post-quantum/plain-english-overview'},
             {label: '0x02 Addresses & AuthRegistry (#14)', to: '/docs/post-quantum/addresses-and-key-derivation'},
             {label: 'Day-1 Ed25519-PoKoS Seed Rescue', to: '/docs/post-quantum/ed25519-pokos-seed-rescue'},
             {label: 'go-zenon-v1 PQ Impl Spec (v4)', to: '/docs/post-quantum/go-zenon-v1-pq-implementation-spec'},
