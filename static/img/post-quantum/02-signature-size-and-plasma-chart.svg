@@ -18,7 +18,7 @@
 
   <!-- Header -->
   <text x="36" y="42" fill="#eef4fb" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">Why Post-Quantum Is Hard: Lock Size vs. Everyday Feeless Cost</text>
-  <text x="36" y="65" fill="#93a6bc" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="13.5">Quantum-safe locks are 10× to 120× heavier than today's. Zenon's key caching cuts everyday size by 35%–57%.</text>
+  <text x="36" y="65" fill="#93a6bc" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="13.5">Quantum-safe locks are 10× to 120× heavier than today's. Key caching cuts repeat witness overhead by 35%–57%.</text>
   <line x1="36" y1="81" x2="1124" y2="81" stroke="url(#szBar)" stroke-width="2" stroke-opacity="0.85"/>
 
   <!-- ==================== LEFT PANEL: TRUE-TO-SCALE BAR CHART ==================== -->

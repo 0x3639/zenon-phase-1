@@ -10,7 +10,7 @@ sidebar_position: 0
 :::tip The 60-Second Summary — No Cryptography Background Needed
 * **The problem:** Almost every blockchain today — including Bitcoin, Ethereum, Solana, and Zenon Phase 0 — protects wallets using digital locks that a powerful future **quantum computer** will be able to crack.
 * **Our proposal:** Upgrade Zenon's wallets, internet traffic, and validator voting to U.S. government-vetted (**NIST**) quantum-safe locks — **without** halting the network, forcing you to move coins, or making you write down a new 24-word recovery phrase.
-* **Why we designed it this way:** No single quantum-safe lock is fast, tiny, *and* built on decades-old math all at once. Instead of making one awkward compromise everywhere, Zenon uses a **4-tool toolkit** (compact locks for daily use and phones, plus ultra-conservative pure-hash locks as a safety net), **caches public keys on-chain** to cut everyday transaction weight by **35%–57%**, and keeps a **forever-open rescue door** for forgotten wallets.
+* **Why we designed it this way:** No single quantum-safe lock is fast, tiny, *and* built on decades-old math all at once. Instead of making one awkward compromise everywhere, Zenon uses a **4-tool toolkit** (compact locks for daily use and phones, plus ultra-conservative pure-hash locks as a safety net), **caches public keys on-chain** to cut repeat signature/key witness overhead by **35%–57%** (shrinking full transactions by **32.5%–48%**), and keeps a **forever-open rescue door** for forgotten wallets.
 * **Tip:** Click any chart or diagram below to expand and zoom in.
 :::
 
@@ -56,10 +56,10 @@ The chart below shows every major post-quantum signature option drawn **true to 
 
 ### Two Design Decisions That Keep Zenon Slim and Feeless
 
-1. **Automatic On-Chain Key Caching (`-35%` to `-57%` Smaller Sends):**
-   Normally, a blockchain transaction attaches *both* your public key and your signature every single time you send money. In Zenon Phase 1, the network remembers your public key on-chain after your very first transaction. Every future send includes **only the signature**:
-   * **Everyday default wallet (`ML-DSA-44`):** drops from `3,734 bytes` on send #1 to **`2,421 bytes`** on every repeat send (**35% smaller**).
-   * **Compact / express tier (`FN-DSA-512`):** drops from `1,565 bytes` on send #1 to **`667 bytes`** on every repeat send (**57% smaller**).
+1. **Automatic On-Chain Key Caching (`-35%` to `-57%` Less Security Overhead):**
+   Normally, a blockchain transaction attaches *both* your public key and your signature every single time you send money. In Zenon Phase 1, the network remembers your public key on-chain after your very first transaction. Every future send carries **only the signature** in its witness:
+   * **Everyday default wallet (`ML-DSA-44`):** witness overhead drops from `3,734 bytes` on send #1 to **`2,421 bytes`** on repeat sends (**35.2% smaller witness**, shrinking a full transaction from `4,040 B` to `2,727 B` — **32.5% smaller overall**).
+   * **Compact / express tier (`FN-DSA-512`):** witness overhead drops from `1,565 bytes` on send #1 to **`667 bytes`** on repeat sends (**57.4% smaller witness**, shrinking a full transaction from `1,871 B` to `973 B` — **48.0% smaller overall**).
 2. **Still 100% Feeless:**
    Zenon stays feeless via regenerating `QSR` Plasma (or a tiny fraction of a second of automatic device Proof-of-Work if you hold zero `QSR`). Because Zenon's default and compact locks stay slim, everyday quantum-safe sends take just **`~15–30 QSR`** of fused Plasma (or **`~50–100 milliseconds`** of PoW) — compared to **`~93 QSR`** if the network had forced everyone onto pure-hash signatures for daily payments.
 
@@ -100,12 +100,12 @@ With Zenon Phase 1, the answer is **no**.
 ### Three Paths Designed Around Real People
 
 1. **Existing Holders, Stakers, Pillars & Sentinels — Upgrade In Place:**
-   Zenon introduces an on-chain Keybook (`AuthRegistry`). Instead of making you abandon your `z1...` address or break active stakes and Pillar collateral, you send **one feeless upgrade notice** linking a new quantum-safe lock to your existing address. Starting on the very next block, the old weak lock is turned off for your address forever. Your wallet can derive your new lock straight from your existing 24 words (or let you rotate to a brand-new 24-word phrase if you prefer a fresh start).
+   Zenon introduces an on-chain Keybook (`AuthRegistry`). Instead of making you abandon your `z1...` address or break active stakes and Pillar collateral, you send **one feeless upgrade notice** linking a new quantum-safe lock to your existing address. Once `AuthRegistry` receives and confirms that notice in a Momentum, your new quantum-safe lock activates on the **next Momentum** — permanently turning off the weak old lock for your address. *(In Phase 1A, confirmation typically takes `~10–20 seconds` across Momenta; in Phase 1B it takes `~1 second`. Always wait for on-chain confirmation before treating the old lock as disabled.)* Your wallet can derive your new lock straight from your existing 24 words (or let you rotate to a brand-new 24-word phrase if you prefer a fresh start).
 2. **Brand-New Users — Quantum-Safe Out of the Box:**
    Fresh quantum-safe addresses keep the **exact same 20-byte / 40-character `z1q...` format** (beginning with `z1q2`, `z1qf`, `z1qg`, or `z1qt`). That means centralized exchanges, block explorers, and existing wallet checks accept them immediately without breaking. Giant cold vaults can even pre-register their full 256-bit key before ever spending a single coin.
 3. **Dormant or Forgotten Wallets — The "Time-Capsule" Rescue:**
    What if someone locked their 24-word seed phrase in a physical safe and doesn't touch it for five years — long after the network shuts off old locks?
-   Here is the clever trick behind Zenon's seed rescue (*Ed25519-PoKoS*): your wallet never turned your secret seed directly into a public key — it pushed your seed through a **one-way hash ("blender")** first. Even a future quantum computer that breaks your visible public lock **cannot un-blend the secret seed hidden underneath**. Once old locks are retired, your wallet generates a tiny pure-hash math proof (`~57–86 KB`, built in ~1 second on a laptop and checked in under a millisecond on an iPhone) proving *"I know the original secret seed for this address"* — without ever touching the broken old signature — and moves control safely into a brand-new quantum-safe key.
+   Here is the clever trick behind Zenon's seed rescue (*Ed25519-PoKoS*): your wallet never turned your secret seed directly into a public key — it pushed your seed through a **one-way hash ("blender")** first. Even a future quantum computer that breaks your visible public lock **cannot un-blend the secret seed hidden underneath**. Once old locks are retired, your wallet generates a compact pure-hash math proof — **targeted at `~57–86 KB`** (`≤ 128 KB` hard cap), **projected to build in `~0.9–1.5 seconds`** on a laptop and verify in under a millisecond on an iPhone *(engineering targets pending physical `ZP-Q20` qualification)* — proving *"I know the original secret seed for this address"* without ever touching the broken old signature, and moves control safely into a brand-new quantum-safe key.
 
 ### Zero Sudden Cutoffs: The 85% Readiness Gate
 
@@ -122,9 +122,9 @@ Major Layer-1 blockchains are actively wrestling with the same quantum transitio
 
 | Blockchain | Honest Status (Late 2026) | Main Wallet Lock | Pure-Hash Backup? | Keep Existing Address & Stakes? | Rescue Forgotten Wallets Later? | Built for Home Nodes & Phones? |
 |---|---|---|---|---|---|---|
-| **Zenon Phase 1** | **Audited Spec (`v4`) — Ready to Build** | **`ML-DSA-44` + `FN-DSA-512`** *(cached: 0.7–2.4 KB)* | **Yes** (`SLH-DSA` vaults + `XMSS` consensus + pure-hash coin) | **Yes** (in-place via Keybook) | **Yes** (`~57–86 KB` pure-hash proof, `< 1 ms` iPhone verify) | **Yes** (Pi 5 validator floor + `< 1 ms` iPhone proofs) |
+| **Zenon Phase 1** | **Audited Spec (`v4`) — Ready to Build** | **`ML-DSA-44` + `FN-DSA-512`** *(cached witness: 0.7–2.4 KB)* | **Yes** (`SLH-DSA` vaults + `XMSS` consensus + pure-hash coin) | **Yes** (in-place via Keybook) | **Yes** *(target `~57–86 KB` pure-hash proof, `< 1 ms` iPhone verify; pending `ZP-Q20`)* | **Yes** (Pi 5 validator floor + `< 1 ms` iPhone proofs) |
 | **Sui** | Testnet *(Mainnet ~2027)* | `ML-DSA-65` *(3.3 KB sig)* | **Yes** (`SLH-DSA` option) | **Yes** (in-place aliases) | Researching | Datacenter validators |
-| **Aptos (`AIP-137`)** | Devnet | `SLH-DSA-128s` *(7.9 KB every tx)* | **Yes** (hash-only) | **Yes** (auth key) | No *(pre-quantum only)* | Heavy daily tx size |
+| **Aptos (`AIP-137`)** | Devnet *(opt-in PQ scheme)* | `SLH-DSA-SHA2-128s` *(7.9 KB opt-in PQ tx, alongside existing classical keys)* | **Yes** *(proposed PQ option is hash-only)* | **Yes** (auth key) | No *(pre-quantum only)* | Heavy opt-in PQ tx size |
 | **Algorand** | **Live on Mainnet** *(State Proofs & Pera)* | `Falcon-1024` *(~1.3 KB sig)* | **No** *(lattice-only)* | Partial *(rekey / new)* | No *(pre-quantum only)* | Compact, fast verify |
 | **QRL / Zond 2.0** | **v1 Live** / v2 Testnet | `XMSS` (v1) → `ML-DSA-87` *(4.6 KB sig)* | **Yes** *(native `XMSS`)* | Move v1 → v2 | N/A *(quantum-safe from launch)* | Heavier ~4.6 KB daily sigs |
 | **Solana** | Test cluster *(2027 target)* | `ML-DSA` / pre-registered keys | Partial *(R&D)* | **Yes** (pre-register) | Early prototype (`~400 KB` proof) | High-end datacenter servers |
@@ -133,8 +133,8 @@ Major Layer-1 blockchains are actively wrestling with the same quantum transitio
 
 ### Five Reasons We Selected Zenon's Design
 
-1. **Why not go 100% hash-only for every wallet like Aptos (`AIP-137`)?**
-   Hash-only signatures (`SLH-DSA`) are wonderfully simple mathematically, which is why we include them. Making them the everyday wallet format, however, packs **7,857 bytes** onto every single payment — **3.2× heavier** than Zenon's cached `ML-DSA-44` and **11.8× heavier** than `FN-DSA-512`. By pairing fast cached lattices for daily life with pure-hash `SLH-DSA` vaults, `XMSS` consensus backup, pure-hash randomness, and pure-`SHA-3` proofs, Zenon gets hash-level safety where long-term risk lives *without* choking everyday bandwidth or Plasma budgets.
+1. **Why not make pure-hash `SLH-DSA` our primary everyday PQ wallet option like Aptos's `AIP-137` proposal?**
+   Aptos's `AIP-137` proposes adding `SLH-DSA-SHA2-128s` as an opt-in post-quantum account scheme alongside its existing classical key types (`Ed25519`, `MultiEd25519`, etc.). Hash-only signatures are wonderfully simple mathematically, which is why Zenon includes `SLH-DSA` too. Relying on `SLH-DSA` as the primary post-quantum wallet option, however, puts **7,857 bytes** of witness overhead onto every single PQ payment — **3.2× heavier** than Zenon's cached `ML-DSA-44` witness and **11.8× heavier** than `FN-DSA-512`. By pairing fast cached lattices for daily life with pure-hash `SLH-DSA` vaults, `XMSS` consensus backup, pure-hash randomness, and pure-`SHA-3` proofs, Zenon gets hash-level safety where long-term risk lives *without* choking everyday bandwidth or Plasma budgets.
 2. **Why choose `ML-DSA-44` instead of Sui's `ML-DSA-65` or QRL v2's `ML-DSA-87`?**
    `ML-DSA-44` is NIST's finalized Category 2 standard — already far beyond any physically realistic classical or quantum attack — and it is **built directly into Go 1.27's standard library** with zero external crypto dependencies. Choosing `ML-DSA-44` cuts everyday signature size by **27% compared to Sui (`ML-DSA-65`)** and **48% compared to QRL v2 (`ML-DSA-87`)**. For datacenter-only blockchains, extra kilobytes per transaction are easy to ignore; for Zenon's mission of keeping **home Raspberry Pi 5 validators and iPhone light wallets** first-class citizens, every kilobyte counts.
 3. **Why not rely solely on Falcon like Algorand?**
@@ -142,7 +142,7 @@ Major Layer-1 blockchains are actively wrestling with the same quantum transitio
 4. **Why keep existing `z1q...` addresses instead of forcing coin moves like Bitcoin?**
    Bitcoin's UTXO coin design forces users to move funds into new quantum-safe addresses. Zenon's account-chain architecture lets us decouple your *address* from your *lock* using an on-chain Keybook (`AuthRegistry`) — just like Sui and Aptos — so users never have to break locked Stakes, dismantle Pillars/Sentinels, or wait for exchanges to rewrite their address validation rules.
 5. **Why compress dormant wallet rescue instead of stopping at an uncompressed proof like Solana's early prototype?**
-   Solana/Anza pioneered the brilliant insight that `Ed25519` wallets can prove knowledge of their hidden seed via a zero-knowledge proof, demonstrating a `~400 KB` prototype. Zenon compresses that same rescue mechanism down to **`~57–86 KB`** using pure-`SHA-3` recursive proofs (`WHIR`) that verify in under a millisecond on an iPhone — while closing a subtle security edge case by locking onto the full 32-byte public key for any wallet that previously spent on-chain.
+   Solana/Anza pioneered the brilliant insight that `Ed25519` wallets can prove knowledge of their hidden seed via a zero-knowledge proof, demonstrating a `~400 KB` prototype. Zenon targets compressing that same rescue mechanism down to **`~57–86 KB`** (`≤ 128 KB` hard cap, pending physical `ZP-Q20` qualification) using pure-`SHA-3` recursive proofs (`WHIR`) designed to verify in under a millisecond on an iPhone — while closing a subtle security edge case by locking onto the full 32-byte public key for any wallet that previously spent on-chain.
 
 ---
 
