@@ -25,8 +25,8 @@ const CARDS: DocCard[] = [
     index: '02 · QUANTUM-SAFE WALLETS',
     title: 'Post-Quantum Accounts & Same-Seed Rescue',
     desc: 'Keep your existing 24-word Syrius phrase, rotate staked & Pillar keys in place (H_inc+1), and protect untouched wallets from quantum computers on Day 1.',
-    to: '/docs/post-quantum/addresses-and-key-derivation',
-    cta: 'How wallet upgrades work →',
+    to: '/docs/post-quantum/plain-english-overview',
+    cta: 'Start with the plain-English guide →',
   },
   {
     index: '03 · 1-SECOND CONSENSUS',

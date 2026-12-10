@@ -64,6 +64,13 @@ const ORDERED_DOCS = [
       'Reconciled capacity bounds from Sovereign Pi 5 L1 (67–264 PQ blocks/s + 2 STARKs/s <= 3.5 ms, <= 450 GB NVMe) through DA_BATCHED Zeno rollups, 2D AVID, and Unbounded Edge d_channels.',
   },
   {
+    relPath: 'post-quantum/plain-english-overview.md',
+    slug: 'docs/post-quantum/plain-english-overview',
+    title: 'Post-Quantum Zenon Explained in Plain English',
+    summary:
+      'Jargon-free introduction to Zenon Phase 1 post-quantum cryptography with 4 visual charts covering the quantum threat, signature size vs. key-caching Plasma trade-offs, 4-tool NIST design justification, stress-free wallet migration paths, and peer L1 comparison.',
+  },
+  {
     relPath: 'post-quantum/quantum-algorithms-and-industry-comparison.md',
     slug: 'docs/post-quantum/quantum-algorithms-and-industry-comparison',
     title: 'How Zenon Picked Its Quantum Algorithms & How It Compares to Other Blockchains',

@@ -2,10 +2,12 @@
 id: quantum-algorithms-and-industry-comparison
 title: "How Zenon Picked Its Quantum Algorithms & How It Compares to Other Blockchains"
 sidebar_label: "Quantum Algos & L1 Comparison (Visual)"
-sidebar_position: 0
+sidebar_position: 1
 ---
 
 # How Zenon Picked Its Quantum Algorithms & How It Compares to Other Blockchains
+
+> **New to post-quantum cryptography?** Start with the jargon-free primer first: **[Post-Quantum Zenon Explained in Plain English](/docs/post-quantum/plain-english-overview)** (with visual charts, everyday analogies, and wallet upgrade walkthroughs).
 
 :::tip Plain-English TL;DR (Click Any Graphic to Expand & Zoom)
 * **Why not just pick one quantum algorithm?** Because no single post-quantum signature wins on every trade-off. Zenon Phase 1 pairs **NIST-standardized lattice signatures** (`ML-DSA-44` for everyday wallets + compact `FN-DSA-512` for fast consensus and instant mobile verification) with **pure hash-based safety nets** (`SLH-DSA-128s` for cold vaults and `XMSS` for emergency validator backup).

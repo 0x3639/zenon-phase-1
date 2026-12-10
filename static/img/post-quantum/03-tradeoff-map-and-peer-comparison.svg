@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 660" role="img" aria-labelledby="tm-title tm-desc">
+  <title id="tm-title">The Post-Quantum Design Map: What Other Blockchains Picked vs. Why Zenon Combines Four Tools</title>
+  <desc id="tm-desc">Two-dimensional scatter plot mapping signature size on the horizontal axis against mathematical simplicity and conservatism on the vertical axis. Shows Algorand on Falcon-1024, Sui on ML-DSA-65, QRL Zond v2 on ML-DSA-87, Aptos AIP-137 on SLH-DSA-128s, and Ethereum/QRL v1 on XMSS, overlaid with Zenon Phase 1's four-tool strategy spanning FN-DSA-512 (666 B), ML-DSA-44 (2,420 B), XMSS (2,884 B), and SLH-DSA-128s (7,856 B).</desc>
+  <defs>
+    <linearGradient id="tmBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e13"/>
+      <stop offset="100%" stop-color="#101722"/>
+    </linearGradient>
+    <linearGradient id="tmBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4dd4ff"/>
+      <stop offset="45%" stop-color="#6ef3a5"/>
+      <stop offset="100%" stop-color="#b983ff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect width="1160" height="660" rx="14" fill="url(#tmBg)" stroke="#1f2d3d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="42" fill="#eef4fb" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">The Post-Quantum Design Map: Why Zenon Uses 4 Tools Instead of 1</text>
+  <text x="36" y="65" fill="#93a6bc" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="13.5">Every blockchain bets on a corner of this trade-off map. Zenon assigns each job to the corner built for it.</text>
+  <line x1="36" y1="81" x2="1124" y2="81" stroke="url(#tmBar)" stroke-width="2" stroke-opacity="0.85"/>
+
+  <!-- Plot Frame (x=112..1114, y=104..526) -->
+  <rect x="112" y="104" width="1002" height="422" rx="10" fill="#0d141d" stroke="#243447" stroke-width="1.4"/>
+
+  <!-- Three Horizontal Math-Family Bands -->
+  <!-- Band 1: Pure Hash (y=106..244) -->
+  <rect x="114" y="106" width="998" height="136" rx="8" fill="#171126" fill-opacity="0.58"/>
+  <!-- Band 2: NIST Integer Lattices (y=248..384) -->
+  <rect x="114" y="248" width="998" height="134" fill="#0d201a" fill-opacity="0.52"/>
+  <!-- Band 3: Ultra-Compact NTRU Lattices (y=388..524) -->
+  <rect x="114" y="388" width="998" height="136" rx="8" fill="#0d1b26" fill-opacity="0.55"/>
+
+  <!-- Vertical Gridlines (0 B at x=120, scale = 0.11294 px/B) -->
+  <line x1="233" y1="104" x2="233" y2="526" stroke="#223244" stroke-dasharray="3 4"/>
+  <line x1="402" y1="104" x2="402" y2="526" stroke="#223244" stroke-dasharray="3 4"/>
+  <line x1="572" y1="104" x2="572" y2="526" stroke="#223244" stroke-dasharray="3 4"/>
+  <line x1="798" y1="104" x2="798" y2="526" stroke="#223244" stroke-dasharray="3 4"/>
+  <line x1="1024" y1="104" x2="1024" y2="526" stroke="#223244" stroke-dasharray="3 4"/>
+
+  <!-- Dashed Connecting Path Linking Zenon's 4 Picks (placed beneath labels for clean legibility) -->
+  <path d="M 195 456 Q 275 375 393 320 Q 418 250 446 184 Q 720 152 1007 172" fill="none" stroke="#6ef3a5" stroke-width="2" stroke-dasharray="6 5" stroke-opacity="0.58"/>
+
+  <!-- Zone Headers (drawn cleanly on top) -->
+  <text x="128" y="126" fill="#b983ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">ZONE A · PURE ONE-WAY HASHES (OLDEST, SIMPLEST MATH · ZERO LATTICE RISK)</text>
+  <text x="128" y="268" fill="#6ef3a5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">ZONE B · FINALIZED NIST INTEGER LATTICES (FIPS 204 · BALANCED DAILY WORKHORSES)</text>
+  <text x="128" y="408" fill="#4dd4ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">ZONE C · ULTRA-COMPACT NTRU LATTICES (DRAFT FIPS 206 · TINY SIGNATURES, FASTEST MOBILE VERIFY)</text>
+
+  <!-- Y-Axis Label (rotated) -->
+  <text x="46" y="315" text-anchor="middle" fill="#9fb0c4" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700" transform="rotate(-90 46 315)">MATHEMATICAL CONSERVATISM &amp; SIMPLICITY →</text>
+  <text x="98" y="130" text-anchor="end" fill="#b983ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5">SIMPLEST</text>
+  <text x="98" y="316" text-anchor="end" fill="#6ef3a5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5">BALANCED</text>
+  <text x="98" y="510" text-anchor="end" fill="#4dd4ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5">COMPACT</text>
+
+  <!-- X-Axis Labels -->
+  <text x="233" y="546" text-anchor="middle" fill="#8ea1b8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">1,000 B</text>
+  <text x="402" y="546" text-anchor="middle" fill="#8ea1b8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">2,500 B</text>
+  <text x="572" y="546" text-anchor="middle" fill="#8ea1b8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">4,000 B</text>
+  <text x="798" y="546" text-anchor="middle" fill="#8ea1b8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">6,000 B</text>
+  <text x="1024" y="546" text-anchor="middle" fill="#8ea1b8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">8,000 B</text>
+  <text x="122" y="568" text-anchor="start" fill="#4dd4ff" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5" font-weight="700">← SMALLER / FASTER FOR PHONES &amp; CONSENSUS</text>
+  <text x="613" y="568" text-anchor="middle" fill="#eef4fb" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">SIGNATURE SIZE (BYTES)</text>
+  <text x="1106" y="568" text-anchor="end" fill="#b983ff" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5" font-weight="700">HEAVIER / HIGHER BANDWIDTH →</text>
+
+  <rect x="652" y="144" width="186" height="22" rx="11" fill="#102920" stroke="#6ef3a5"/>
+  <text x="745" y="158.5" text-anchor="middle" fill="#6ef3a5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700">ZENON 4-TOOL COVERAGE</text>
+
+  <!-- ==================== DATA POINTS & CALLOUTS ==================== -->
+
+  <!-- 1. FN-DSA-512 (666 B) — ZENON PICK -->
+  <circle cx="195" cy="456" r="14" fill="#4dd4ff" fill-opacity="0.18"/>
+  <circle cx="195" cy="456" r="8" fill="#4dd4ff" stroke="#eef4fb" stroke-width="2"/>
+  <rect x="132" y="476" width="224" height="40" rx="7" fill="#0d2230" stroke="#4dd4ff" stroke-width="1.3"/>
+  <text x="142" y="492" fill="#4dd4ff" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5" font-weight="700">FN-DSA-512 (666 B) · ZENON</text>
+  <text x="142" y="507" fill="#c8e4f2" font-family="Space Grotesk, system-ui, sans-serif" font-size="10.2">1-sec consensus &amp; iPhone verify</text>
+
+  <!-- 2. Falcon-1024 (~1,280 B) — ALGORAND -->
+  <circle cx="265" cy="442" r="7" fill="#5e7694" stroke="#c8d9ec" stroke-width="1.6"/>
+  <line x1="272" y1="442" x2="386" y2="442" stroke="#5e7694" stroke-width="1.2"/>
+  <rect x="386" y="422" width="256" height="40" rx="7" fill="#131c28" stroke="#455b75"/>
+  <text x="398" y="438" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5" font-weight="700">Falcon-1024 (~1,280 B) · Algorand</text>
+  <text x="398" y="453" fill="#9fb0c4" font-family="Space Grotesk, system-ui, sans-serif" font-size="10.2">Live state proofs; no hash fallback</text>
+
+  <!-- 3. ML-DSA-44 (2,420 B) — ZENON PICK -->
+  <circle cx="393" cy="320" r="16" fill="#6ef3a5" fill-opacity="0.22"/>
+  <circle cx="393" cy="320" r="9" fill="#6ef3a5" stroke="#eef4fb" stroke-width="2"/>
+  <rect x="134" y="294" width="238" height="54" rx="7" fill="#102920" stroke="#6ef3a5" stroke-width="1.5"/>
+  <text x="144" y="311" fill="#6ef3a5" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.8" font-weight="700">ML-DSA-44 (2,420 B) · ZENON</text>
+  <text x="144" y="326" fill="#d7f7e6" font-family="Space Grotesk, system-ui, sans-serif" font-size="10.3">Everyday wallet default (Go 1.27)</text>
+  <text x="144" y="340" fill="#8fdab2" font-family="Space Grotesk, system-ui, sans-serif" font-size="10">Smallest finalized NIST standard</text>
+
+  <!-- 4. ML-DSA-65 (3,309 B) — SUI -->
+  <circle cx="494" cy="316" r="7" fill="#7aa2f7" stroke="#eef4fb" stroke-width="1.6"/>
+  <line x1="501" y1="316" x2="544" y2="296" stroke="#7aa2f7" stroke-width="1.2"/>
+  <rect x="544" y="276" width="224" height="40" rx="7" fill="#131c28" stroke="#4f6c9e"/>
+  <text x="556" y="292" fill="#a8c4ff" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5" font-weight="700">ML-DSA-65 (3,309 B) · Sui</text>
+  <text x="556" y="307" fill="#9fb0c4" font-family="Space Grotesk, system-ui, sans-serif" font-size="10.2">37% heavier · datacenter nodes</text>
+
+  <!-- 5. ML-DSA-87 (4,627 B) — QRL ZOND v2 -->
+  <circle cx="643" cy="356" r="7" fill="#ffb86c" stroke="#eef4fb" stroke-width="1.6"/>
+  <line x1="650" y1="356" x2="684" y2="356" stroke="#ffb86c" stroke-width="1.2"/>
+  <rect x="684" y="335" width="268" height="40" rx="7" fill="#1f1912" stroke="#8c6739"/>
+  <text x="696" y="351" fill="#ffd09b" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5" font-weight="700">ML-DSA-87 (4,627 B) · QRL Zond v2</text>
+  <text x="696" y="366" fill="#c7b093" font-family="Space Grotesk, system-ui, sans-serif" font-size="10.2">91% heavier sigs on every tx</text>
+
+  <!-- 6. XMSS (2,884 B) — ZENON BACKUP + ETH + QRL v1 -->
+  <circle cx="446" cy="184" r="14" fill="#ff6ec7" fill-opacity="0.2"/>
+  <circle cx="446" cy="184" r="8" fill="#ff6ec7" stroke="#eef4fb" stroke-width="2"/>
+  <rect x="134" y="156" width="290" height="54" rx="7" fill="#241322" stroke="#ff6ec7" stroke-width="1.3"/>
+  <text x="144" y="173" fill="#ff8ad2" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5" font-weight="700">XMSS (2,884 B) · ZENON EMERGENCY</text>
+  <text x="144" y="188" fill="#f5cde6" font-family="Space Grotesk, system-ui, sans-serif" font-size="10.2">Zero-lattice validator backup (also QRL v1</text>
+  <text x="144" y="202" fill="#d9a8c7" font-family="Space Grotesk, system-ui, sans-serif" font-size="10">&amp; Ethereum leanXMSS research)</text>
+
+  <!-- 7. SLH-DSA-128s (7,856 B) — ZENON VAULTS + APTOS AIP-137 -->
+  <circle cx="1007" cy="172" r="14" fill="#b983ff" fill-opacity="0.22"/>
+  <circle cx="1007" cy="172" r="8" fill="#b983ff" stroke="#eef4fb" stroke-width="2"/>
+  <rect x="748" y="188" width="350" height="52" rx="7" fill="#1e1533" stroke="#b983ff" stroke-width="1.4"/>
+  <text x="760" y="204" fill="#cfa8ff" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5" font-weight="700">SLH-DSA-128s (7,856 B) · ZENON VAULTS</text>
+  <text x="760" y="219" fill="#e5d6fa" font-family="Space Grotesk, system-ui, sans-serif" font-size="10.2">Zenon &amp; Sui reserve it for cold vaults &amp; treasuries.</text>
+  <text x="760" y="233" fill="#bfa6e0" font-family="Space Grotesk, system-ui, sans-serif" font-size="10">Aptos AIP-137 uses it for daily wallets (heavy cost).</text>
+
+  <!-- ==================== FOOTER LEGEND & TAKEAWAY ==================== -->
+  <rect x="36" y="584" width="1088" height="58" rx="10" fill="#0d141d" stroke="#223245"/>
+  <circle cx="58" cy="613" r="6" fill="#6ef3a5" stroke="#eef4fb" stroke-width="1.6"/>
+  <text x="72" y="617" fill="#d7f7e6" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.8" font-weight="600">Zenon Phase 1 Pick</text>
+
+  <circle cx="212" cy="613" r="5.5" fill="#7aa2f7" stroke="#eef4fb" stroke-width="1.4"/>
+  <text x="226" y="617" fill="#9fb0c4" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.8">Peer Blockchain Choice</text>
+
+  <line x1="382" y1="596" x2="382" y2="630" stroke="#25364a"/>
+  <text x="400" y="609" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12" font-weight="600">Why no single corner wins: <tspan fill="#9fb0c4" font-weight="400">Lattice-only chains carry single-math risk; hash-only chains bloat everyday transactions.</tspan></text>
+  <text x="400" y="627" fill="#8fdab2" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">Zenon uses compact lattices where speed matters and pure one-way hashes where long-term safety matters most.</text>
+</svg>

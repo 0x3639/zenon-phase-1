@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 644" role="img" aria-labelledby="qt-title qt-desc">
+  <title id="qt-title">What a Future Quantum Computer Breaks — And What Stays Safe</title>
+  <desc id="qt-desc">Plain-English diagram explaining why future quantum computers threaten today's elliptic-curve digital locks (like reverse-engineering a padlock key from its keyhole), while one-way digital fingerprints (hashes, like a fruit blender) and high-dimensional lattice puzzles remain safe, followed by the four areas Zenon Phase 1 upgrades.</desc>
+  <defs>
+    <linearGradient id="qtBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e13"/>
+      <stop offset="100%" stop-color="#101722"/>
+    </linearGradient>
+    <linearGradient id="qtBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff6b7d"/>
+      <stop offset="40%" stop-color="#ffb86c"/>
+      <stop offset="70%" stop-color="#6ef3a5"/>
+      <stop offset="100%" stop-color="#4dd4ff"/>
+    </linearGradient>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#ff6b7d"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#6ef3a5"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect width="1160" height="644" rx="14" fill="url(#qtBg)" stroke="#1f2d3d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="42" fill="#eef4fb" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">What a Future Quantum Computer Actually Breaks (And What Stays Safe)</text>
+  <text x="36" y="65" fill="#93a6bc" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="13.5">No cryptography degree required: think of digital security as padlocks vs. blenders vs. giant mazes.</text>
+  <line x1="36" y1="81" x2="1124" y2="81" stroke="url(#qtBar)" stroke-width="2" stroke-opacity="0.85"/>
+
+  <!-- ==================== LEFT PANEL: WHAT QUANTUM BREAKS ==================== -->
+  <rect x="36" y="100" width="524" height="356" rx="12" fill="#1a1116" stroke="#ff6b7d" stroke-width="1.6"/>
+  <rect x="54" y="116" width="214" height="23" rx="11.5" fill="#32161e" stroke="#ff6b7d"/>
+  <text x="161" y="131.5" text-anchor="middle" fill="#ff8f9e" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">AT RISK · TODAY'S LOCKS</text>
+
+  <text x="54" y="165" fill="#eef4fb" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="17.5" font-weight="700">Elliptic-Curve Locks (Used Everywhere Today)</text>
+  <text x="54" y="185" fill="#d99aa4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8">Ed25519 · secp256k1 · BLS · BN254 (Bitcoin, ETH, Solana, Zenon v0)</text>
+
+  <!-- Mini Attack Flow Diagram -->
+  <rect x="54" y="200" width="488" height="78" rx="9" fill="#120b0f" stroke="#4d2430"/>
+  <rect x="68" y="216" width="140" height="46" rx="7" fill="#221319" stroke="#7d3b4b"/>
+  <text x="138" y="236" text-anchor="middle" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12" font-weight="700">Public Key</text>
+  <text x="138" y="253" text-anchor="middle" fill="#c9939c" font-family="Space Grotesk, system-ui, sans-serif" font-size="10.5">Visible after you spend</text>
+
+  <line x1="212" y1="239" x2="366" y2="239" stroke="#ff6b7d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrRed)"/>
+  <rect x="225" y="218" width="128" height="19" rx="9.5" fill="#381721" stroke="#ff6b7d"/>
+  <text x="289" y="231" text-anchor="middle" fill="#ff8f9e" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="700">QUANTUM SHORTCUT</text>
+  <text x="289" y="255" text-anchor="middle" fill="#d99aa4" font-family="Space Grotesk, system-ui, sans-serif" font-size="10">(Shor's algorithm)</text>
+
+  <rect x="374" y="216" width="154" height="46" rx="7" fill="#35131c" stroke="#ff6b7d" stroke-width="1.4"/>
+  <text x="451" y="236" text-anchor="middle" fill="#ff8f9e" font-family="Space Grotesk, system-ui, sans-serif" font-size="12" font-weight="700">Secret Key Exposed</text>
+  <text x="451" y="253" text-anchor="middle" fill="#f0b6bf" font-family="Space Grotesk, system-ui, sans-serif" font-size="10.5">Attacker can forge spends</text>
+
+  <!-- Everyday Analogy Box -->
+  <rect x="54" y="292" width="488" height="86" rx="9" fill="#150d11" stroke="#44212b"/>
+  <text x="70" y="313" fill="#ffb86c" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">EVERYDAY ANALOGY · THE PADLOCK KEYHOLE</text>
+  <text x="70" y="334" fill="#ecd5d9" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5">Normal computers cannot look at a keyhole and cut a working key.</text>
+  <text x="70" y="353" fill="#ecd5d9" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5">A powerful quantum computer exploits the lock's hidden symmetry to</text>
+  <text x="70" y="370" fill="#ff9ca8" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="600">reverse-engineer your private key straight from your public key.</text>
+
+  <!-- Extra Warning Bullets -->
+  <text x="54" y="404" fill="#f0ccd2" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.4">• <tspan font-weight="700" fill="#eef4fb">Immediate risk:</tspan> Spies can record encrypted traffic today &amp; decrypt it later.</text>
+  <text x="54" y="427" fill="#f0ccd2" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.4">• <tspan font-weight="700" fill="#eef4fb">Long-term risk:</tspan> Any active wallet or validator key seen on-chain is exposed.</text>
+
+  <!-- ==================== RIGHT PANEL: WHAT STAYS SAFE ==================== -->
+  <rect x="592" y="100" width="532" height="356" rx="12" fill="#0f1d1a" stroke="#6ef3a5" stroke-width="1.6"/>
+  <rect x="610" y="116" width="240" height="23" rx="11.5" fill="#133328" stroke="#6ef3a5"/>
+  <text x="730" y="131.5" text-anchor="middle" fill="#6ef3a5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">QUANTUM-SAFE · ZENON PHASE 1</text>
+
+  <text x="610" y="165" fill="#eef4fb" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="17.5" font-weight="700">Two Math Families Quantum Computers Can't Cheat</text>
+  <text x="610" y="185" fill="#8fdab2" font-family="Space Grotesk, system-ui, sans-serif" font-size="12">Zenon uses BOTH — so no single math breakthrough can break the network.</text>
+
+  <!-- Sub-card 1: Hashes / Blender -->
+  <rect x="610" y="200" width="496" height="114" rx="10" fill="#161224" stroke="#b983ff" stroke-width="1.4"/>
+  <rect x="626" y="213" width="240" height="20" rx="10" fill="#271d42" stroke="#b983ff"/>
+  <text x="746" y="226.5" text-anchor="middle" fill="#cfa8ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700">1. ONE-WAY FINGERPRINTS (HASHES)</text>
+  <text x="1090" y="227" text-anchor="end" fill="#b983ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5">SHA-3 · SLH-DSA · XMSS</text>
+  <text x="626" y="254" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.8" font-weight="700">Analogy: A Fruit Blender (Can't Un-Blend a Smoothie)</text>
+  <text x="626" y="275" fill="#d5c8eb" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">Blending fruit into a smoothie takes a second; turning the smoothie</text>
+  <text x="626" y="294" fill="#d5c8eb" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">back into fruit is impossible. Even quantum computers can only guess.</text>
+
+  <!-- Sub-card 2: Lattices / Giant Maze -->
+  <rect x="610" y="326" width="496" height="114" rx="10" fill="#0d201c" stroke="#4dd4ff" stroke-width="1.4"/>
+  <rect x="626" y="339" width="242" height="20" rx="10" fill="#122d3b" stroke="#4dd4ff"/>
+  <text x="747" y="352.5" text-anchor="middle" fill="#7be0ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700">2. HIGH-DIMENSIONAL MAZES (LATTICES)</text>
+  <text x="1090" y="353" text-anchor="end" fill="#4dd4ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5">ML-DSA · FN-DSA · ML-KEM</text>
+  <text x="626" y="380" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.8" font-weight="700">Analogy: Finding a Hidden Path in a 500-Dimensional Grid</text>
+  <text x="626" y="401" fill="#c7e4f0" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">Easy to sign with your secret map; hidden in static noise without it.</text>
+  <text x="626" y="420" fill="#c7e4f0" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">Foils quantum attacks while staying compact for phones &amp; daily use.</text>
+
+  <!-- ==================== BOTTOM STRIP: 4 SURFACES ZENON UPGRADES ==================== -->
+  <rect x="36" y="474" width="1088" height="148" rx="12" fill="#101824" stroke="#25364a" stroke-width="1.4"/>
+  <text x="54" y="499" fill="#93a6bc" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700">WHAT ZENON PHASE 1 UPGRADES — CLOSING EVERY WEAK LINK END-TO-END</text>
+
+  <!-- Pillar 1 -->
+  <rect x="54" y="514" width="250" height="92" rx="9" fill="#0d1c17" stroke="#367a59"/>
+  <text x="68" y="535" fill="#6ef3a5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">01 · USER WALLETS</text>
+  <text x="68" y="555" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700">Upgrade locks in place</text>
+  <text x="68" y="574" fill="#b7d4c6" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">Keep your 24 words, z1 address,</text>
+  <text x="68" y="590" fill="#b7d4c6" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">&amp; locked Stakes / Pillars.</text>
+
+  <!-- Pillar 2 -->
+  <rect x="321" y="514" width="250" height="92" rx="9" fill="#0e1924" stroke="#2f6685"/>
+  <text x="335" y="535" fill="#4dd4ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">02 · NETWORK TRAFFIC</text>
+  <text x="335" y="555" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700">Quantum-safe wire shield</text>
+  <text x="335" y="574" fill="#b8d1e3" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">Stops spies from recording node</text>
+  <text x="335" y="590" fill="#b8d1e3" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">traffic today to decrypt later.</text>
+
+  <!-- Pillar 3 -->
+  <rect x="588" y="514" width="250" height="92" rx="9" fill="#161224" stroke="#5c4294"/>
+  <text x="602" y="535" fill="#b983ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">03 · VALIDATOR CONSENSUS</text>
+  <text x="602" y="555" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700">Fast votes + hash backup</text>
+  <text x="602" y="574" fill="#cfc2e6" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">Compact 1-sec votes for iPhones,</text>
+  <text x="602" y="590" fill="#cfc2e6" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">plus pure-hash emergency mode.</text>
+
+  <!-- Pillar 4 -->
+  <rect x="855" y="514" width="251" height="92" rx="9" fill="#20121e" stroke="#823e72"/>
+  <text x="869" y="535" fill="#ff6ec7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">04 · RESCUE &amp; SUNSET</text>
+  <text x="869" y="555" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700">No one left behind</text>
+  <text x="869" y="574" fill="#e6c3da" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">Retire old locks permanently; let</text>
+  <text x="869" y="590" fill="#e6c3da" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">dormant wallets prove their seed.</text>
+</svg>

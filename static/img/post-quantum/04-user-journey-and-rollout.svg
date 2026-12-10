@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 664" role="img" aria-labelledby="uj-title uj-desc">
+  <title id="uj-title">What Happens to Your Wallet? Three Stress-Free Paths and a Gradual Rollout</title>
+  <desc id="uj-desc">Plain-English diagram showing three user journeys during Zenon's post-quantum upgrade: existing holders and Pillars upgrading in place with one feeless click while keeping their 24-word seed and address, new users starting quantum-safe from day one with automatic key caching, and dormant wallet owners rescuing funds years later using pure-hash seed proofs, followed by the 3-stage rollout timeline gated on 85% Pillar stake readiness.</desc>
+  <defs>
+    <linearGradient id="ujBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e13"/>
+      <stop offset="100%" stop-color="#101722"/>
+    </linearGradient>
+    <linearGradient id="ujBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6ef3a5"/>
+      <stop offset="50%" stop-color="#4dd4ff"/>
+      <stop offset="100%" stop-color="#b983ff"/>
+    </linearGradient>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#6ef3a5"/>
+    </marker>
+    <marker id="arrC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#4dd4ff"/>
+    </marker>
+    <marker id="arrP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#b983ff"/>
+    </marker>
+    <marker id="arrW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#9fb0c4"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect width="1160" height="664" rx="14" fill="url(#ujBg)" stroke="#1f2d3d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="42" fill="#eef4fb" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">What Happens to Your Wallet? Three Stress-Free Paths</text>
+  <text x="36" y="65" fill="#93a6bc" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="13.5">No forced coin transfers, no new 24-word recovery phrase, and no panic deadlines.</text>
+  <line x1="36" y1="81" x2="1124" y2="81" stroke="url(#ujBar)" stroke-width="2" stroke-opacity="0.85"/>
+
+  <!-- ==================== TRACK 1: EXISTING HOLDER / PILLAR ==================== -->
+  <rect x="36" y="98" width="1088" height="114" rx="12" fill="#0e1e18" stroke="#6ef3a5" stroke-width="1.6"/>
+  <rect x="52" y="112" width="206" height="86" rx="9" fill="#132d23" stroke="#367a59"/>
+  <text x="66" y="133" fill="#6ef3a5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" font-weight="700">PATH 1 · ACTIVE USER / PILLAR</text>
+  <text x="66" y="155" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="15.5" font-weight="700">Upgrade In Place</text>
+  <text x="66" y="175" fill="#9bd9b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">Keep your exact seed, address,</text>
+  <text x="66" y="190" fill="#9bd9b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">&amp; locked Stakes / Pillars.</text>
+
+  <!-- Step 1.1 -->
+  <rect x="278" y="116" width="246" height="78" rx="8" fill="#0b1511" stroke="#2a5c45"/>
+  <text x="292" y="136" fill="#6ef3a5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700">1. OPEN SYRIUS / CLI</text>
+  <text x="292" y="156" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700">Same 24-word recovery phrase</text>
+  <text x="292" y="175" fill="#a8c9b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">Wallet derives your new quantum key</text>
+  <text x="292" y="188" fill="#a8c9b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">automatically (or pick a fresh seed).</text>
+
+  <line x1="528" y1="155" x2="556" y2="155" stroke="#6ef3a5" stroke-width="2" marker-end="url(#arrG)"/>
+
+  <!-- Step 1.2 -->
+  <rect x="562" y="116" width="246" height="78" rx="8" fill="#0b1511" stroke="#2a5c45"/>
+  <text x="576" y="136" fill="#6ef3a5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700">2. ONE FEELESS CLICK</text>
+  <text x="576" y="156" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700">Update the on-chain Keybook</text>
+  <text x="576" y="175" fill="#a8c9b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">Attach your new lock to your existing</text>
+  <text x="576" y="188" fill="#a8c9b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">z1... address via AuthRegistry (#14).</text>
+
+  <line x1="812" y1="155" x2="840" y2="155" stroke="#6ef3a5" stroke-width="2" marker-end="url(#arrG)"/>
+
+  <!-- Step 1.3 -->
+  <rect x="846" y="116" width="260" height="78" rx="8" fill="#123024" stroke="#6ef3a5"/>
+  <text x="860" y="136" fill="#6ef3a5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700">3. ACTIVE AFTER CONFIRM</text>
+  <text x="860" y="156" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700">Weak old lock shut off forever</text>
+  <text x="860" y="175" fill="#d7f7e6" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">Activates next Momentum (~1–20 s).</text>
+  <text x="860" y="188" fill="#d7f7e6" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">Zero coins moved or unstaked.</text>
+
+  <!-- ==================== TRACK 2: BRAND-NEW USER ==================== -->
+  <rect x="36" y="224" width="1088" height="114" rx="12" fill="#0e1a26" stroke="#4dd4ff" stroke-width="1.5"/>
+  <rect x="52" y="238" width="206" height="86" rx="9" fill="#12283a" stroke="#2d6787"/>
+  <text x="66" y="259" fill="#4dd4ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" font-weight="700">PATH 2 · NEW WALLET</text>
+  <text x="66" y="281" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="15.5" font-weight="700">Safe From Day One</text>
+  <text x="66" y="301" fill="#9bc7de" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">Native quantum address that</text>
+  <text x="66" y="316" fill="#9bc7de" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">fits existing exchanges &amp; apps.</text>
+
+  <!-- Step 2.1 -->
+  <rect x="278" y="242" width="246" height="78" rx="8" fill="#0b131c" stroke="#264f69"/>
+  <text x="292" y="262" fill="#4dd4ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700">1. CREATE FRESH WALLET</text>
+  <text x="292" y="282" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700">Familiar 40-char z1q... format</text>
+  <text x="292" y="301" fill="#a8c3d6" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">Native PQ addresses start with</text>
+  <text x="292" y="314" fill="#a8c3d6" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">z1q2 / z1qf / z1qg / z1qt...</text>
+
+  <line x1="528" y1="281" x2="556" y2="281" stroke="#4dd4ff" stroke-width="2" marker-end="url(#arrC)"/>
+
+  <!-- Step 2.2 -->
+  <rect x="562" y="242" width="246" height="78" rx="8" fill="#0b131c" stroke="#264f69"/>
+  <text x="576" y="262" fill="#4dd4ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700">2. RECEIVE FROM ANYWHERE</text>
+  <text x="576" y="282" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700">Exchanges work immediately</text>
+  <text x="576" y="301" fill="#a8c3d6" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">No broken address validators.</text>
+  <text x="576" y="314" fill="#a8c3d6" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">Cold vaults can pre-lock 256-bit keys.</text>
+
+  <line x1="812" y1="281" x2="840" y2="281" stroke="#4dd4ff" stroke-width="2" marker-end="url(#arrC)"/>
+
+  <!-- Step 2.3 -->
+  <rect x="846" y="242" width="260" height="78" rx="8" fill="#11283b" stroke="#4dd4ff"/>
+  <text x="860" y="262" fill="#4dd4ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700">3. AUTO-CACHED ON 1ST SEND</text>
+  <text x="860" y="282" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700">35%–57% less witness overhead</text>
+  <text x="860" y="301" fill="#c8e4f2" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">The chain remembers your public key</text>
+  <text x="860" y="314" fill="#c8e4f2" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">so you never resend it again.</text>
+
+  <!-- ==================== TRACK 3: DORMANT / FORGOTTEN WALLET ==================== -->
+  <rect x="36" y="350" width="1088" height="114" rx="12" fill="#161224" stroke="#b983ff" stroke-width="1.5"/>
+  <rect x="52" y="364" width="206" height="86" rx="9" fill="#231a3b" stroke="#6246a3"/>
+  <text x="66" y="385" fill="#b983ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" font-weight="700">PATH 3 · DORMANT WALLET</text>
+  <text x="66" y="407" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="15.5" font-weight="700">Time-Capsule Rescue</text>
+  <text x="66" y="427" fill="#c6b0e8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">Left your seed in a vault for</text>
+  <text x="66" y="442" fill="#c6b0e8" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">years? Never stranded.</text>
+
+  <!-- Step 3.1 -->
+  <rect x="278" y="368" width="246" height="78" rx="8" fill="#110d1c" stroke="#473378"/>
+  <text x="292" y="388" fill="#b983ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700">1. EVEN AFTER OLD LOCKS CLOSE</text>
+  <text x="292" y="408" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700">Your secret seed is still safe</text>
+  <text x="292" y="427" fill="#c7b8e0" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">A quantum computer cannot reverse the</text>
+  <text x="292" y="440" fill="#c7b8e0" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">one-way hash hiding your original seed.</text>
+
+  <line x1="528" y1="407" x2="556" y2="407" stroke="#b983ff" stroke-width="2" marker-end="url(#arrP)"/>
+
+  <!-- Step 3.2 -->
+  <rect x="562" y="368" width="246" height="78" rx="8" fill="#110d1c" stroke="#473378"/>
+  <text x="576" y="388" fill="#b983ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700">2. PROVE SEED OWNERSHIP</text>
+  <text x="576" y="408" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700">Pure-hash math proof (PoKoS)</text>
+  <text x="576" y="427" fill="#c7b8e0" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">Target: ~57–86 KB proof (~1 s laptop)</text>
+  <text x="576" y="440" fill="#c7b8e0" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">without ever using the broken old lock.</text>
+
+  <line x1="812" y1="407" x2="840" y2="407" stroke="#b983ff" stroke-width="2" marker-end="url(#arrP)"/>
+
+  <!-- Step 3.3 -->
+  <rect x="846" y="368" width="260" height="78" rx="8" fill="#23193d" stroke="#b983ff"/>
+  <text x="860" y="388" fill="#b983ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700">3. RECOVERED PERMANENTLY</text>
+  <text x="860" y="408" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700">Verified in &lt; 1 ms on an iPhone</text>
+  <text x="860" y="427" fill="#e5d6fa" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">Control moves safely to a new PQ lock.</text>
+  <text x="860" y="440" fill="#e5d6fa" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">Works even with 0 initial balance.</text>
+
+  <!-- ==================== BOTTOM SECTION: GRADUAL 3-STAGE ROLLOUT ==================== -->
+  <rect x="36" y="482" width="1088" height="162" rx="12" fill="#101824" stroke="#25364a" stroke-width="1.4"/>
+  <text x="54" y="507" fill="#93a6bc" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700">HOW THE NETWORK ROLLS IT OUT — THREE GRADUAL STAGES (ZERO SUDDEN CUTOFFS)</text>
+
+  <!-- Stage 1 -->
+  <rect x="54" y="522" width="328" height="106" rx="9" fill="#0d1721" stroke="#365573"/>
+  <rect x="68" y="534" width="140" height="19" rx="9.5" fill="#16293d" stroke="#4dd4ff"/>
+  <text x="138" y="547" text-anchor="middle" fill="#4dd4ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="700">STAGE 1 · START NOW</text>
+  <text x="68" y="572" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="13.5" font-weight="700">Engine + Encrypted Traffic</text>
+  <text x="68" y="592" fill="#a8bed6" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">Nodes upgrade to go-zenon-v1 and turn on</text>
+  <text x="68" y="608" fill="#a8bed6" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">quantum-safe traffic encryption immediately.</text>
+
+  <line x1="386" y1="575" x2="410" y2="575" stroke="#9fb0c4" stroke-width="2" marker-end="url(#arrW)"/>
+
+  <!-- Stage 2 -->
+  <rect x="416" y="522" width="328" height="106" rx="9" fill="#0d1c17" stroke="#367a59"/>
+  <rect x="430" y="534" width="166" height="19" rx="9.5" fill="#143328" stroke="#6ef3a5"/>
+  <text x="513" y="547" text-anchor="middle" fill="#6ef3a5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="700">STAGE 2 · CALM MIGRATION</text>
+  <text x="430" y="572" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="13.5" font-weight="700">Quantum Wallets &amp; Consensus Open</text>
+  <text x="430" y="592" fill="#b7d4c6" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">Old and new locks work side by side. Users,</text>
+  <text x="430" y="608" fill="#b7d4c6" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">Pillars &amp; exchanges upgrade at their own pace.</text>
+
+  <line x1="748" y1="575" x2="772" y2="575" stroke="#9fb0c4" stroke-width="2" marker-end="url(#arrW)"/>
+
+  <!-- Stage 3 -->
+  <rect x="778" y="522" width="328" height="106" rx="9" fill="#1d1322" stroke="#7c4b9e"/>
+  <rect x="792" y="534" width="176" height="19" rx="9.5" fill="#2f1c3d" stroke="#ff6ec7"/>
+  <text x="880" y="547" text-anchor="middle" fill="#ff8ad2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="700">STAGE 3 · ≥ 85% STAKE GATE</text>
+  <text x="792" y="572" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="13.5" font-weight="700">Old Locks Retired Permanently</text>
+  <text x="792" y="592" fill="#d9c3e6" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">Activates only after ≥85% Pillar stake signals</text>
+  <text x="792" y="608" fill="#d9c3e6" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5">ready for 48h. Seed rescue stays open forever.</text>
+</svg>
