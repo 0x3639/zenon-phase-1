@@ -71,6 +71,13 @@ const ORDERED_DOCS = [
       'Jargon-free introduction to Zenon Phase 1 post-quantum cryptography with 4 visual charts covering the quantum threat, signature size vs. key-caching Plasma trade-offs, 4-tool NIST design justification, stress-free wallet migration paths, and peer L1 comparison.',
   },
   {
+    relPath: 'post-quantum/rollout-guide.md',
+    slug: 'docs/post-quantum/rollout-guide',
+    title: 'Post-Quantum Rollout Guide',
+    summary:
+      'Alphanet checklists for ZNN and QSR holders, node and Pillar operators, spork coordinators and integrators. Covers #9, #10, #14, wallet rotation and seed rescue, JSON-RPC checks and the SunsetAnchor checkpoint.',
+  },
+  {
     relPath: 'post-quantum/quantum-algorithms-and-industry-comparison.md',
     slug: 'docs/post-quantum/quantum-algorithms-and-industry-comparison',
     title: 'How Zenon Picked Its Quantum Algorithms & How It Compares to Other Blockchains',
@@ -240,7 +247,7 @@ const ORDERED_DOCS = [
   },
 ];
 
-function cleanMarkdownForFullCorpus(raw) {
+function cleanMarkdownForFullCorpus(raw, slug) {
   let text = raw.replace(/^---\n[\s\S]*?\n---\n+/, '');
   text = text.replace(
     /^:::(info|tip|warning|danger|note)(?:[ \t]+([^\n]+))?\n([\s\S]*?)^:::\s*$/gm,
@@ -255,6 +262,8 @@ function cleanMarkdownForFullCorpus(raw) {
     },
   );
   text = text.replace(/\]\(\/(img|docs|reviews)\//g, `](${PAGES_NO_SLASH}/$1/`);
+  // Sibling Markdown links work on GitHub, but the combined file lives at the site root.
+  text = text.replace(/\]\((\.\/[\w-]+)\.md\)/g, (_, name) => `](${new URL(name, FULL_BASE + slug)})`);
   return text.trim();
 }
 
@@ -298,7 +307,7 @@ for (let i = 0; i < ORDERED_DOCS.length; i++) {
     throw new Error(`Missing expected doc file for llms.txt generation: ${srcPath}`);
   }
   const rawMd = fs.readFileSync(srcPath, 'utf8');
-  const cleanMd = cleanMarkdownForFullCorpus(rawMd);
+  const cleanMd = cleanMarkdownForFullCorpus(rawMd, doc.slug);
 
   const rawDest = path.join(rawDocsOutDir, doc.relPath);
   fs.mkdirSync(path.dirname(rawDest), {recursive: true});

@@ -5,8 +5,9 @@
 Built with **Docusaurus 3.10** in the **Syrius (`syrius.zenon.foo`)** design language for **human readers, protocol engineers, and AI coding/auditing agents (`llms.txt` / `llms-full.txt`)**.
 
 - **Live Master Portal:** [https://0x3639.com/zenon-phase-1/](https://0x3639.com/zenon-phase-1/)
+- **[Post-Quantum Rollout Guide](docs/post-quantum/rollout-guide.md)** — Alphanet wallet migration, Pillar and full-node checklists, spork readiness and integration checks.
 - **Iterative Hostile Reviews & Changelog (`v0 → v4`):** [https://0x3639.com/zenon-phase-1/docs/reviews/iteration-changelog](https://0x3639.com/zenon-phase-1/docs/reviews/iteration-changelog)
-- **Single-File Full LLM Corpus (`29` normative `v4` chapters):** [`https://0x3639.com/zenon-phase-1/llms-full.txt`](https://0x3639.com/zenon-phase-1/llms-full.txt)
+- **Single-File Full LLM Corpus (`v4`):** [`https://0x3639.com/zenon-phase-1/llms-full.txt`](https://0x3639.com/zenon-phase-1/llms-full.txt)
 - **Structured Agent Index:** [`https://0x3639.com/zenon-phase-1/llms.txt`](https://0x3639.com/zenon-phase-1/llms.txt)
 
 ---

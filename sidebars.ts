@@ -22,6 +22,7 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       items: [
         'post-quantum/plain-english-overview',
+        'post-quantum/rollout-guide',
         'post-quantum/quantum-algorithms-and-industry-comparison',
         'post-quantum/addresses-and-key-derivation',
         'post-quantum/account-blocks-and-pk-caching',

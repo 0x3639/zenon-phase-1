@@ -14,6 +14,8 @@ sidebar_position: 0
 * **Tip:** Click any chart or diagram below to expand and zoom in.
 :::
 
+**Getting ready for Alphanet?** The [Post-Quantum Rollout Guide](./rollout-guide.md) shows when to rotate your wallet, how to prepare a Pillar and which checks to run at each spork.
+
 ---
 
 ## 1. First: What Does a Quantum Computer Actually Break?
@@ -109,10 +111,11 @@ With Zenon Phase 1, the answer is **no**.
 
 ### Zero Sudden Cutoffs: The 85% Readiness Gate
 
-Zenon never flips a switch overnight:
-1. **Stage 1 (Start Now):** Nodes upgrade to `go-zenon-v1` and turn on quantum-safe P2P traffic encryption immediately.
-2. **Stage 2 (Calm Migration Window):** Quantum wallets, in-place upgrades, and 1-second quantum-safe consensus go live while old and new locks operate smoothly side by side.
-3. **Stage 3 (Final Lock-Down):** Retiring old elliptic-curve locks (`Spork #14`) is enforced by on-chain rules to **refuse activation** unless at least **85% of active Pillar stake** signals readiness continuously for 48 hours (followed by a 24-hour buffer). At sunset, Zenon also seals a permanent checkpoint onto Bitcoin so no future quantum computer can rewrite old 2021 history — while keeping dormant seed rescue open permanently.
+The [Post-Quantum Rollout Guide](./rollout-guide.md) explains how to check each step on Alphanet.
+
+1. **Stage 1 — Prepare.** Operators upgrade their nodes. Spork `#9` adds state roots and lets Pillars signal which protocol versions they support.
+2. **Stage 2 — Migrate.** Spork `#10` opens PQ accounts and in-place upgrades. You can change your key while keeping your address.
+3. **Stage 3 — Retire Ed25519.** Coordinators check that at least **85% of active Pillar stake** is ready for two completed epochs before scheduling `#14`. Enforcement follows about 24 hours later. Seed rescue stays open, and a follow-up node release pins the finalized checkpoint.
 
 ---
 
@@ -163,7 +166,7 @@ Major Layer-1 blockchains are actively wrestling with the same quantum transitio
 
 Now that you have the big picture, the rest of the Post-Quantum section walks smoothly from visual summaries down to byte-exact engineering specs:
 
-1. **Next Page → [Quantum Algos & L1 Comparison (Visual)](/docs/post-quantum/quantum-algorithms-and-industry-comparison)** — Closer look at each NIST standard, algorithm IDs, mobile iPhone verification, and the full 8-chain visual scorecard.
+1. **[Quantum Algos & L1 Comparison (Visual)](/docs/post-quantum/quantum-algorithms-and-industry-comparison)** — Closer look at each NIST standard, algorithm IDs, mobile iPhone verification, and the full 8-chain visual scorecard.
 2. **[0x02 Addresses & AuthRegistry (#14)](/docs/post-quantum/addresses-and-key-derivation)** — How 20-byte addresses, in-place key rotation, and wallet key derivation work under the hood.
 3. **[AccountBlock v2 & H_inc Rules](/docs/post-quantum/account-blocks-and-pk-caching)** — Exact transaction structure, on-chain key caching, and anti-tampering rules.
 4. **[Two-Lane Plasma & SporkMask](/docs/post-quantum/dynamic-plasma-and-dos)** — Exact feeless `QSR` Plasma math and spam protection.
