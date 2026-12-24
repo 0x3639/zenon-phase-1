@@ -70,6 +70,9 @@ SMTProof                  = nonEmptyBitmap[32] || nonEmptySiblings[popcount(bitm
 ## 3. Normative `WHIR-SHA3-v1` L1 Verifier Contract (`H02, H07, M02, M10, R4-04` Fix)
 
 ### 3.1 Pure `FIPS 202 SHA3-256` Commitment & True `2^-128` QROM Budget (`M10` + `R4-04` Fix)
+
+> **Scope (24 December 2026):** This budget is the design target for `SubmitBatch` proofs, which are not implemented yet. It does not describe the seed-rescue proof, which uses different parameters and has `~143` classical / `~72` quantum bits of [proven strength](/docs/post-quantum/ed25519-pokos-seed-rescue#proof-strength-and-parameters).
+
 To uphold the strict invariant that L1 STARK soundness relies solely on NIST standard symmetric primitives (`0` algebraic hash assumptions), **`WHIR-SHA3-v1` forbids `Poseidon2`, `Rescue`, or `Monolith` anywhere in L1-verified receipts**:
 * **Trace & Folding Merkle Trees:** 100% `FIPS 202 SHA3-256` (`[0x00]` leaf / `[0x01]` internal, `32-byte` digests, `128-bit` Grover preimage margin).
 * **Fiat-Shamir Transcript:** Domain-separated `SHA3-256` / `SHAKE256` sponge (`"zenon-whir-sha3:v1"`).
@@ -86,7 +89,7 @@ To uphold the strict invariant that L1 STARK soundness relies solely on NIST sta
 |---|---:|---|
 | `proofAlgID` | `0x10` (`WHIR-SHA3-v1`) | Explicit versioned L1 verifier dispatch |
 | `MaxSingleProofWitnessBytes` | **`131,072 B` (`128 KiB`)** | Fits `56.7–86.2 KiB` `2^-128` QROM proofs & `2.37M < 8.40M` Plasma (`H02`) |
-| Standard `SubmitBatch` / `PoKoS` Target | **`57–90 KiB` (`<= 92,160 B`)** | `<= 0.737 Mbps` per proof (`2` proofs/s = `<= 180 KiB/s < 256 KiB/s` `M02`) |
+| Standard `SubmitBatch` Target *(seed rescue: `~122 KiB`)* | **`57–90 KiB` (`<= 92,160 B`)** | `<= 0.737 Mbps` per proof (`2` proofs/s = `<= 180 KiB/s < 256 KiB/s` `M02`) |
 | `MinGrindingBits` | **`32 bits`** (`16` QROM bits) | Verified in `1` `SHA3-256` hash by L1; `+224b` query = `256b` classical (`R4-04`) |
 | `MaxFoldingRounds` | `6` | Bounds polynomial evaluation loop depth |
 | `MaxTotalMerkleQueries` | `256` | Fits unconditional Johnson `[112, 64, 45] = 221` queries (`R4-04`) |

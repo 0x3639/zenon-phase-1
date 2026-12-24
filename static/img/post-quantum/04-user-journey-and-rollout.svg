@@ -120,7 +120,7 @@
   <rect x="562" y="368" width="246" height="78" rx="8" fill="#110d1c" stroke="#473378"/>
   <text x="576" y="388" fill="#b983ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700">2. PROVE SEED OWNERSHIP</text>
   <text x="576" y="408" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700">Pure-hash math proof (PoKoS)</text>
-  <text x="576" y="427" fill="#c7b8e0" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">Target: ~57–86 KB proof (~1 s laptop)</text>
+  <text x="576" y="427" fill="#c7b8e0" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">~125 KB proof (25–67 s on a fast Mac)</text>
   <text x="576" y="440" fill="#c7b8e0" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">without ever using the broken old lock.</text>
 
   <line x1="812" y1="407" x2="840" y2="407" stroke="#b983ff" stroke-width="2" marker-end="url(#arrP)"/>
@@ -128,7 +128,7 @@
   <!-- Step 3.3 -->
   <rect x="846" y="368" width="260" height="78" rx="8" fill="#23193d" stroke="#b983ff"/>
   <text x="860" y="388" fill="#b983ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700">3. RECOVERED PERMANENTLY</text>
-  <text x="860" y="408" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700">Verified in &lt; 1 ms on an iPhone</text>
+  <text x="860" y="408" fill="#eef4fb" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700">Verified in milliseconds</text>
   <text x="860" y="427" fill="#e5d6fa" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">Control moves safely to a new PQ lock.</text>
   <text x="860" y="440" fill="#e5d6fa" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.2">Works even with 0 initial balance.</text>
 

@@ -19,7 +19,7 @@ sidebar_position: 5
 This specification is a **byte-exact, file-anchored engineering blueprint** for upgrading the [`0x3639/go-zenon-v1`](https://github.com/0x3639/go-zenon-v1) full node and Pillar validator to full Post-Quantum capability **prior to** the Phase 1B Meta-DAG consensus swap.
 
 ### 1.1 In-Scope Deliverables (This Upgrade Series)
-1. **Toolchain & PQ Cryptographic Core (`L0`):** Upgrade `go.mod` to `go 1.27.0`+, wire `crypto/mldsa` (`ML-DSA-44`, FIPS 204) with mandatory startup `AssertMLDSAReady()` KAT (`GOFIPS140 != v1.0.0`), non-separable key/alg-bound signing transcript **`boundDigest32` (`R4-01`)**, full pure-Go (`CGO_ENABLED=0`) `FN-DSA-512` keygen + signing + `0`-FPU integer-NTT verification (`fn-dsa v0.3` `32B` seed `R4-09`), pure-Keccak `SLH-DSA-SHAKE-128s` (FIPS 205), transitional `AlgHybridEdMLDSA44` (`0x81`), PQ `SLIP-0010` KDF, and true **`2^-128` QROM (`2^-256` classical RBR)** pure-`SHA3-256` `WHIR-SHA3-v1` zero-alloc verifier (`<= 8,000` Keccak perms `R4-04`).
+1. **Toolchain & PQ Cryptographic Core (`L0`):** Upgrade `go.mod` to `go 1.27.0`+, wire `crypto/mldsa` (`ML-DSA-44`, FIPS 204) with mandatory startup `AssertMLDSAReady()` KAT (`GOFIPS140 != v1.0.0`), non-separable key/alg-bound signing transcript **`boundDigest32` (`R4-01`)**, full pure-Go (`CGO_ENABLED=0`) `FN-DSA-512` keygen + signing + `0`-FPU integer-NTT verification (`fn-dsa v0.3` `32B` seed `R4-09`), pure-Keccak `SLH-DSA-SHAKE-128s` (FIPS 205), transitional `AlgHybridEdMLDSA44` (`0x81`), PQ `SLIP-0010` KDF, and a pure-`SHA3-256` `WHIR-SHA3-v1` zero-alloc verifier (`<= 8,000` Keccak perms `R4-04`) whose rescue circuit has **`~143` classical / `~72` quantum bits of proven strength**.
 2. **Phase 1A State & Account Layer (`Spork #9: StateRootSpork` + `Spork #10: PQAccountsSpork`):**
    - Domain-separated (`[0x00]` leaf / `[0x01]` internal) `smt-v1` depth-256 `SHA3-256` Sparse Merkle Tree committing `Momentum.StateRoot` on **`Momentum v3`** (`R4-07`).
    - **`AccountBlock v2`** preserving the exact `306-byte` `ComputeHash()` preimage while adding `ProofWitness` (tag `24`), `EquiXSolution` (tag `25`), witness-separated `[0x11]` persistence (`R4-07`), length-framed `(Hash, WitnessCommitment)` gossip dedup (`C03`), and `InvalidWitnessPenalty` peer scoring.
@@ -54,7 +54,7 @@ Implement and verify strictly in topological order so both `CGO_ENABLED=1 go tes
 
 ```mermaid
 flowchart TD
-    P1["PR-PQ-01 · L0 Go 1.27+ & PQ Crypto<br/>crypto/mldsa KAT, boundDigest32, full fn-dsa v0.3, SLH-DSA, 2^-128 QROM WHIR"]
+    P1["PR-PQ-01 · L0 Go 1.27+ & PQ Crypto<br/>crypto/mldsa KAT, boundDigest32, full fn-dsa v0.3, SLH-DSA, WHIR-SHA3 rescue verifier"]
     P2["PR-PQ-02 · L0-L1 Params, uint64 Sporks, 0x02 Addr & 0x00/0x01 smt-v1<br/>params.go, spork.go, address.go (#14 AuthRegistry), trie/smtcore"]
     P3["PR-PQ-03 · L2 Wire Codecs, [0x11] Witness Sidecar & Dedup<br/>AccountBlock v2 (tags 24..25), Momentum v3 (tag 14), WitnessCommitment"]
     P4["PR-PQ-04 · L3-L4 WitnessPlasma, Equi-X & AccountStore [0x09/0x0a]<br/>uint64 SporkMask, equix.go, spork_index.go, HotStateCache 32B hash"]
@@ -111,7 +111,7 @@ const (
 	AlgFNDSA512        uint8 = 0x02 // Draft FIPS 206 (pinned fn-dsa v0.3 32B seed, 0-FPU verify)
 	AlgSLHDSA128s      uint8 = 0x03 // FIPS 205 (SLH-DSA-SHAKE-128s pure Keccak)
 	AlgXMSSShake22     uint8 = 0x04 // SP 800-208 (reserved for Phase 1B validator emergency)
-	AlgProofWHIRSha3V1 uint8 = 0x10 // Pure-SHA3-256 WHIR-SHA3-v1 STARK (true 2^-128 QROM)
+	AlgProofWHIRSha3V1 uint8 = 0x10 // Pure-SHA3-256 WHIR-SHA3-v1 STARK (rescue: ~143-bit classical / ~72-bit quantum, proven)
 	AlgHybridEdMLDSA44 uint8 = 0x81 // Transitional Ed25519 AND ML-DSA-44 (0x02 or AuthRegistry only; disabled at H_sunset)
 
 	Ed25519PubKeySize     = 32
@@ -176,9 +176,10 @@ func BoundSigningDigest(domainCtx string, pubWire []byte, msg []byte) [32]byte {
     * `0x01`: `mldsa.NewPrivateKey(mldsa.MLDSA44(), leaf.Key[:])` (`32 B`)
     * `0x02`: `SHA3_256("zenon-fndsa512-keygen:v1" || leaf.Key[:])` (`32 B` seed -> `fn-dsa v0.3` keygen `R4-09`)
     * `0x03`: `SHAKE256("zenon-slhdsa128s-keygen:v1" || leaf.Key[:], 48)` -> FIPS 205 `(SK.seed[16], SK.prf[16], PK.seed[16])`
-* **True `2^-128` QROM `WHIR-SHA3-v1` Verifier (`internal/crypto/zkverify/whir_sha3_v1.go`, `R4-04`):**
-  * Enforce hard pre-check bounds: `len(proofWire) <= 131_072`, `proofWire[0] == 0x10`, `foldingRounds <= 6`, `totalMerkleQueries <= 320`, **`keccakPerms <= 8,000`** (`<= 3.5 ms` on Cortex-A76 without `FEAT_SHA3`), **`32-bit` Fiat-Shamir PoW grinding** + `>= 224-bit` classical query security + `256-bit` extension field (`<= 2^-128` QROM soundness), `100%` `FIPS-202 SHA3-256`/`SHAKE256`, `0` heap allocations inside `arena *[262144]byte`.
-  * `R_PoKoS` (`circuitId = 0x01`) public-input digest:
+* **`WHIR-SHA3-v1` Verifier (`internal/crypto/zkverify/whir_sha3_v1.go`, `R4-04`):**
+  * Enforce hard pre-check bounds: `len(proofWire) <= 131_072`, `proofWire[0] == 0x10`, `foldingRounds <= 6`, `totalMerkleQueries <= 256`, **`keccakPerms <= 8,000`** (target `<= 3.5 ms` on Cortex-A76 without `FEAT_SHA3`), **`>= 32-bit` Fiat-Shamir PoW grinding**, **`>= 140` proven classical bits**, `100%` `FIPS-202 SHA3-256`/`SHAKE256`, `0` heap allocations inside `arena *[262144]byte`.
+  * `R_PoKoS` (`circuitId = 0x01`) uses `28` queries at rate `2^-8` over `KoalaBear^8`: **`~143` classical / `~72` quantum bits, proven** ([details](/docs/post-quantum/ed25519-pokos-seed-rescue#proof-strength-and-parameters)).
+  * `R_PoKoS` public-input digest:
     ```text
     publicInputsDigest = SHA3_256(
       "zenon-pokos-pi:v3" ||
@@ -286,7 +287,7 @@ Every PR MUST pass **both** `CGO_ENABLED=1 go test -race ./...` and `CGO_ENABLED
 | **`G7` / `ZP-Q16` / `ZP-Q27`** | `internal/vm/contracts/auth/auth_test.go`, `pq_verifier_test.go` | Rejects `0x81->0x00` stripping & `0x00->0x81` ransomware (`R4-01`), tests `postPromoStore` `evalStore` + `ctx.InclusionMomentumStore()` intra-Momentum reveals (`R4-03`), `GenesisReceive` `H=1` unexposed vs `H=2` exposed + Pillar `[0x03]` `PoKoS` (`R4-02`), and `ErrAuthNonceOverflow`. |
 | **`ZP-Q17` / `ZP-Q30`** | `internal/pow/pq_plasma_test.go`, `internal/storage/pruner_pq_test.go` | Phase 0 `0x1f` parity, per-suite `WitnessPlasma` monotonicity, `1` reserved `PoKoS` slot, and `100%` `Momentum.ChangesHash` replay across days `15..30` after `[0x11]` `14`-day witness compaction (`R4-07`). |
 | **`G9` / `ZP-Q19`** | `internal/crypto/pq_fuzz_test.go`, `equix_test.go`, `pq_tls_test.go` | Zero panics under `go test -fuzz` on `ML-DSA-44`, pure-Go `fn-dsa v0.3` (`0` FPU instructions in verify!), `SLH-DSA-128s`, `Equi-X`, and `/znn/tls-pq/1.0.0`. |
-| **`ZP-Q20` / `ZP-Q28`** | `internal/crypto/zkverify/whir_sha3_v1_test.go` | `0` heap allocs in `256 KiB` arena, `32-bit` grind + `224-bit` query (`2^-128` QROM), rejects `> 8,000` Keccak perms in `< 50 µs`, `<= 3.5 ms` on Pi 5 Cortex-A76 (`R4-04`). |
+| **`ZP-Q20` / `ZP-Q28`** | `internal/crypto/zkverify/whir_sha3_v1_test.go` | `0` heap allocs in `256 KiB` arena, `32-bit` grind + `28` rescue queries (`>= 140` proven classical bits), rejects `> 8,000` Keccak perms in `< 50 µs`, `<= 3.5 ms` on Pi 5 Cortex-A76 (`R4-04`). |
 | **`ZP-Q23`–`Q26`** | `internal/vm/verifier/sunset_test.go`, `sunset_anchor_test.go` | Rejects `H_ack < H_sunset` bypasses on BOTH user blocks AND `Bridge`/`Swap`/`PTLC` `ContractReceive`s at `H_inc >= H_sunset`, verifies `Version = 2` embedded `ContractSend`s (`R4-03`), cleans `ptlcReclaimLock` on `Reclaim`, and enforces `SunsetAnchorCheckpoint`. |
 
 ---
