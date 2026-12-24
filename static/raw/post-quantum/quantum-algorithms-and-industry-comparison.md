@@ -51,7 +51,8 @@ A Pillar validator can run on standard server hardware — decentralizing Zenon 
 
 * **Instant Balance & State Proofs (`1.2 KB`):** Every Momentum commits a canonical `SHA3-256` Sparse Merkle Tree (`smt-v1`) `StateRoot`. Your phone checks a `1.2 KB` proof directly against the header.
 * **Sub-Millisecond Consensus Checks (`FN-DSA-512`):** Compact `666 B` Quorum Certificate signatures mean a mobile wallet downloads only **`~16.4 MB/year`** of `EpochTerminalQC` checkpoints and verifies each certificate in `< 1 ms` with pure-integer arithmetic.
-* **Fast Rollup & Rescue Proofs (`< 1 ms` on iPhone / `<= 3.5 ms` on Pi 5):** Pure-`SHA3-256` `WHIR-SHA3-v1` STARK receipts (`57–86 KiB` at full `2^-128` QROM security, `<= 128 KiB` hard cap, `MaxSHA3KeccakPermutations = 8,000`) verify in sub-millisecond time on modern Apple Silicon with `FEAT_SHA3` (`<= 3.5 ms` worst-case on Cortex-A76) — zero elliptic curves, zero trusted setups.
+* **Rescue Proofs (`~122 KiB`):** The seed-rescue proof has `~143` classical / `~72` quantum bits of [proven strength](/docs/post-quantum/ed25519-pokos-seed-rescue#proof-strength-and-parameters). It currently verifies in `~6.2 ms` on an Apple M5 Max; faster verification remains a target.
+* **Fast Rollup Proofs (target: `< 1 ms` on iPhone / `<= 3.5 ms` on Pi 5):** Pure-`SHA3-256` `WHIR-SHA3-v1` STARK receipts (`57–86 KiB` at full `2^-128` QROM security, `<= 128 KiB` hard cap, `MaxSHA3KeccakPermutations = 8,000`) verify in sub-millisecond time on modern Apple Silicon with `FEAT_SHA3` (`<= 3.5 ms` worst-case on Cortex-A76) — zero elliptic curves, zero trusted setups.
 
 ---
 
@@ -83,7 +84,7 @@ Across the industry, major Layer-1 ecosystems are converging on the exact same c
 3. **In-Place Key Rotation Without Moving Funds (Same UX as Sui & Aptos):**
    * Through [`AuthRegistryContract (#14)`](/docs/post-quantum/addresses-and-key-derivation), users, Pillars, and Sentinels attach a quantum-safe key directly to their existing `z1...` address without unstaking, revoking collateral, or migrating balances (unlike UTXO chains like Bitcoin where coins must be moved into new outputs).
 4. **End-to-End Quantum Closure (`Spork #14`) & Compressed Dormant Rescue:**
-   * Zenon adopts the same **`Ed25519-PoKoS`** seed-rescue insight pioneered by Solana/Anza (`~400 KB` uncompressed prototype), adding `WHIR-SHA3-v1` recursion (`57–86 KiB` analytical target at `2^-128` QROM security, `≤ 128 KiB` cap) and binding the full `32 B` `pubKey_A` for exposed accounts via an `O(1)` legacy exposure resolver.
+   * Zenon adopts the same **`Ed25519-PoKoS`** seed-rescue insight pioneered by Solana/Anza (`~400 KB` uncompressed prototype), compressing the proof to `~122 KiB` with `WHIR-SHA3-v1` (`~143` classical / `~72` quantum bits proven, `≤ 128 KiB` cap) and binding the full `32 B` `pubKey_A` for exposed accounts via an `O(1)` legacy exposure resolver.
    * Beyond wallets, `Spork #14` explicitly closes **every remaining curve surface**: P2P transport (`X25519MLKEM768` + `ML-DSA-44`), legacy embedded-contract ECDSA paths (`BridgeContract`, `SwapContract`, `PtlcContract`), and post-CRQC genesis history forgery via a Bitcoin-anchored **`SunsetAnchorCheckpoint`** bounded by `MaxPreCRQCBitcoinHeight`.
 
 ---

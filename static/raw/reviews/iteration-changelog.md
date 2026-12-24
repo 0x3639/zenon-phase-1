@@ -47,6 +47,14 @@ flowchart LR
 | **Zalka `MAXDEPTH`, `smt-v1` & `[0x11]` Sidecar** | Wrote `2^88` parallel runs (`= 2^152` classical work!); unprefixed `smt-v1`; inline `[0x02]` witness | **`R4-06, R4-07, C03`:** Zalka is `M = 2^(24+2d), W = 2^(88+d)`; `64B` leaf vs internal collision; `14d` witness pruning broke `30d` `ChangesHash`! | Fixed Zalka math, added **`[0x00]/[0x01]` `smt-v1` tags** + `LP(x)` witness framing, and moved raw `ProofWitness` to Pebble **`[0x11]` sidecar** outside `MomentumChanges` (`Gate ZP-Q29`) |
 | **`ChannelContract (#15)`, `FN-DSA` & BTC Seal** | Invalid `...9n4k2p` Bech32; `ClaimHTLC` gated on `finalizeAtHeight`; `FinalizeClose` gated on `htlc_sum == 0` | **`R4-08, R4-09`:** Failed BIP-173 checksum; HTLC dispute lockout & dust hostage bug; `64B` vs `32B` `fn-dsa` seed; post-CRQC BTC `OP_RETURN` spoofing | Fixed to **`z1qxemdeddedxchannelxxxxxxxxxxxxxxr7xsx2`**, enabled **immediate in-`CLOSING` `ClaimHTLC`** + **`FinalizeBasePayouts`**, `32B` `fn-dsa v0.3` seed, and **`BitcoinAnchorHeight <= MaxPreCRQCBitcoinHeight`** (`Gate ZP-Q30`) |
 
+### Correction to `v4`: Rescue Proof Strength (24 December 2026)
+
+* **What was wrong:** `v4` claimed `<= 2^-128` QROM soundness for the seed-rescue proof. That relied on a conjecture [disproved in late 2025](https://eprint.iacr.org/2025/2046).
+* **Corrected claim:** `~143` classical / `~72` quantum bits, proven. See [Proof Strength and Parameters](/docs/post-quantum/ed25519-pokos-seed-rescue#proof-strength-and-parameters).
+* **Decision:** Keep `28` queries. No consensus parameter changes.
+* **Also corrected:** Rescue proof size (`~122 KiB`, not `57–86 KiB`), measured proving and verification times, and the implementation spec's Merkle query cap (`256`, not `320`).
+* **Not covered:** The `SubmitBatch` proof target, which is not implemented yet.
+
 ---
 
 ## 4. Iteration 4 Diff Summary (`v2` `cee69c0` → `v3`, Round 3 `ZDC-QS-DEEZ-HR-001`)

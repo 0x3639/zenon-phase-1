@@ -83,7 +83,7 @@ Because `ExcessWitnessBytes = max(0, W - 96)` has a baseline plateau on `W in [0
 | **`ML-DSA-44` Repeat / Registered Tx** | **`2,421 B`** | **`62,625`** | **`~29.9 QSR`** | `~100 ms` |
 | `ML-DSA-44` Unregistered First Reveal (`0x02`, `H = 1`) | `3,734 B` | `84,946` | `~40.5 QSR` | `~135 ms` |
 | **`SLH-DSA-SHAKE-128s` Cold Vault Tx** | **`7,857 B`** | **`194,937`** | **`~92.9 QSR`** | `~310 ms` |
-| **`SubmitBatch` / `PoKoS` (`90 KiB = 92,160 B` STARK + `ML-DSA-44`)** | **`94,581 B`** | **`1,711,245`** | **`~814.9 QSR`** *(`< 0.82 QSR/tx` @ 1k txs)* | `~2.4 s` |
+| **`SubmitBatch` (`90 KiB = 92,160 B` STARK + `ML-DSA-44`)** | **`94,581 B`** | **`1,711,245`** | **`~814.9 QSR`** *(`< 0.82 QSR/tx` @ 1k txs)* | `~2.4 s` |
 | **`SubmitBatch` / `PoKoS` Max (`128 KiB = 131,072 B` STARK + `ML-DSA-44`)** | **`133,493 B`** | **`2,372,749`** | **`~1,129.9 QSR`** *(`< 8,400,000` cap `H02`!)* | `~3.3 s` |
 
 ---

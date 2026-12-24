@@ -9,7 +9,7 @@ sidebar_position: 4
 
 > **60-Second TL;DR (`ZNN-SPEC-PHASE1-v4`):** Reconciling `ZDC-ZP1-HR-001`, `ZDC-QS-DEEZ-HR-001`, and the **Round-4 Independent Cryptographic & Source Audit (`R4-02, R4-03, R4-04, R4-06, R4-09`)**, **Zenon Phase 1 `v4`** makes zero-knowledge seed rescue and classical sunset mathematically airtight without any stop-the-world state migration:
 > 1. **`O(1)` `GenesisReceive`- & Producer-Aware Exposure Resolver (`B06, R4-02, R4-03` fix):** Replaces naive `Height >= 1` checks (which failed on unsigned `Height == 1` `GenesisReceive` blocks and `Height == 0` Pillar `producingAddress` seals) **without** any O(All Accounts) activation stall—resolving `EXPOSED` vs. `UNEXPOSED` vs. `UNKNOWN` in **`O(1)`** via `AuthRegistry[0x03]` (bounded `<= 250` Pillar/PTLC `Ed25519` reveals) + `AccountStore[0x0a]` + `ByHeight(1)/ByHeight(2)` against `ctx.InclusionMomentumStore()`!
-> 2. **True `2^-128` QROM `WHIR-SHA3-v1` + Full `32-Byte` `pubKey_A` Binding (`B06, R4-04` fix):** Binds all `32 B` of `pubKey_A` on `EXPOSED` accounts (**`~2^126` Grover**), enforces `256-bit` classical RBR (`32b` grind + `224b` query -> **`128b` QROM**), and documents `UNEXPOSED` accounts with exact Zalka `MAXDEPTH = 2^64` bounds (`M ≈ 2^44` parallel runs, `W ≈ 2^98` calls `R4-06`).
+> 2. **Full `32-Byte` `pubKey_A` Binding (`B06` fix) + [Corrected Proof Strength](#proof-strength-and-parameters):** Binds all `32 B` of `pubKey_A` on `EXPOSED` accounts (**`~2^126` Grover** to find a matching seed), states the rescue proof's proven strength as **`~143` classical / `~72` quantum bits** (`28` queries + `32b` grind), and documents `UNEXPOSED` accounts with exact Zalka `MAXDEPTH = 2^64` bounds (`M ≈ 2^44` parallel runs, `W ≈ 2^98` calls `R4-06`).
 > 3. **Complete Dual-Ledger `H_inc` Embedded Sunset (`B02, B12, R4-03, R4-09` fix):** Phase 1E (`Spork #14`) enforces sunset at **`H_inc`** inside both `ApplySend` and `GenerateEmbeddedReceive` (overriding `targetMA` rewind `R4-03`!), upgrades embedded blocks to `Version = 2`, deletes orphan `ptlcReclaimLock` storage on post-sunset `Reclaim`, and binds `MaxPreCRQCBitcoinHeight` in `SunsetAnchorCheckpoint`.
 
 ---
@@ -44,9 +44,9 @@ Step 2 (Zenon):     addr20   = 0x00 || FIPS202_SHA3_256(pubKey_A)[0:19] // 19-by
 
 | Legacy `0x00` Cohort | On-Chain Secret Bound | Pre-Sunset (`Spork #10..#13`) Status | Post-Sunset (`Spork #14`, Enforced at `H_inc` `B02, R4-03`) Status |
 |---|---|---|---|
-| **Untouched `0x00` (`UNEXPOSED`: `H == 0` or unsigned `GenesisReceive` only)** | `152-bit` `addr20` (`pubKey_A` never revealed on-chain) | Migrate Day 1 via sponsor-submitted `RescueWithPoKoS` (`0` `Ed25519` key exposure `B08, B09`). | Permanent `RescueWithPoKoS` (`2^76` ideal Grover; Zalka `MAXDEPTH = 2^64` @ `d=10`: `M = 2^44` parallel runs, `W = 2^98` calls `R4-06`). |
+| **Untouched `0x00` (`UNEXPOSED`: `H == 0` or unsigned `GenesisReceive` only)** | `152-bit` `addr20` (`pubKey_A` never revealed on-chain) | Migrate Day 1 via sponsor-submitted `RescueWithPoKoS` (`0` `Ed25519` key exposure `B08, B09`). | Permanent `RescueWithPoKoS`, limited by the proof's proven `~2^72` quantum bound (seed search alone: `2^76` ideal Grover; Zalka `MAXDEPTH = 2^64` @ `d=10`: `M = 2^44` parallel runs, `W = 2^98` calls `R4-06`). |
 | **Active `0x00` (Rotated Pre-CRQC)** | `256-bit` `AuthRegistry` PQ key + `boundDigest32` (`R4-01`) | **PQ-Authorized** from `H_confirm + 1` (`activeRecord` rejects `0x00` & prevents `PoKoS` override `B08`). | **PQ-Authorized** (`2^128` Grover + NIST Cat. `1–2` signature security). |
-| **Dormant `0x00` (`EXPOSED` History, Unrotated)** | `32-byte` `pubKey_A` (`[0x0a]`, `[0x03]`, or `ByHeight(1..2)`) | **Vulnerable if CRQC arrives BEFORE `Spork #14`!** Active holders MUST rotate via `RotateKey` pre-CRQC (`B09`). | **Protected at `~2^126` Grover once `Spork #14` activates pre-CRQC!** `0x00` sigs are disabled at `H_inc`, and `R_PoKoS` requires `seed32` matching all `32 B` of `pubKey_A` (`B06, R4-02`)! |
+| **Dormant `0x00` (`EXPOSED` History, Unrotated)** | `32-byte` `pubKey_A` (`[0x0a]`, `[0x03]`, or `ByHeight(1..2)`) | **Vulnerable if CRQC arrives BEFORE `Spork #14`!** Active holders MUST rotate via `RotateKey` pre-CRQC (`B09`). | **Protected by the proof's proven `~2^72` quantum bound once `Spork #14` activates pre-CRQC** (seed search alone: `~2^126` Grover). `0x00` sigs are disabled at `H_inc`, and `R_PoKoS` requires `seed32` matching all `32 B` of `pubKey_A` (`B06, R4-02`)! |
 
 *(Note `M05`: `PoKoS` rescues any standard `32-byte` `RFC 8032` pre-`SHA-512` seed across 12/24-word BIP-39, passphrased BIP-39, `KeyFile`, or raw seed imports; non-RFC-8032 MPC/`FROST` or raw clamped-scalar keys lacking a `32B` pre-`SHA-512` seed must rotate pre-sunset via `RotateKey`.)*
 
@@ -62,14 +62,41 @@ Step 2 (Zenon):     addr20   = 0x00 || FIPS202_SHA3_256(pubKey_A)[0:19] // 19-by
 
 *(Sponsor & Zero-Balance Flow `B08`: Any funded/PoW `0x02` sponsor account submits `RescueWithPoKoS`. At `H_confirm + 1`, `targetAddress` claims pending `UserReceive`s feelessly using client `Equi-X` PoW with `0` initial ZNN/QSR balance!)*
 
-### Private Witness (`w`) & Verified Constraints (`WHIR-SHA3-v1`, True `2^-128` QROM `R4-04`)
+### Private Witness (`w`) & Verified Constraints (`WHIR-SHA3-v1`)
 * Private witness: `seed32[32]` (`RFC 8032` `32-byte` `Ed25519` seed).
 * Constraints:
   1. `h512 = SHA512(seed32)`; `s = Clamp25519(h512[0:32])`; `pubKey_A = CompressEdwards([s]B)`.
   2. Assert `0x00 || FIPS202_SHA3_256(pubKey_A)[0:19] == targetAddress`.
   3. **If `hasExposedPK == 1`: Assert `pubKey_A == expectedPubKeyA` (`32-byte` exact equality `B06`!).**
-  4. Absorb all public inputs into the `SHA3-256`/`SHAKE256` Fiat-Shamir sponge with **`32-bit` grinding + `224-bit` classical query security + `256-bit` extension field (`<= 2^-128` QROM soundness `R4-04`)**.
-* *Projected Engineering Targets (Gated on `Gate ZP-Q20` Physical Qualification `B07, M11, R4-04`):* `~57–86 KiB` `WHIR-SHA3-v1` receipt (`<= 128 KiB` hard cap), `~0.9–1.5 s` laptop prove target, `<= 3.5 ms` (`~1.2 ms` typical) Cortex-A76 verify target (`<= 8,000` Keccak perms).
+  4. Absorb all public inputs into the `SHA3-256`/`SHAKE256` Fiat-Shamir sponge, using the parameters below.
+
+### Proof Strength and Parameters
+
+> **Correction (24 December 2026):** Earlier versions of this page claimed "true `2^-128` QROM" soundness for the rescue proof. The proven figure is about `143` classical bits, or about `72` quantum bits. The rescue proof stays at `28` queries.
+
+| Parameter | Value |
+|---|---|
+| Proof system | DEEP-FRI STARK using only `SHA3-256` (`proofAlgID = 0x10`, `circuitId = 0x01`) |
+| Trace | `2^14` rows × `178` columns, rate `2^-8` |
+| Queries | `28` |
+| Fiat-Shamir grinding | `32` bits |
+| Extension field | `KoalaBear^8` (`~248` bits) |
+| **Proven strength** | **`~143` classical bits / `~72` quantum bits** |
+| Consensus floor | `140` proven classical bits |
+| Proof size | `~122 KiB` typical, `128 KiB` hard cap |
+
+* **Proven strength:** Each query contributes up to `3.98` bits under the Johnson bound ([BCIKS20](https://eprint.iacr.org/2020/654)), so `28 × 3.98 + 32 ≈ 143.4` classical bits. Fiat-Shamir in the quantum random oracle model ([CMS19](https://eprint.iacr.org/2019/834)) halves that to about `72`.
+* **Heuristic estimate:** The earlier `2^-128` claim came from `28 × 8 + 32 = 256` classical bits. It relies on an up-to-capacity conjecture that [Crites and Stewart disproved](https://eprint.iacr.org/2025/2046) in late 2025. Documents MUST NOT quote it as the proof's security level.
+* **Why `28` queries is acceptable:** By the same square-root measure, `AES-128` has `64` quantum bits. It is the reference for NIST Category 1, which covers `FN-DSA-512` and `SLH-DSA-128s`.
+* **Limit on raising it:** With this field, adding queries stops helping at roughly `180` classical or `90` quantum bits. Reaching `128` proven quantum bits would need a larger field and proofs of roughly `280 KiB` or more. These are estimates.
+* **Consensus rule:** Once `Spork #10` is active, changing any of these parameters is a consensus change.
+
+**Measured performance (December 2026).** The speed targets are not yet met and remain gated on `ZP-Q20` (`B07, M11`).
+
+| Operation | Measured | Target |
+|---|---|---|
+| Prove | `25–67 s` and `~5 GB` of memory on an 18-core Mac | `0.9–1.5 s` on a laptop |
+| Verify | `~6.2 ms` on an Apple M5 Max (`2,274` Keccak perms, cap `8,000`) | `<= 3.5 ms` on a Pi 5 Cortex-A76 (not yet measured) |
 
 ---
 

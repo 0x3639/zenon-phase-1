@@ -11,7 +11,7 @@ sidebar_position: 4
 > - **`0x01` `ML-DSA-44` (FIPS 204):** Primary wallet default via **`Go 1.27+`** `crypto/mldsa` (`mldsa.NewPublicKey(mldsa.MLDSA44(), rawPub)`, `GOFIPS140 != v1.0.0` KAT self-test `B01`).
 > - **`0x02` `FN-DSA-512` (Pinned `draft-FIPS-206` / `fn-dsa v0.3` `32B` Seed `R4-09`):** `666 B` signature verified via pure-integer NTT (`mod 12289`); `0.59 ms` ideal / `0.9–1.4 ms` realistic 4-core Pi 5 QC verify; pure-Go `CGO_ENABLED=0` NTRU keygen + signing + verify in `go-zenon-v1`.
 > - **`0x03` `SLH-DSA-SHAKE-128s` (FIPS 205) & `0x04` Dual-Tree `XMSS-SHAKE_22_256` (SP 800-208):** Pure-Keccak governance/cold-vault tier and `2 Hz` (`2,884 B` sig) zero-lattice emergency validator profile.
-> - **`0x10` `WHIR-SHA3-v1` (True `2^-128` QROM Pure-`SHA3-256` STARK `R4-04`):** `57–86 KiB` multiproof size (`<= 128 KiB = 131,072 B` single-proof hard cap) using WHIR domain-shift rate decay (`[16, 15, 14]`), `32-bit` PoW grinding + `224-bit` classical query security (`256-bit` classical RBR -> `128-bit` QROM under `CMS19`), `256-bit` extension field, and `<= 8,000` Keccak permutations (`<= 3.5 ms` on Cortex-A76 without `FEAT_SHA3`).
+> - **`0x10` `WHIR-SHA3-v1` (True `2^-128` QROM Pure-`SHA3-256` STARK `R4-04`):** `57–86 KiB` multiproof size (`<= 128 KiB = 131,072 B` single-proof hard cap) using WHIR domain-shift rate decay (`[16, 15, 14]`), `32-bit` PoW grinding + `224-bit` classical query security (`256-bit` classical RBR -> `128-bit` QROM under `CMS19`), `256-bit` extension field, and `<= 8,000` Keccak permutations (`<= 3.5 ms` on Cortex-A76 without `FEAT_SHA3`). These are design targets for `SubmitBatch` proofs; the seed-rescue proof has `~143` classical / `~72` quantum bits of [proven strength](/docs/post-quantum/ed25519-pokos-seed-rescue#proof-strength-and-parameters).
 
 ---
 
@@ -43,6 +43,8 @@ sidebar_position: 4
 ---
 
 ## 2. True `2^-128` QROM Parameterization & Cortex-A76 Timing of `WHIR-SHA3-v1` (`B07, M10, R4-04`)
+
+> **Scope (24 December 2026):** This section covers the design target for `SubmitBatch` proofs, which are not implemented yet. For the seed-rescue proof, see [Proof Strength and Parameters](/docs/post-quantum/ed25519-pokos-seed-rescue#proof-strength-and-parameters).
 
 Why did `ZNN-SPEC-PHASE1-v4` upgrade `WHIR-SHA3-v1` from `16-bit` grinding + `112-bit` query security (`[18, 14, 10]`) to **`32-bit` grinding + `224-bit` classical query security (`[16, 15, 14]` domain-shift rate decay + `256-bit` extension field)**?
 * **Closing the `CMS19` QROM Square-Root Gap (`R4-04`):** Under the Fiat-Shamir / BCS transform in the **Quantum Random Oracle Model** (Chiesa, Manohar, Spooner, *FOCS 2019*), a quantum prover attacks per-round transcript grinding and Merkle query indices jointly via Grover / state restoration: `112 + 16 = 128` *classical* bits yields only `sqrt(2^128) = 2^64` quantum query resistance (`16-bit` grinding gives `8` quantum bits!). Achieving **`<= 2^-128` QROM soundness** (`~2^128` quantum `SHA3-256` queries) requires **`>= 256` bits of classical round-by-round soundness** (`224-bit` classical query security + `32-bit` classical grinding = `112 + 16 = 128` quantum bits) plus a **`>= 256-bit` extension field** (`Goldilocks^4` or `KoalaBear^8`) so OOD/sumcheck errors also stay `<= 2^-256` classical (`<= 2^-128` QROM).

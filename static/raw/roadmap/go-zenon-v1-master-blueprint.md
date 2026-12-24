@@ -134,7 +134,7 @@ func AssertMLDSAReady() {
 ```go title="internal/crypto/zkverify/whir_sha3_v1.go"
 package zkverify
 
-// VerifyWHIRStarkV1 verifies a 2^-128 QROM WHIR-SHA3-v1 receipt using EXCLUSIVELY
+// VerifyWHIRStarkV1 verifies a WHIR-SHA3-v1 receipt (>= 140 proven classical bits) using EXCLUSIVELY
 // domain-separated ([0x00]/[0x01]) FIPS-202 SHA3-256 Merkle commitments and SHA3-256/SHAKE256
 // Fiat-Shamir transcripts (256-bit extension field + >= 32-bit grinding, zero Poseidon2 / BN254).
 // Enforces <= 131,072 B length, <= 6 folding rounds, <= 256 Merkle queries, and <= 8,000 Keccak
